@@ -68,11 +68,10 @@ export const staphAureusAbscess = parseCase({
       },
       "text": "Red, hot, fluctuant swelling on the left forearm with a pointing pus head.",
       "provenance": {
-        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 3-6 (S. aureus diseases, diagnosis, MRSA).",
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 2-6 (S. aureus pathogenesis, diagnosis, resistance, treatment).",
         "locator": "presentation, inspection finding 1: Red, hot, fluctuant swelling on the left forearm with a pointing pus head",
         "grade": "textbook_pointer",
-        "reviewStatus": "needs_clinician_review",
-        "url": "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/"
+        "reviewStatus": "needs_clinician_review"
       }
     },
     {
@@ -86,11 +85,10 @@ export const staphAureusAbscess = parseCase({
       },
       "text": "Flushed, feverish face.",
       "provenance": {
-        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 3-6 (S. aureus diseases, diagnosis, MRSA).",
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 2-6 (S. aureus pathogenesis, diagnosis, resistance, treatment).",
         "locator": "presentation, inspection finding 2: Flushed, feverish face",
         "grade": "textbook_pointer",
-        "reviewStatus": "needs_clinician_review",
-        "url": "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/"
+        "reviewStatus": "needs_clinician_review"
       }
     }
   ],
@@ -104,13 +102,12 @@ export const staphAureusAbscess = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "S. aureus is pyogenic: neutrophils are killed and pus is formed. The cornerstone of treating a localized abscess is drainage, with targeted antibiotics guided by susceptibility testing (pp. 3-5).",
+      "debrief": "S. aureus is pyogenic: neutrophils are killed and pus is formed. The cornerstone of treating a localized abscess is drainage, with targeted antibiotics guided by susceptibility testing (pp. 2-5).",
       "provenance": {
-        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 3-6 (S. aureus diseases, diagnosis, MRSA).",
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 2-6 (S. aureus pathogenesis, diagnosis, resistance, treatment).",
         "locator": "stage \"assessment\", option a",
         "grade": "textbook_pointer",
-        "reviewStatus": "needs_clinician_review",
-        "url": "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/"
+        "reviewStatus": "needs_clinician_review"
       }
     },
     {
@@ -122,13 +119,12 @@ export const staphAureusAbscess = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "S. aureus is pyogenic: neutrophils are killed and pus is formed. The cornerstone of treating a localized abscess is drainage, with targeted antibiotics guided by susceptibility testing (pp. 3-5).",
+      "debrief": "S. aureus is pyogenic: neutrophils are killed and pus is formed. The cornerstone of treating a localized abscess is drainage, with targeted antibiotics guided by susceptibility testing (pp. 2-5).",
       "provenance": {
-        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 3-6 (S. aureus diseases, diagnosis, MRSA).",
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 2-6 (S. aureus pathogenesis, diagnosis, resistance, treatment).",
         "locator": "stage \"assessment\", option b",
         "grade": "textbook_pointer",
-        "reviewStatus": "needs_clinician_review",
-        "url": "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/"
+        "reviewStatus": "needs_clinician_review"
       }
     },
     {
@@ -140,13 +136,12 @@ export const staphAureusAbscess = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "S. aureus is pyogenic: neutrophils are killed and pus is formed. The cornerstone of treating a localized abscess is drainage, with targeted antibiotics guided by susceptibility testing (pp. 3-5).",
+      "debrief": "S. aureus is pyogenic: neutrophils are killed and pus is formed. The cornerstone of treating a localized abscess is drainage, with targeted antibiotics guided by susceptibility testing (pp. 2-5).",
       "provenance": {
-        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 3-6 (S. aureus diseases, diagnosis, MRSA).",
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 2-6 (S. aureus pathogenesis, diagnosis, resistance, treatment).",
         "locator": "stage \"assessment\", option c",
         "grade": "textbook_pointer",
-        "reviewStatus": "needs_clinician_review",
-        "url": "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/"
+        "reviewStatus": "needs_clinician_review"
       }
     },
     {
@@ -160,11 +155,10 @@ export const staphAureusAbscess = parseCase({
       "commits": false,
       "debrief": "Lab identification: Gram-stained smear (clusters among pus cells), culture on blood/nutrient agar, positive catalase (vs streptococci) and positive coagulase & DNase (p. 5).",
       "provenance": {
-        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 3-6 (S. aureus diseases, diagnosis, MRSA).",
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 2-6 (S. aureus pathogenesis, diagnosis, resistance, treatment).",
         "locator": "stage \"investigations\", option a",
         "grade": "textbook_pointer",
-        "reviewStatus": "needs_clinician_review",
-        "url": "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/"
+        "reviewStatus": "needs_clinician_review"
       }
     },
     {
@@ -178,11 +172,10 @@ export const staphAureusAbscess = parseCase({
       "commits": false,
       "debrief": "Lab identification: Gram-stained smear (clusters among pus cells), culture on blood/nutrient agar, positive catalase (vs streptococci) and positive coagulase & DNase (p. 5).",
       "provenance": {
-        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 3-6 (S. aureus diseases, diagnosis, MRSA).",
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 2-6 (S. aureus pathogenesis, diagnosis, resistance, treatment).",
         "locator": "stage \"investigations\", option b",
         "grade": "textbook_pointer",
-        "reviewStatus": "needs_clinician_review",
-        "url": "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/"
+        "reviewStatus": "needs_clinician_review"
       }
     },
     {
@@ -196,47 +189,44 @@ export const staphAureusAbscess = parseCase({
       "commits": false,
       "debrief": "Lab identification: Gram-stained smear (clusters among pus cells), culture on blood/nutrient agar, positive catalase (vs streptococci) and positive coagulase & DNase (p. 5).",
       "provenance": {
-        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 3-6 (S. aureus diseases, diagnosis, MRSA).",
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 2-6 (S. aureus pathogenesis, diagnosis, resistance, treatment).",
         "locator": "stage \"investigations\", option c",
         "grade": "textbook_pointer",
-        "reviewStatus": "needs_clinician_review",
-        "url": "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/"
+        "reviewStatus": "needs_clinician_review"
       }
     },
     {
       "id": "diagnosis-a",
       "phase": "test",
       "label": "Methicillin-resistant Staphylococcus aureus (MRSA) infection.",
-      "result": "The mecA changes the PBP receptor (PBP2a) and confers resistance to nearly all beta-lactams - except the 5th-generation anti-MRSA cephalosporins ceftaroline and ceftobiprole - this is MRSA.",
+      "result": "A mecA gene changes the penicillin-binding protein receptor and confers resistance to all beta-lactam antimicrobials, so this is MRSA (textbook p. 6). The ceftaroline and ceftobiprole exceptions are outside the textbook; clinician to confirm.",
       "minutes": 20,
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "Textbook resistance patterns (p. 6): penicillinase (plasmid, ~90%) vs MRSA (mecA - resistance across nearly all beta-lactams except ceftaroline/ceftobiprole) vs VRSA (linezolid or daptomycin - streptogramins are outdated here). Severity-stratified therapy applies; see treatment stage.",
+      "debrief": "Textbook resistance patterns (p. 6): penicillinase (plasmid, about 90% of S. aureus) vs MRSA (mecA, resistance to all beta-lactams; drug of choice vancomycin) vs VRSA (drug of choice linezolid or streptogramins). The textbook names vancomycin as the drug of choice for MRSA; oral options come from guidance outside the book (clinician to confirm).",
       "provenance": {
-        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 3-6 (S. aureus diseases, diagnosis, MRSA).",
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 2-6 (S. aureus pathogenesis, diagnosis, resistance, treatment).",
         "locator": "stage \"diagnosis\", option a",
         "grade": "textbook_pointer",
-        "reviewStatus": "needs_clinician_review",
-        "url": "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/"
+        "reviewStatus": "needs_clinician_review"
       }
     },
     {
       "id": "diagnosis-b",
       "phase": "test",
       "label": "Penicillinase-producing S. aureus treatable with cloxacillin.",
-      "result": "Plasmid penicillinase (about 90% of S. aureus) is overcome by penicillinase-resistant penicillins - but mecA-mediated resistance covers nearly all beta-lactams (except ceftaroline/ceftobiprole).",
+      "result": "Plasmid penicillinase (about 90% of S. aureus) is overcome by penicillinase-resistant penicillins such as methicillin, nafcillin and cloxacillin (textbook p. 6). mecA-mediated resistance covers all beta-lactams, so this route fails for MRSA.",
       "minutes": 20,
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "Textbook resistance patterns (p. 6): penicillinase (plasmid, ~90%) vs MRSA (mecA - resistance across nearly all beta-lactams except ceftaroline/ceftobiprole) vs VRSA (linezolid or daptomycin - streptogramins are outdated here). Severity-stratified therapy applies; see treatment stage.",
+      "debrief": "Textbook resistance patterns (p. 6): penicillinase (plasmid, about 90% of S. aureus) vs MRSA (mecA, resistance to all beta-lactams; drug of choice vancomycin) vs VRSA (drug of choice linezolid or streptogramins). The textbook names vancomycin as the drug of choice for MRSA; oral options come from guidance outside the book (clinician to confirm).",
       "provenance": {
-        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 3-6 (S. aureus diseases, diagnosis, MRSA).",
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 2-6 (S. aureus pathogenesis, diagnosis, resistance, treatment).",
         "locator": "stage \"diagnosis\", option b",
         "grade": "textbook_pointer",
-        "reviewStatus": "needs_clinician_review",
-        "url": "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/"
+        "reviewStatus": "needs_clinician_review"
       }
     },
     {
@@ -248,20 +238,19 @@ export const staphAureusAbscess = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "Textbook resistance patterns (p. 6): penicillinase (plasmid, ~90%) vs MRSA (mecA - resistance across nearly all beta-lactams except ceftaroline/ceftobiprole) vs VRSA (linezolid or daptomycin - streptogramins are outdated here). Severity-stratified therapy applies; see treatment stage.",
+      "debrief": "Textbook resistance patterns (p. 6): penicillinase (plasmid, about 90% of S. aureus) vs MRSA (mecA, resistance to all beta-lactams; drug of choice vancomycin) vs VRSA (drug of choice linezolid or streptogramins). The textbook names vancomycin as the drug of choice for MRSA; oral options come from guidance outside the book (clinician to confirm).",
       "provenance": {
-        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 3-6 (S. aureus diseases, diagnosis, MRSA).",
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 2-6 (S. aureus pathogenesis, diagnosis, resistance, treatment).",
         "locator": "stage \"diagnosis\", option c",
         "grade": "textbook_pointer",
-        "reviewStatus": "needs_clinician_review",
-        "url": "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/"
+        "reviewStatus": "needs_clinician_review"
       }
     },
     {
       "id": "treatment-a",
       "phase": "treatment",
-      "label": "Incision and drainage (I&D) with pus culture - the primary treatment - plus, for this moderate, hemodynamically stable abscess with fever and prior MRSA failure, an oral anti-MRSA agent such as TMP-SMX (or doxycycline / clindamycin) for 5-10 days. Reserve IV vancomycin for severe disease: hypotension/sepsis, deep or necrotizing infection, failed oral therapy or severe immunocompromise.",
-      "result": "Correct: Talan 2016 and Daum 2017 showed adjunctive oral TMP-SMX/clindamycin after I&D lowers failure and recurrence. IV vancomycin is severity-stratified, not automatic for a stable localized abscess. Textbook cross-reference (p. 6).",
+      "label": "Incision and drainage (I&D) with pus culture - the primary treatment - plus an oral anti-MRSA agent such as TMP-SMX for 5-10 days, given this moderate, hemodynamically stable abscess with fever and prior failure.",
+      "result": "Drainage is correct (textbook p. 5). The oral TMP-SMX option comes from trials and guidance outside this textbook (clinician to confirm). The textbook names vancomycin as the drug of choice for MRSA (p. 6), so this choice differs from the book and needs clinician review.",
       "minutes": 60,
       "effects": [],
       "complications": [
@@ -283,40 +272,37 @@ export const staphAureusAbscess = parseCase({
           ],
           "text": "The patient starts to respond to this treatment. The size of the change is illustrative, not a measured rate.",
           "provenance": {
-            "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 3-6 (S. aureus diseases, diagnosis, MRSA).",
+            "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 2-6 (S. aureus pathogenesis, diagnosis, resistance, treatment).",
             "locator": "stage \"treatment\", option a",
             "grade": "textbook_pointer",
-            "reviewStatus": "needs_clinician_review",
-            "url": "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/"
+            "reviewStatus": "needs_clinician_review"
           }
         }
       ],
       "commits": true,
-      "debrief": "Prevention in hospitals: hand hygiene, contact precautions for MRSA patients, mupirocin or relocation for carrier healthcare workers; no vaccine exists yet (p. 6).",
+      "debrief": "Prevention in hospitals: hand hygiene, contact precautions for MRSA patients, mupirocin or relocation for carrier healthcare workers; no vaccine is available yet (p. 6).",
       "provenance": {
-        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 3-6 (S. aureus diseases, diagnosis, MRSA).",
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 2-6 (S. aureus pathogenesis, diagnosis, resistance, treatment).",
         "locator": "stage \"treatment\", option a",
         "grade": "textbook_pointer",
-        "reviewStatus": "needs_clinician_review",
-        "url": "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/"
+        "reviewStatus": "needs_clinician_review"
       }
     },
     {
       "id": "treatment-b",
       "phase": "treatment",
       "label": "High-dose oral amoxicillin for 5 days.",
-      "result": "Amoxicillin is a beta-lactam; mecA-mediated MRSA is resistant to it (the only beta-lactam exceptions are ceftaroline and ceftobiprole).",
+      "result": "Amoxicillin is a beta-lactam, and MRSA is resistant to all beta-lactams (textbook p. 6). Amoxicillin does not treat an MRSA abscess.",
       "minutes": 60,
       "effects": [],
       "complications": [],
       "commits": true,
-      "debrief": "Prevention in hospitals: hand hygiene, contact precautions for MRSA patients, mupirocin or relocation for carrier healthcare workers; no vaccine exists yet (p. 6).",
+      "debrief": "Prevention in hospitals: hand hygiene, contact precautions for MRSA patients, mupirocin or relocation for carrier healthcare workers; no vaccine is available yet (p. 6).",
       "provenance": {
-        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 3-6 (S. aureus diseases, diagnosis, MRSA).",
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 2-6 (S. aureus pathogenesis, diagnosis, resistance, treatment).",
         "locator": "stage \"treatment\", option b",
         "grade": "textbook_pointer",
-        "reviewStatus": "needs_clinician_review",
-        "url": "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/"
+        "reviewStatus": "needs_clinician_review"
       }
     },
     {
@@ -328,13 +314,12 @@ export const staphAureusAbscess = parseCase({
       "effects": [],
       "complications": [],
       "commits": true,
-      "debrief": "Prevention in hospitals: hand hygiene, contact precautions for MRSA patients, mupirocin or relocation for carrier healthcare workers; no vaccine exists yet (p. 6).",
+      "debrief": "Prevention in hospitals: hand hygiene, contact precautions for MRSA patients, mupirocin or relocation for carrier healthcare workers; no vaccine is available yet (p. 6).",
       "provenance": {
-        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 3-6 (S. aureus diseases, diagnosis, MRSA).",
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 2-6 (S. aureus pathogenesis, diagnosis, resistance, treatment).",
         "locator": "stage \"treatment\", option c",
         "grade": "textbook_pointer",
-        "reviewStatus": "needs_clinician_review",
-        "url": "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/"
+        "reviewStatus": "needs_clinician_review"
       }
     }
   ],
@@ -346,11 +331,11 @@ export const staphAureusAbscess = parseCase({
   ],
   "outcomes": {
     "good": "After drainage and targeted antibiotics, the fever settles over the following days and the wound granulates. He is educated about nasal carriage and hygiene to prevent recurrence.",
-    "poor": "The undrained abscess seeded the bloodstream. He progressed to invasive staphylococcal sepsis requiring ICU care."
+    "poor": "The undrained abscess seeded the bloodstream. He progressed to invasive staphylococcal sepsis requiring ICU care. (Spread through the blood is textbook p. 2; the ICU course is a clinical illustration not in the book.)"
   },
   "pearls": [
-    "A pus collection must be drained - antibiotics alone are not enough (p. 5).",
-    "Catalase test: staphylococci positive, streptococci negative (p. 5).",
-    "mecA = altered PBP2a = resistance to nearly all beta-lactams EXCEPT ceftaroline/ceftobiprole. I&D is primary; antibiotic route follows severity."
+    "Any pus collection, e.g. an abscess, has to be surgically evacuated; antibiotics follow susceptibility testing (p. 5).",
+    "Catalase test: staphylococci are positive, streptococci and enterococci are negative (p. 5).",
+    "mecA changes the penicillin-binding protein and gives resistance to all beta-lactams; the textbook names vancomycin as the drug of choice for MRSA (p. 6). I&D is primary (p. 5)."
   ]
 })
