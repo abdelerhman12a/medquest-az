@@ -1,10 +1,12 @@
 // Procedural body for the causal player, built in code only. Every shape is one of: a ring loft
 // (a smooth tube with elliptical rings, for torso, neck, limbs, gown and trousers), a scaled
-// sphere (head, face features, hands, feet, decals) or a capsule (fingers). No model file, image,
-// texture file or loader is used. Coordinates are adult body units (about 1 unit = 0.47 m, feet
-// near y = -1.9, crown near y = 1.92). Child and female variants come from figureProportions().
-// Visible signs add small visual cues (pale, flushed, sweaty, bluish, yellow, spots, sunken
-// eyes, neck nodes, bull neck) through the `cues` option; see bodyCues() in src/engine/body.js.
+// sphere (head, face features, hands, feet, decals) or a capsule (fingers, hair strands). The skin
+// texture is painted on a canvas at run time (pores, fine noise, faint veins, redness). No model
+// file, image, texture file or loader is used. Coordinates are adult body units (about 1 unit =
+// 0.47 m, feet near y = -1.9, crown near y = 1.92). Child and female variants come from
+// figureProportions(). Visible signs add small visual cues (pale, flushed, sweaty, bluish, yellow,
+// spots, sunken eyes, neck nodes, bull neck) through the `cues` option; see bodyCues() in
+// src/engine/body.js. swapCharacter() lets a character loaded by the caller replace the body.
 import * as THREE from 'three'
 import { figureProportions, ADULT_BODY } from '../../src/engine/body.js'
 
@@ -36,19 +38,30 @@ const CHIN = ADULT_BODY.chinY
 const SHOULDER_X = 0.37
 const SHOULDER_Y = 1.18
 const HIP_X = 0.155
+const BLINK_PERIOD = 4.6 // seconds between blinks (idle motion)
+const BLINK_TIME = 0.16 // seconds a blink takes
 
 // Smooth tube made from elliptical rings, ordered top to bottom. Rings are joined with two
 // triangles per segment and closed with flat caps (separate vertices, so the rim stays crisp).
-export function ringLoft(rings, segments = 28) {
+// opts.fold = { amp, count } adds soft vertical folds (radius varies around the ring) for cloth.
+export function ringLoft(rings, segments = 28, opts = {}) {
   const sorted = [...rings].sort((a, b) => b.y - a.y)
   const n = sorted.length
   const positions = []
+  const uvs = []
   const indices = []
+  const fold = opts.fold || null
   const ringPoint = (r, i) => {
     const a = (i / segments) * Math.PI * 2
-    return [(r.cx || 0) + Math.cos(a) * r.rx, r.y, (r.cz || 0) + Math.sin(a) * r.rz]
+    const k = fold ? 1 + fold.amp * Math.sin(a * fold.count) : 1
+    return [(r.cx || 0) + Math.cos(a) * r.rx * k, r.y, (r.cz || 0) + Math.sin(a) * r.rz * k]
   }
-  for (const r of sorted) for (let i = 0; i < segments; i++) positions.push(...ringPoint(r, i))
+  for (let j = 0; j < n; j++) {
+    for (let i = 0; i < segments; i++) {
+      positions.push(...ringPoint(sorted[j], i))
+      uvs.push(i / segments, j / Math.max(1, n - 1))
+    }
+  }
   for (let j = 0; j < n - 1; j++) {
     for (let i = 0; i < segments; i++) {
       const i2 = (i + 1) % segments
@@ -61,8 +74,13 @@ export function ringLoft(rings, segments = 28) {
   }
   const cap = (r, top) => {
     const base = positions.length / 3
+    const v = top ? 0 : 1
     positions.push(r.cx || 0, r.y, r.cz || 0)
-    for (let i = 0; i < segments; i++) positions.push(...ringPoint(r, i))
+    uvs.push(0.5, 0.5)
+    for (let i = 0; i < segments; i++) {
+      positions.push(...ringPoint(r, i))
+      uvs.push(i / segments, v)
+    }
     for (let i = 0; i < segments; i++) {
       const p1 = base + 1 + i
       const p2 = base + 1 + ((i + 1) % segments)
@@ -74,6 +92,7 @@ export function ringLoft(rings, segments = 28) {
   cap(sorted[n - 1], false)
   const g = new THREE.BufferGeometry()
   g.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3))
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2))
   g.setIndex(indices)
   g.computeVertexNormals()
   return g
@@ -104,13 +123,84 @@ export function skinColorFor(cues = []) {
   return c
 }
 
-function materials(P, cues) {
+// Skin texture painted on a small canvas: fine grain, pores, a few faint veins and soft redness.
+// Used both as colour (near white, so the skin colour still shows) and as a bump map. Returns null
+// outside the browser, where the plain material is used.
+export function makeSkinTexture() {
+  if (typeof document === 'undefined') return null
+  const S = 256
+  const c = document.createElement('canvas')
+  c.width = S
+  c.height = S
+  const ctx = c.getContext('2d')
+  if (!ctx) return null
+  const img = ctx.createImageData(S, S)
+  let seed = 7
+  const rnd = () => {
+    seed = (seed * 16807) % 2147483647
+    return seed / 2147483647
+  }
+  for (let y = 0; y < S; y++) {
+    for (let x = 0; x < S; x++) {
+      const v = Math.round(236 + rnd() * 19)
+      const o = (y * S + x) * 4
+      img.data[o] = v
+      img.data[o + 1] = v
+      img.data[o + 2] = v
+      img.data[o + 3] = 255
+    }
+  }
+  ctx.putImageData(img, 0, 0)
+  // Soft redness blotches
+  for (let i = 0; i < 14; i++) {
+    const x = rnd() * S
+    const y = rnd() * S
+    const g = ctx.createRadialGradient(x, y, 1, x, y, 20 + rnd() * 26)
+    g.addColorStop(0, 'rgba(210,90,80,0.10)')
+    g.addColorStop(1, 'rgba(210,90,80,0)')
+    ctx.fillStyle = g
+    ctx.fillRect(0, 0, S, S)
+  }
+  // Pores: tiny dark dots
+  ctx.fillStyle = 'rgba(110,80,62,0.32)'
+  for (let i = 0; i < 1100; i++) {
+    ctx.beginPath()
+    ctx.arc(rnd() * S, rnd() * S, 0.45 + rnd() * 0.7, 0, Math.PI * 2)
+    ctx.fill()
+  }
+  // Faint veins: a few wandering curves
+  ctx.lineWidth = 1
+  for (let i = 0; i < 6; i++) {
+    ctx.strokeStyle = 'rgba(120,70,100,0.16)'
+    ctx.beginPath()
+    let x = rnd() * S
+    let y = rnd() * S
+    ctx.moveTo(x, y)
+    for (let k = 0; k < 6; k++) {
+      x += (rnd() - 0.5) * 60
+      y += 14 + rnd() * 10
+      ctx.lineTo(x, y)
+    }
+    ctx.stroke()
+  }
+  const tex = new THREE.CanvasTexture(c)
+  tex.wrapS = THREE.RepeatWrapping
+  tex.wrapT = THREE.RepeatWrapping
+  tex.colorSpace = THREE.SRGBColorSpace
+  return tex
+}
+
+function materials(P, cues, skinTex) {
   const std = (color, roughness, extra) => new THREE.MeshStandardMaterial({ color, roughness, metalness: 0, ...extra })
   const skinColor = skinColorFor(cues)
-  // Skin: a soft sheen and a faint warm glow give a light, subsurface-like edge without textures.
+  // Skin: a soft sheen and a faint warm glow give a light, subsurface-like edge, plus the painted
+  // texture for pores and fine detail.
   const skin = new THREE.MeshPhysicalMaterial({
     color: skinColor,
-    roughness: 0.52,
+    map: skinTex || null,
+    bumpMap: skinTex || null,
+    bumpScale: 0.6,
+    roughness: 0.5,
     metalness: 0,
     sheen: 0.35,
     sheenRoughness: 0.45,
@@ -127,6 +217,14 @@ function materials(P, cues) {
     transparent: true,
     opacity: 0.85,
   })
+  // Eyes are wet: a clear coat on the white and the iris gives a moving specular highlight.
+  const eyeSclera = new THREE.MeshPhysicalMaterial({
+    color: cues.includes('jaundice') ? PALETTE.scleraJaundice : PALETTE.sclera,
+    roughness: 0.2,
+    clearcoat: 0.7,
+    clearcoatRoughness: 0.1,
+  })
+  const iris = new THREE.MeshPhysicalMaterial({ color: PALETTE.iris, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.08 })
   return {
     skin,
     skinShade: new THREE.MeshStandardMaterial({ color: shade, roughness: 0.6, metalness: 0 }),
@@ -134,8 +232,8 @@ function materials(P, cues) {
     gown: std(PALETTE.gown, 0.85),
     trousers: std(PALETTE.trousers, 0.85),
     shoe: std(PALETTE.shoe, 0.45),
-    sclera: std(cues.includes('jaundice') ? PALETTE.scleraJaundice : PALETTE.sclera, 0.25),
-    iris: std(PALETTE.iris, 0.3),
+    sclera: eyeSclera,
+    iris,
     pupil: std(PALETTE.pupil, 0.2),
     lip: std(cues.includes('cyanosis') ? PALETTE.lipCyanosis : PALETTE.lip, 0.4),
     lipLine: std(PALETTE.lipLine, 0.5),
@@ -194,6 +292,34 @@ function legRings(side, P) {
   ]
 }
 
+// Hair strands: thin capsules laid on the surface of the hair cap, running from crown to brow.
+function hairStrands(m, r) {
+  const group = new THREE.Group()
+  group.name = 'hair-strands'
+  const center = [0, r(1.72), -0.01]
+  const radii = [0.158, 0.21, 0.19]
+  const up = new THREE.Vector3(0, 1, 0)
+  const geo = new THREE.CapsuleGeometry(0.0055, 0.13, 3, 6)
+  for (const phi of [0.42, 0.62]) {
+    for (let k = 0; k < 9; k++) {
+      const th = (k / 9) * Math.PI * 2 + phi
+      const sp = Math.sin(phi)
+      const cp = Math.cos(phi)
+      const p = new THREE.Vector3(
+        center[0] + radii[0] * 1.012 * sp * Math.cos(th),
+        center[1] + radii[1] * 1.012 * cp,
+        center[2] + radii[2] * 1.012 * sp * Math.sin(th),
+      )
+      const tangent = new THREE.Vector3(radii[0] * cp * Math.cos(th), -radii[1] * sp, radii[2] * cp * Math.sin(th)).normalize()
+      const s = mesh(geo, m.hair, 'hair-strand')
+      s.position.copy(p)
+      s.quaternion.setFromUnitVectors(up, tangent)
+      group.add(s)
+    }
+  }
+  return group
+}
+
 function buildHead(m, P, cues) {
   const head = new THREE.Group()
   head.name = 'head'
@@ -212,20 +338,28 @@ function buildHead(m, P, cues) {
     head.add(ellipsoid(0.026, 0.05, 0.03, skin, [s * 0.148, r(1.685), -0.005], null, `ear-${side}`))
     head.add(ellipsoid(0.012, 0.03, 0.014, m.skinShade, [s * 0.152, r(1.685), 0.01], null, `ear-inner-${side}`))
   }
-  head.add(ellipsoid(0.12, 0.022, 0.03, skin, [0, r(1.765), 0.145], null, 'brow-ridge'))
+  // Brow ridge: a firmer bar over the eye sockets, with a soft hollow at the bridge.
+  head.add(ellipsoid(0.12, 0.024, 0.032, skin, [0, r(1.765), 0.145], null, 'brow-ridge'))
+  head.add(ellipsoid(0.05, 0.02, 0.02, skin, [0, r(1.73), 0.152], null, 'brow-bridge'))
   // Nose: bridge, tip and two nostrils.
   head.add(ellipsoid(0.02, 0.055, 0.028, skin, [0, r(1.66), 0.165], [0.25, 0, 0], 'nose-bridge'))
   head.add(ellipsoid(0.03, 0.026, 0.03, skin, [0, r(1.615), 0.178], null, 'nose-tip'))
   for (const s of [-1, 1]) {
     head.add(ellipsoid(0.009, 0.006, 0.006, m.skinShade, [s * 0.016, r(1.608), 0.19], null, `nostril-${s < 0 ? 'l' : 'r'}`))
   }
-  // Eyes: a white eyeball, an iris and pupil, and a relaxed upper lid that hides the top quarter.
+  // Eyes: a white eyeball, an iris with a clear coat (for the highlight), a pupil, a relaxed upper
+  // lid that hides the top quarter, and a row of lashes on the lid edge. The lids blink in useFrame.
+  head.userData.lids = []
   for (const s of [-1, 1]) {
     const side = s < 0 ? 'l' : 'r'
-    head.add(ellipsoid(0.028, 0.016, 0.013, m.sclera, [s * 0.058, r(1.725), 0.158], null, `eye-${side}`))
+    head.add(ellipsoid(0.028, 0.017, 0.013, m.sclera, [s * 0.058, r(1.725), 0.158], null, `eye-${side}`))
     head.add(ellipsoid(0.0105, 0.0105, 0.008, m.iris, [s * 0.058, r(1.725), 0.169], null, `iris-${side}`))
     head.add(ellipsoid(0.005, 0.005, 0.004, m.pupil, [s * 0.058, r(1.725), 0.176], null, `pupil-${side}`))
-    head.add(ellipsoid(0.031, 0.011, 0.017, skin, [s * 0.058, r(1.752), 0.158], null, `lid-${side}`))
+    const lidY = r(1.752)
+    const lid = ellipsoid(0.031, 0.011, 0.017, skin, [s * 0.058, lidY, 0.158], null, `lid-${side}`)
+    head.add(lid)
+    head.userData.lids.push({ mesh: lid, base: lidY })
+    head.add(ellipsoid(0.03, 0.0045, 0.007, m.hair, [s * 0.058, lidY + 0.0095, 0.166], [0, 0, s * 0.05], `lashes-${side}`))
     const socket = ellipsoid(0.034, 0.02, 0.018, m.skinShade, [s * 0.058, r(1.7), 0.14], null, `socket-${side}`)
     socket.visible = cues.includes('sunkenEyes')
     head.add(socket)
@@ -234,17 +368,18 @@ function buildHead(m, P, cues) {
     blush.visible = cues.includes('flush')
     head.add(blush)
   }
-  // Mouth: upper and lower lip with a dark line between them.
+  // Mouth: upper and lower lip with a dark line between them, and a soft chin crease.
   head.add(ellipsoid(0.038, 0.009, 0.012, m.lip, [0, r(1.508), 0.158], null, 'lip-upper'))
   head.add(ellipsoid(0.04, 0.011, 0.014, m.lip, [0, r(1.49), 0.152], null, 'lip-lower'))
   head.add(ellipsoid(0.034, 0.002, 0.008, m.lipLine, [0, r(1.499), 0.165], null, 'mouth-line'))
-  // Hair: a close cap that ends above the brows. Female hair adds a mass behind the head and two
-  // side locks that fall toward the shoulders.
+  // Hair: a close cap that ends above the brows, with strands laid over it. Female hair adds a mass
+  // behind the head and two side locks that fall toward the shoulders.
   const cap = new THREE.SphereGeometry(1, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.3)
   const hair = mesh(cap, m.hair, 'hair-cap')
   hair.scale.set(0.158, 0.21, 0.19)
   hair.position.set(0, r(1.72), -0.01)
   head.add(hair)
+  head.add(hairStrands(m, r))
   if (P.female) {
     head.add(ellipsoid(0.17, 0.3, 0.12, m.hair, [0, r(1.5), -0.1], null, 'hair-back'))
     for (const s of [-1, 1]) {
@@ -255,8 +390,9 @@ function buildHead(m, P, cues) {
   if (cues.includes('sweat')) {
     const beadGeo = new THREE.SphereGeometry(0.011, 10, 8)
     for (const [x, y, z] of [[-0.07, 0.42, 0.152], [0.09, 0.38, 0.156], [0.0, 0.47, 0.138], [-0.03, 0.1, 0.168]]) {
-      head.add(mesh(beadGeo, m.sweat, 'sweat-bead'))
-      head.children[head.children.length - 1].position.set(x, y, z)
+      const bead = mesh(beadGeo, m.sweat, 'sweat-bead')
+      bead.position.set(x, y, z)
+      head.add(bead)
     }
   }
   return head
@@ -267,14 +403,14 @@ function buildArm(side, m, P) {
   shoulder.name = side < 0 ? 'arm-l' : 'arm-r'
   shoulder.position.set(side * SHOULDER_X, SHOULDER_Y, 0)
   shoulder.rotation.z = side * 0.1
-  // Deltoid cap and a short gown sleeve over the top of the upper arm.
+  // Deltoid cap and a gown sleeve that tapers from the shoulder to the elbow, with soft folds.
   shoulder.add(ellipsoid(0.112, 0.105, 0.11, m.gown, [0, 0.01, 0]))
   const sleeve = ringLoft([
-    { y: 0.03, rx: 0.118, rz: 0.114 },
-    { y: -0.14, rx: 0.114, rz: 0.11 },
-    { y: -0.3, rx: 0.106, rz: 0.102 },
-    { y: -0.36, rx: 0.1, rz: 0.1 },
-  ])
+    { y: 0.03, rx: 0.12, rz: 0.116 },
+    { y: -0.14, rx: 0.116, rz: 0.112 },
+    { y: -0.3, rx: 0.108, rz: 0.104 },
+    { y: -0.36, rx: 0.104, rz: 0.102 },
+  ], 28, { fold: { amp: 0.03, count: 4 } })
   shoulder.add(mesh(sleeve, m.gown, 'sleeve'))
   const upper = ringLoft([
     { y: 0.0, rx: 0.09, rz: 0.092 },
@@ -294,18 +430,25 @@ function buildArm(side, m, P) {
     { y: -0.56, rx: 0.042, rz: 0.042 },
   ])
   elbow.add(mesh(forearm, m.skin, 'forearm'))
-  // Hand: a palm, four capsule fingers and a thumb.
+  // Hand: a palm with knuckles, four fingers of two jointed segments each, and a thumb.
   const hand = new THREE.Group()
   hand.name = 'hand'
   hand.position.set(0, -0.56, 0)
-  hand.add(ellipsoid(0.05, 0.07, 0.026, m.skin, [0, -0.09, 0], null, 'palm'))
+  hand.add(ellipsoid(0.052, 0.068, 0.027, m.skin, [0, -0.09, 0], null, 'palm'))
   for (const x of [-0.03, -0.01, 0.011, 0.031]) {
-    const finger = mesh(new THREE.CapsuleGeometry(0.0125, 0.05, 4, 8), m.skin, 'finger')
-    finger.position.set(x, -0.2, 0)
-    hand.add(finger)
+    const knuckle = mesh(new THREE.SphereGeometry(0.0125, 8, 6), m.skin, 'knuckle')
+    knuckle.position.set(x, -0.158, 0)
+    hand.add(knuckle)
+    const proximal = mesh(new THREE.CapsuleGeometry(0.0118, 0.032, 3, 6), m.skin, 'finger')
+    proximal.position.set(x, -0.188, -0.002)
+    hand.add(proximal)
+    const distal = mesh(new THREE.CapsuleGeometry(0.0108, 0.028, 3, 6), m.skin, 'finger')
+    distal.position.set(x, -0.226, -0.008)
+    distal.rotation.x = 0.25
+    hand.add(distal)
   }
-  const thumb = mesh(new THREE.CapsuleGeometry(0.014, 0.045, 4, 8), m.skin, 'thumb')
-  thumb.position.set(side * 0.05, -0.1, 0.005)
+  const thumb = mesh(new THREE.CapsuleGeometry(0.0135, 0.04, 3, 6), m.skin, 'thumb')
+  thumb.position.set(side * 0.05, -0.1, 0.006)
   thumb.rotation.z = -side * 0.6
   hand.add(thumb)
   elbow.add(hand)
@@ -318,13 +461,15 @@ function buildArm(side, m, P) {
 export function buildFigure(variant = {}, extras = {}) {
   const P = figureProportions(variant)
   const cues = extras.cues || []
-  const m = materials(P, cues)
+  const skinTex = makeSkinTexture()
+  const m = materials(P, cues, skinTex)
   // Root sits at the world origin, so markers, floor and contact glow share one frame. The body
   // group is lifted by centerY so the figure stands centred on the origin.
   const root = new THREE.Group()
   root.name = 'figure'
 
   const body = new THREE.Group()
+  body.name = 'procedural-body'
   body.scale.setScalar(P.scale)
   body.position.y = -P.centerY
   root.add(body)
@@ -357,7 +502,8 @@ export function buildFigure(variant = {}, extras = {}) {
   chest.name = 'chest'
   upper.add(chest)
   const gownRings = torsoRings(P).filter(r => r.y >= 0.06).map(r => ({ y: r.y - PIVOT, rx: r.rx + 0.022, rz: r.rz + 0.02 }))
-  chest.add(mesh(ringLoft(gownRings), m.gown, 'gown'))
+  // The gown has soft vertical folds on the bodice, which read as cloth rather than a tube.
+  chest.add(mesh(ringLoft(gownRings, 28, { fold: { amp: 0.018, count: 7 } }), m.gown, 'gown'))
   if (cues.includes('roseSpots')) {
     // Rose spots on the trunk, seated on the gown front.
     for (const [x, y] of [[-0.1, 0.9], [0.05, 0.84], [0.12, 0.7], [-0.07, 0.64], [0.02, 0.56], [-0.12, 0.5], [0.09, 0.45]]) {
@@ -385,6 +531,10 @@ export function buildFigure(variant = {}, extras = {}) {
   armL.position.y -= PIVOT
   armR.position.y -= PIVOT
   chest.add(armL, armR)
+  // Shoulder slope: a soft gown bridge that joins each arm to the top of the torso.
+  for (const s of [-1, 1]) {
+    chest.add(ellipsoid(0.1, 0.06, 0.12, m.gown, [s * 0.3, SHOULDER_Y - 0.05 - PIVOT, 0], [0, 0, -s * 0.18], `shoulder-${s < 0 ? 'l' : 'r'}`))
+  }
 
   // Contact glow under the feet (painted by the caller's texture when given), and a soft
   // shadow from the key light on the floor plane.
@@ -412,14 +562,42 @@ export function buildFigure(variant = {}, extras = {}) {
   })
 
   const allMaterials = Object.values(m)
-  return { root, body, upper, chest, head, armL, armR, figure: P, materials: allMaterials, cues }
+  const textures = skinTex ? [skinTex] : []
+  return { root, body, upper, chest, head, armL, armR, figure: P, materials: allMaterials, textures, cues, lids: head.userData.lids }
 }
 
-// Free every geometry and material the figure created (called when the view unmounts).
+// Hands the body over to a character the caller has already loaded (an Object3D, for example a
+// scene from a 3D character file, normalised to the same frame: feet near y = -1.9, centred on
+// the origin). This file itself never loads anything.
+// The procedural body is hidden, not deleted, so restoring it is one call. Sign markers and the
+// floor stay in place. Returns a function that puts the procedural body back.
+export function swapCharacter(built, object3d) {
+  if (!built || !built.root || !object3d) return () => {}
+  built.body.visible = false
+  built.root.add(object3d)
+  built.character = object3d
+  return () => {
+    built.root.remove(object3d)
+    built.body.visible = true
+    built.character = null
+  }
+}
+
+// Idle blink: the upper lids drop for a short moment every few seconds. Returns nothing; call it
+// each frame with the elapsed time in seconds.
+export function applyBlink(built, t) {
+  if (!built || !built.lids) return
+  const phase = t % BLINK_PERIOD
+  const k = phase < BLINK_TIME ? Math.sin((phase / BLINK_TIME) * Math.PI) : 0
+  for (const lid of built.lids) lid.mesh.position.y = lid.base - 0.012 * k
+}
+
+// Free every geometry, material and texture the figure created (called when the view unmounts).
 export function disposeFigure(built) {
   if (!built || !built.root) return
   built.root.traverse(o => {
     if (o.geometry) o.geometry.dispose()
   })
   for (const mat of built.materials || []) mat.dispose()
+  for (const tex of built.textures || []) tex.dispose()
 }

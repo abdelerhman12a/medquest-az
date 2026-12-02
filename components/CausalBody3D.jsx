@@ -9,7 +9,7 @@ import { Component, useEffect, useMemo } from 'react'
 import * as THREE from 'three'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { figureMarkerPosition } from '../src/engine/body.js'
-import { buildFigure, disposeFigure } from './body/buildBody.js'
+import { buildFigure, disposeFigure, swapCharacter, applyBlink } from './body/buildBody.js'
 
 const MARK = '#ffc24b'
 
@@ -32,7 +32,7 @@ function makeShadowTexture() {
   return tex
 }
 
-function Figure({ markers, breathingPeriod, sex, child, cues, reduceMotion }) {
+function Figure({ markers, breathingPeriod, sex, child, cues, reduceMotion, character }) {
   const cueKey = cues.join(',')
   const built = useMemo(() => {
     const shadowTexture = makeShadowTexture()
@@ -45,6 +45,13 @@ function Figure({ markers, breathingPeriod, sex, child, cues, reduceMotion }) {
     disposeFigure(built)
     if (built.shadowTexture) built.shadowTexture.dispose()
   }, [built])
+
+  // A character supplied by the caller replaces the procedural body; markers stay.
+  useEffect(() => {
+    if (!character) return undefined
+    const restore = swapCharacter(built, character)
+    return restore
+  }, [built, character])
 
   const placed = useMemo(
     () => markers.map(m => ({ id: m.id, p: figureMarkerPosition(m.x, m.y, { sex, child }) })),
@@ -61,10 +68,14 @@ function Figure({ markers, breathingPeriod, sex, child, cues, reduceMotion }) {
     } else {
       built.chest.scale.set(1, 1, 1)
     }
+    // Idle motion: slow head turn, a small weight shift through the trunk, arms that drift a little
+    // and regular blinks.
     built.head.rotation.y = 0.05 * Math.sin(t * 0.5)
     built.head.rotation.x = 0.02 * Math.sin(t * 0.37)
+    built.body.rotation.z = 0.008 * Math.sin(t * 0.23)
     built.armL.rotation.x = 0.02 * Math.sin(t * 0.6)
     built.armR.rotation.x = -0.02 * Math.sin(t * 0.6)
+    applyBlink(built, t)
   })
 
   return (
@@ -81,7 +92,7 @@ function Figure({ markers, breathingPeriod, sex, child, cues, reduceMotion }) {
   )
 }
 
-export function BodyCanvas({ markers, breathingPeriod, sex, child, cues = [], reduceMotion }) {
+export function BodyCanvas({ markers, breathingPeriod, sex, child, cues = [], reduceMotion, character }) {
   // A child is about 0.56 of adult height, so the camera comes closer to fill the same frame.
   const distance = child ? 5.3 : 8.2
   return (
@@ -90,13 +101,18 @@ export function BodyCanvas({ markers, breathingPeriod, sex, child, cues = [], re
       camera={{ position: [0, 0.05, distance], fov: 30 }}
       dpr={[1, 1.5]}
       gl={{ antialias: true, alpha: true, powerPreference: 'low-power' }}
+      onCreated={({ gl }) => {
+        // Softer shadow edges, at a small cost (one shadow map, 512 pixels square).
+        gl.shadowMap.type = THREE.PCFSoftShadowMap
+      }}
       aria-label="Patient body, drawn in 3D"
       role="img"
     >
-      {/* soft sky and ground light, a warm key with a soft shadow, a cool fill and a cyan rim */}
-      <hemisphereLight args={['#dbe9ff', '#1a2440', 0.75]} />
+      {/* three-point light: a warm key from the upper front with a soft shadow, a cool fill from
+          the left, a cyan rim from behind, and a soft sky and ground light */}
+      <hemisphereLight args={['#dbe9ff', '#1a2440', 0.7]} />
       <directionalLight
-        position={[2.5, 3.5, 4]}
+        position={[0.9, 4.6, 3.4]}
         intensity={1.5}
         color="#fff4e8"
         castShadow
@@ -109,6 +125,7 @@ export function BodyCanvas({ markers, breathingPeriod, sex, child, cues = [], re
         shadow-camera-near={1}
         shadow-camera-far={12}
         shadow-bias={-0.0008}
+        shadow-radius={4}
       />
       <directionalLight position={[-3, 1.5, 3]} intensity={0.55} color="#a8c8ff" />
       <directionalLight position={[0, 2.5, -4]} intensity={1.1} color="#7fe7ff" />
@@ -119,6 +136,7 @@ export function BodyCanvas({ markers, breathingPeriod, sex, child, cues = [], re
         child={child}
         cues={cues}
         reduceMotion={reduceMotion}
+        character={character}
       />
     </Canvas>
   )
@@ -142,7 +160,9 @@ export class BodyErrorBoundary extends Component {
   }
 }
 
-export default function CausalBody3D({ markers, breathingPeriod, fallback, variant = {}, cues = [], reduceMotion = false }) {
+// `character` is an optional three.js object the caller has already loaded (see swapCharacter).
+// This component loads nothing itself.
+export default function CausalBody3D({ markers, breathingPeriod, fallback, variant = {}, cues = [], reduceMotion = false, character = null }) {
   const sex = variant.sex === 'female' ? 'female' : 'male'
   const child = Boolean(variant.child)
   return (
@@ -155,6 +175,7 @@ export default function CausalBody3D({ markers, breathingPeriod, fallback, varia
           child={child}
           cues={cues}
           reduceMotion={reduceMotion}
+          character={character}
         />
       </BodyErrorBoundary>
     </div>
