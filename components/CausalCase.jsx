@@ -88,7 +88,9 @@ export function CausalCase({ caseId, seed = 1 }) {
 
   const body = useMemo(() => (run ? bodySignState(run) : null), [run])
   const markers = useMemo(() => (body ? markerPlacements(body.visible) : []), [body])
-  const breathingPeriod = body && body.vitals ? breathingPeriodSeconds(body.vitals.rr) : null
+  // Reduced motion: no breathing animation in the 3D body (the rate is still shown as a number).
+  const reduceMotion = typeof window !== 'undefined' && Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const breathingPeriod = !reduceMotion && body && body.vitals ? breathingPeriodSeconds(body.vitals.rr) : null
   const taken = useMemo(() => (run ? activeSteps(run) : []), [run])
   const verdict = useMemo(() => (run && finished ? compareWithPreferred(run) : null), [run, finished])
   const hidden = useMemo(() => (run && finished ? revealHidden(run) : null), [run, finished])
