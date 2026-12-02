@@ -70,7 +70,7 @@ export const cholera = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 76-81 (Vibrios, V. cholerae, cholera toxin, diagnosis, treatment).",
         "locator": "presentation, inspection finding 1: Sunken eyes with dark shadows",
-        "grade": "textbook_pointer",
+        "grade": "not_sourced",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.who.int/news-room/fact-sheets/detail/cholera"
       }
@@ -88,7 +88,7 @@ export const cholera = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 76-81 (Vibrios, V. cholerae, cholera toxin, diagnosis, treatment).",
         "locator": "presentation, inspection finding 2: Pinched skin on the forearm stays tented (poor turgor)",
-        "grade": "textbook_pointer",
+        "grade": "not_sourced",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.who.int/news-room/fact-sheets/detail/cholera"
       }
@@ -106,7 +106,7 @@ export const cholera = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 76-81 (Vibrios, V. cholerae, cholera toxin, diagnosis, treatment).",
         "locator": "presentation, inspection finding 3: Pale, ashen skin",
-        "grade": "textbook_pointer",
+        "grade": "not_sourced",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.who.int/news-room/fact-sheets/detail/cholera"
       }
@@ -230,7 +230,7 @@ export const cholera = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "O1 splits into serotypes (Ogawa, Inaba, Hikojima) and biotypes (classical vs El Tor); El Tor can produce a chronic carrier state (p. 78).",
+      "debrief": "O1 splits into serotypes (Ogawa, Inaba, Hikojima) and biotypes (classical vs El Tor); El Tor can produce a chronic carrier state (pp. 78, 80).",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 76-81 (Vibrios, V. cholerae, cholera toxin, diagnosis, treatment).",
         "locator": "stage \"diagnosis\", option a",
@@ -248,7 +248,7 @@ export const cholera = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "O1 splits into serotypes (Ogawa, Inaba, Hikojima) and biotypes (classical vs El Tor); El Tor can produce a chronic carrier state (p. 78).",
+      "debrief": "O1 splits into serotypes (Ogawa, Inaba, Hikojima) and biotypes (classical vs El Tor); El Tor can produce a chronic carrier state (pp. 78, 80).",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 76-81 (Vibrios, V. cholerae, cholera toxin, diagnosis, treatment).",
         "locator": "stage \"diagnosis\", option b",
@@ -266,7 +266,7 @@ export const cholera = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "O1 splits into serotypes (Ogawa, Inaba, Hikojima) and biotypes (classical vs El Tor); El Tor can produce a chronic carrier state (p. 78).",
+      "debrief": "O1 splits into serotypes (Ogawa, Inaba, Hikojima) and biotypes (classical vs El Tor); El Tor can produce a chronic carrier state (pp. 78, 80).",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 76-81 (Vibrios, V. cholerae, cholera toxin, diagnosis, treatment).",
         "locator": "stage \"diagnosis\", option c",
@@ -278,8 +278,8 @@ export const cholera = parseCase({
     {
       "id": "treatment-a",
       "phase": "treatment",
-      "label": "WHO Plan C rehydration first (100 mL/kg IV Ringer lactate over 3 hours: 30 mL/kg in the first 30 minutes, repeated if the pulse stays weak, then 70 mL/kg over 2.5 hours; plain 5% dextrose is NOT a substitute), plus - once vomiting stops - a single dose of oral doxycycline 300 mg (first-line for adults, children and pregnant women if susceptible; single-dose azithromycin if doxycycline-resistant). Antibiotics are adjuncts, never replacements for fluids.",
-      "result": "Correct: this is severe dehydration - fluids save the life. Start low-osmolarity ORS as soon as he can drink, watch for hypoglycemia, hypokalemia and pulmonary edema, and give zinc to children 6 months-5 years.",
+      "label": "Rehydration first, IV Ringer lactate (the textbook says replacing fluid and electrolytes is the treatment, p. 81; the WHO Plan C volumes are outside this textbook and need clinician confirmation), plus - once vomiting stops - an antibiotic such as tetracycline or ciprofloxacin (p. 81), dose set by the clinician (the single-dose doxycycline 300 mg and azithromycin options come from WHO guidance outside this textbook). Antibiotics are adjuncts, never replacements for fluids.",
+      "result": "Correct: the textbook says cholera is treated by replacing fluid and electrolytes, IV or oral (p. 81). Oral ORS, monitoring for hypoglycemia, hypokalemia and pulmonary edema, and zinc for children are outside this textbook; clinician to confirm.",
       "minutes": 60,
       "effects": [],
       "complications": [
@@ -310,7 +310,7 @@ export const cholera = parseCase({
         }
       ],
       "commits": true,
-      "debrief": "Prevention: sanitation, safe water and household WASH. WHO/GTFCC explicitly recommend AGAINST mass or household antibiotic chemoprophylaxis - it does not stop transmission and drives resistance. Textbook cross-reference (p. 81) is superseded on this point.",
+      "debrief": "Prevention: sanitation, safe water and household WASH. The textbook says tetracycline may be given to close contacts but cannot stop an epidemic (p. 81); WHO/GTFCC advise against mass or household antibiotic chemoprophylaxis, an outside-book position for clinician review.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 76-81 (Vibrios, V. cholerae, cholera toxin, diagnosis, treatment).",
         "locator": "stage \"treatment\", option a",
@@ -354,7 +354,7 @@ export const cholera = parseCase({
         }
       ],
       "commits": true,
-      "debrief": "Prevention: sanitation, safe water and household WASH. WHO/GTFCC explicitly recommend AGAINST mass or household antibiotic chemoprophylaxis - it does not stop transmission and drives resistance. Textbook cross-reference (p. 81) is superseded on this point.",
+      "debrief": "Prevention: sanitation, safe water and household WASH. The textbook says tetracycline may be given to close contacts but cannot stop an epidemic (p. 81); WHO/GTFCC advise against mass or household antibiotic chemoprophylaxis, an outside-book position for clinician review.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 76-81 (Vibrios, V. cholerae, cholera toxin, diagnosis, treatment).",
         "locator": "stage \"treatment\", option b",
@@ -398,7 +398,7 @@ export const cholera = parseCase({
         }
       ],
       "commits": true,
-      "debrief": "Prevention: sanitation, safe water and household WASH. WHO/GTFCC explicitly recommend AGAINST mass or household antibiotic chemoprophylaxis - it does not stop transmission and drives resistance. Textbook cross-reference (p. 81) is superseded on this point.",
+      "debrief": "Prevention: sanitation, safe water and household WASH. The textbook says tetracycline may be given to close contacts but cannot stop an epidemic (p. 81); WHO/GTFCC advise against mass or household antibiotic chemoprophylaxis, an outside-book position for clinician review.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 76-81 (Vibrios, V. cholerae, cholera toxin, diagnosis, treatment).",
         "locator": "stage \"treatment\", option c",
@@ -415,7 +415,7 @@ export const cholera = parseCase({
     "treatment-a"
   ],
   "outcomes": {
-    "good": "WHO Plan C IV Ringer lactate and early ORS reversed the shock. With a single dose of doxycycline once vomiting stopped, the diarrhea slowed, and camp water sanitation was escalated as a notified outbreak - with no antibiotic chemoprophylaxis for contacts.",
+    "good": "WHO Plan C IV Ringer lactate and early ORS reversed the shock. With a single dose of an antibiotic such as tetracycline once vomiting stopped (p. 81), the diarrhea slowed, and camp water sanitation was escalated as a notified outbreak - with contacts not given mass antibiotic prophylaxis (WHO advice, outside this textbook; the textbook allows tetracycline for close contacts, p. 81).",
     "poor": "Without rapid rehydration, hypovolemic shock progressed to irreversible organ failure - death from liters of fluid lost in hours."
   },
   "pearls": [
