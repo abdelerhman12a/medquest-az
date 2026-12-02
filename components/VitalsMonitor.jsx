@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 function Vital({ name, value, unit, status }) {
   return (
@@ -20,6 +20,7 @@ export function bpStatus(sys, lowAt = 100, hypoAt = 90) {
 }
 
 export default function VitalsMonitor({ vitals, statuses, hr = 70, bpLow = 100, bpHypo = 90, bpNeutral = false }) {
+  const [paused, setPaused] = useState(() => typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const canvasRef = useRef(null)
   const hrRef = useRef(hr)
   hrRef.current = hr
@@ -68,9 +69,9 @@ export default function VitalsMonitor({ vitals, statuses, hr = 70, bpLow = 100, 
       ctx.stroke()
       raf = requestAnimationFrame(draw)
     }
-    draw()
+    if (!paused) draw()
     return () => cancelAnimationFrame(raf)
-  }, [])
+  }, [paused])
 
   return (
     <div>
@@ -79,8 +80,11 @@ export default function VitalsMonitor({ vitals, statuses, hr = 70, bpLow = 100, 
         <Vital name="Blood Press." value={`${vitals.bpSys}/${vitals.bpDia}`} unit="mmHg" status={bpNeutral ? null : bpStatus(vitals.bpSys, bpLow, bpHypo)} />
         <Vital name="Resp. Rate" value={vitals.rr} unit="/min" status={statuses.rr} />
         <Vital name="Temp" value={vitals.temp} unit="°C" status={statuses.temp} />
+        <Vital name="SpO2" value={vitals.spo2} unit="%" status={statuses.spo2} />
       </div>
-      <canvas ref={canvasRef} className="ecg" style={{ marginTop: 8 }} />
+      <div style={{ fontSize: 12, opacity: 0.85, marginTop: 6 }}>Illustrative teaching snapshot - not a physiological model.</div>
+      <button type="button" onClick={() => setPaused(p => !p)} aria-pressed={paused}>{paused ? 'Resume animations' : 'Pause animations'}</button>
+      <canvas ref={canvasRef} className="ecg" style={{ marginTop: 8 }} role="img" aria-label="Synthetic ECG-like animation - a visual game element, not real telemetry" />
     </div>
   )
 }

@@ -5,7 +5,8 @@ import VitalsMonitor from './VitalsMonitor'
 import ConsequencePanel from './ConsequencePanel'
 import CasePatientFigure from './CasePatientFigure'
 import { heightForAgeYears } from '../lib/heightForAge'
-import { saveResult, loadProgress } from '../lib/progress'
+import { saveResult } from '../lib/progress'
+import { vitalStatus } from '../lib/engine'
 
 const ExamRoom = dynamic(() => import('./ExamRoom'), { ssr: false })
 
@@ -17,7 +18,6 @@ export default function GameClient({ caseId }) {
   const [picked, setPicked] = useState(null)   // {optionId, correct, feedback}
   const [busy, setBusy] = useState(false)
   const [finished, setFinished] = useState(null)
-  const [roomReady, setRoomReady] = useState(false)
   const [reveal, setReveal] = useState(null)
   const [caption, setCaption] = useState(null)
   const [scene3d, setScene3d] = useState(null)
@@ -103,9 +103,10 @@ export default function GameClient({ caseId }) {
         </div>
       </div>
 
+      <div className="gamelabel" role="note">Educational bacteriology simulation using synthetic (fictional) patients only. Not a medical device, not clinical decision support, and never for diagnosing, treating, or managing real patients.</div>
       <div className="gamelabel">Condition display below is a narrative game element - scoring feedback, not a physiological model</div>
       <VitalsMonitor vitals={session.vitals} statuses={{
-        hr: statusOf('hr', session.vitals.hr, isChild), rr: statusOf('rr', session.vitals.rr, isChild), temp: statusOf('temp', session.vitals.temp),
+        hr: statusOf('hr', session.vitals.hr, isChild), rr: statusOf('rr', session.vitals.rr, isChild), temp: statusOf('temp', session.vitals.temp), spo2: statusOf('spo2', session.vitals.spo2, isChild),
       }} hr={session.vitals.hr} bpNeutral={isChild} />
       {isChild ? <div className="gamelabel">Pediatric patient - heart rate, respiratory rate and blood pressure shown as measured values only; this simulator does not apply age-specific interpretation bands.</div> : null}
       {(isChild || isFemale) ? <div className="gamelabel">Patient model note: the improved patient model is a single adult-male mesh used as a visual stand-in for this {isChild ? 'child' : 'female'} patient - it is not an anatomically correct {isChild ? "child's" : "woman's"} body.{isChild && typeof pr.ageYears === 'number' ? ' It is scaled to ' + heightForAgeYears(pr.ageYears).toFixed(2) + ' m, the WHO median height for a ' + pr.ageYears + '-year-old boy; proportions stay adult.' : ''}</div> : null}
@@ -225,25 +226,12 @@ const HOTSPOT_CAPTIONS = {
 
 function statusOf(key, value, isChild = false) {
   // Child cases: NO interpretive HR/RR badge. Adult thresholds would mislabel children, and
-  // healthy-population centiles (Fleming 2011, PMC3789232) are not diagnostic cut-offs; a PALS
-  // hypotension screen (AHA: sys < 70 + 2*age for 1-10y) is not proof of normality. Values are
-  // shown as measured, with a caption. Temp labels stay: fever definition is age-independent.
+  // healthy-population centiles (Fleming 2011) are not diagnostic cut-offs. Values are shown
+  // as measured, with a caption. Temp and SpO2 labels stay (fever / hypoxia definitions).
+  // All other labels come from the single shared vitalStatus() in lib/engine.js (TD-02/TD-06).
   if (isChild && (key === 'hr' || key === 'rr')) return null
-  if (key === 'hr') {
-    if (value > 100) return { label: 'TACHYCARDIA', level: 'bad' }
-    if (value < 60) return { label: 'BRADYCARDIA', level: 'warn' }
-    return { label: 'NORMAL', level: 'ok' }
-  }
-  if (key === 'rr') {
-    if (value > 22) return { label: 'TACHYPNEA', level: 'bad' }
-    return { label: 'NORMAL', level: 'ok' }
-  }
-  if (key === 'temp') {
-    if (value >= 38.3) return { label: 'PYREXIA', level: 'bad' }
-    if (value >= 37.6) return { label: 'FEBRILE', level: 'warn' }
-    return { label: 'NORMAL', level: 'ok' }
-  }
-  return { label: '', level: 'ok' }
+  const s = vitalStatus(key, value)
+  return s && s.label ? s : null
 }
 
 
