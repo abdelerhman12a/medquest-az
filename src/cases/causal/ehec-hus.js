@@ -1,10 +1,10 @@
 // EHEC case ported to the causal format. Content carried over from lib/cases.js
-// (textbook pp. 56-60, Table 1.6; CDC STEC guidance). All rules are marked
+// (textbook pp. 57-60, Table 1.6; CDC STEC guidance). All rules are marked
 // needs_clinician_review. No dose, probability or threshold is invented: risks
 // are raised with no number, and the outcome is "not simulated" on those paths.
 import { parseCase } from '../../engine/schema.js'
 
-const SRC_TEXT = 'Textbook pp. 56-60 and Table 1.6 (EHEC O157:H7, verotoxin, HUS)'
+const SRC_TEXT = 'Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 57-60 (E. coli, diarrheagenic E. coli, Table 1.6)'
 const SRC_CDC = 'CDC Shiga toxin-producing E. coli clinical guidance (2024), as cited in lib/cases.js'
 const prov = (source, locator, grade = 'textbook_pointer') => ({ source, locator, grade, reviewStatus: 'needs_clinician_review' })
 const notSourced = note => ({ value: null, status: 'not_sourced', note })
@@ -43,19 +43,19 @@ export const ehecHus = parseCase({
       id: 'pale-tired', label: 'Pale and tired', region: 'general',
       visibleWhen: { variable: 'illness', atLeast: 0.4, paramStatus: 'illustrative_needs_review' },
       text: 'Pale, tired child on examination.',
-      provenance: prov(SRC_TEXT, 'pp. 56-60 (case presentation)'),
+      provenance: prov(SRC_TEXT, 'pp. 57-60 (case presentation)'),
     },
     {
       id: 'holding-abdomen', label: 'Holding the abdomen', region: 'abdomen',
       visibleWhen: { variable: 'illness', atLeast: 0.4, paramStatus: 'illustrative_needs_review' },
       text: 'Holds both hands over the abdomen.',
-      provenance: prov(SRC_TEXT, 'pp. 56-60 (case presentation)'),
+      provenance: prov(SRC_TEXT, 'pp. 57-60 (case presentation)'),
     },
     {
       id: 'dry-mucosa', label: 'Dry mucous membranes', region: 'face',
       visibleWhen: { variable: 'illness', atLeast: 0.4, paramStatus: 'illustrative_needs_review' },
       text: 'Dry mucous membranes on examination.',
-      provenance: prov(SRC_TEXT, 'pp. 56-60 (case presentation)'),
+      provenance: prov(SRC_TEXT, 'pp. 57-60 (case presentation)'),
     },
   ],
   actions: [
@@ -63,21 +63,21 @@ export const ehecHus = parseCase({
       id: 'history-exposure', phase: 'history', label: 'Take the food and stool history',
       result: 'Undercooked ground beef at a family barbecue 3-4 days ago. Stools bloody for 48 hours. Little urine today. No high fever.',
       minutes: 5, effects: [], complications: [], commits: false,
-      debrief: 'EHEC (verotoxin/Shiga-toxin producing E. coli such as O157:H7) causes hemorrhagic colitis and can be complicated by hemolytic uremic syndrome, which the textbook notes is potentially fatal (Table 1.6, pp. 56-60). Afebrile bloody diarrhea after a high-risk food is the classic STEC picture.',
-      provenance: prov(SRC_TEXT, 'pp. 56-60, Table 1.6'),
+      debrief: 'EHEC (verotoxin/Shiga-toxin producing E. coli such as O157:H7) causes hemorrhagic colitis and can be complicated by hemolytic uremic syndrome, which the textbook notes is potentially fatal (Table 1.6, pp. 57-60). Afebrile bloody diarrhea after a high-risk food is the classic STEC picture.',
+      provenance: prov(SRC_TEXT, 'pp. 57-60, Table 1.6'),
     },
     {
       id: 'exam-hydration', phase: 'exam', label: 'Examine the child and check hydration',
       result: 'Pale, tired child holding his abdomen. Dry mucous membranes. No high fever.',
       minutes: 5, effects: [], complications: [], commits: false,
       debrief: 'Dehydration with no high fever fits STEC better than invasive dysentery, which usually brings fever and toxicity.',
-      provenance: prov(SRC_TEXT, 'pp. 56-60'),
+      provenance: prov(SRC_TEXT, 'pp. 57-60'),
     },
     {
       id: 'order-stool-culture', phase: 'test', label: 'Send stool for culture and Shiga toxin assay',
       result: 'Stool culture on sorbitol-MacConkey agar and a Shiga toxin (stx) assay are sent. Sent to a public health lab for isolate work as CDC advises.',
       minutes: 30, effects: [], complications: [], commits: false,
-      debrief: 'O157:H7 does not ferment sorbitol (pale colonies on sorbitol-MacConkey). Toxin or stx-gene testing also catches non-O157 STEC. CDC advises culturing for O157 AND assaying Shiga toxin, and sending isolates to a public health lab.',
+      debrief: 'O157:H7 does not ferment sorbitol (pale colonies on sorbitol-MacConkey; sorbitol testing is CDC guidance, not in the textbook). The textbook lists ELISA for toxin and PCR for toxin genes for EHEC (p. 60). CDC advises culturing for O157 AND assaying Shiga toxin, and sending isolates to a public health lab.',
       provenance: prov(SRC_CDC, 'Clinical guidance, lab testing', 'guideline'),
     },
     {
@@ -85,14 +85,14 @@ export const ehecHus = parseCase({
       result: 'Blood culture sent.',
       minutes: 30, effects: [], complications: [], commits: false,
       debrief: 'EHEC is non-invasive; bacteremia is rare. The organism and its toxin are found in stool, so a blood culture does not answer the question.',
-      provenance: prov(SRC_TEXT, 'pp. 56-60'),
+      provenance: prov(SRC_TEXT, 'pp. 57-60'),
     },
     {
       id: 'order-ova-parasites', phase: 'test', label: 'Send stool for ova and parasites',
       result: 'Stool ova and parasite examination sent.',
       minutes: 30, effects: [], complications: [], commits: false,
       debrief: 'Parasites do not explain acute afebrile bloody diarrhea after undercooked beef. The test that changes management is bacterial culture plus toxin detection.',
-      provenance: prov(SRC_TEXT, 'pp. 56-60'),
+      provenance: prov(SRC_TEXT, 'pp. 57-60'),
     },
     {
       id: 'order-cbc-creatinine', phase: 'test', label: 'Order CBC, creatinine and electrolytes',
@@ -105,22 +105,22 @@ export const ehecHus = parseCase({
       id: 'name-ehec-o157', phase: 'test', label: 'Name the organism: EHEC O157:H7',
       result: 'Pale non-sorbitol-fermenting colonies and a positive Shiga toxin 2 assay point to EHEC O157:H7.',
       minutes: 15, effects: [], complications: [], commits: false,
-      debrief: 'Non-sorbitol-fermenting colonies plus Stx positivity identify EHEC O157:H7. Its toxin inhibits protein synthesis in endothelial cells, injuring kidney microvasculature - the mechanism behind HUS.',
-      provenance: prov(SRC_TEXT, 'pp. 56-60, Table 1.6'),
+      debrief: 'Non-sorbitol-fermenting colonies plus Stx positivity identify EHEC O157:H7. The textbook names EHEC O157:H7 as the most common serotype and HUS as its complication (Table 1.6, p. 59). The toxin mechanism in kidney microvessels is not in the textbook excerpt and should be confirmed by a clinician.',
+      provenance: prov(SRC_TEXT, 'pp. 57-60, Table 1.6'),
     },
     {
       id: 'name-shigella', phase: 'test', label: 'Name the organism: Shigella dysenteriae',
       result: 'You name Shigella dysenteriae as the cause.',
       minutes: 15, effects: [], complications: [], commits: false,
-      debrief: 'Shigella also makes Shiga toxin but is a lactose/sorbitol non-fermenter with a different identification profile, and dysentery with high fever is typical. The sorbitol-MacConkey screen and exposure fit EHEC O157:H7.',
-      provenance: prov(SRC_TEXT, 'pp. 56-60'),
+      debrief: 'Shigella dysenteriae also makes a Shiga toxin like the EHEC verotoxin, but it is a lactose non-fermenter with a different identification profile (textbook p. 70). Dysentery with high fever is the usual clinical picture (not stated in this textbook excerpt). The sorbitol-MacConkey screen and exposure fit EHEC O157:H7.',
+      provenance: prov(SRC_TEXT, 'pp. 57-60'),
     },
     {
       id: 'name-salmonella', phase: 'test', label: 'Name the organism: Salmonella Enteritidis',
       result: 'You name Salmonella Enteritidis as the cause.',
       minutes: 15, effects: [], complications: [], commits: false,
-      debrief: 'Salmonella gastroenteritis is usually inflammatory with fever, and does not produce Shiga toxin.',
-      provenance: prov(SRC_TEXT, 'pp. 56-60'),
+      debrief: 'Salmonella enteritis causes nausea, vomiting, abdominal pain, severe diarrhea and mild fever, with no blood invasion, and recovers within about a week (textbook p. 69). It is not described as a Shiga-toxin producer.',
+      provenance: prov(SRC_TEXT, 'pp. 57-60'),
     },
     {
       id: 'iv-fluids-monitor', phase: 'treatment', label: 'Start isotonic IV fluids and monitor closely',
@@ -164,7 +164,7 @@ export const ehecHus = parseCase({
     poor: 'Over the next days his platelets fall, his urine output drops and his creatinine climbs: hemolytic uremic syndrome, a possible (not inevitable) outcome that the avoidable choices made more likely.',
   },
   pearls: [
-    'Afebrile bloody diarrhea 3-4 days after undercooked ground beef = suspect STEC/EHEC O157:H7; test stool by sorbitol-MacConkey culture PLUS Shiga toxin assay and notify public health (STEC and HUS are notifiable).',
+    'Afebrile bloody diarrhea 3-4 days after undercooked ground beef = suspect STEC/EHEC O157:H7; test stool by sorbitol-MacConkey culture PLUS Shiga toxin assay and notify public health (STEC and HUS are notifiable under CDC guidance, which is not in the textbook).',
     'Avoid antibiotics and antimotility drugs in suspected STEC: each may raise the risk of complications.',
     'Early isotonic IV fluids (first 4 days) may lower renal risk. Once oligoanuric HUS is established, unmeasured fluids cause overload and hyperkalemia: strict input/output, daily weights, and blood film for microangiopathic hemolysis.',
   ],
