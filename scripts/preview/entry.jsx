@@ -4,6 +4,7 @@
 import { useEffect, useMemo, useState, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
 import '../../app/globals.css'
+import { pathFromHash } from './hash.js'
 import HomePage from '../../app/page.jsx'
 import SectionPage from '../../app/section/[sectionId]/page.jsx'
 import GameClient from '../../components/GameClient.jsx'
@@ -30,7 +31,7 @@ window.fetch = async (input, init = {}) => {
 }
 
 function useHashPath() {
-  const read = () => decodeURIComponent(window.location.hash.replace(/^#/, '')) || '/'
+  const read = () => pathFromHash(window.location.hash)
   const [path, setPath] = useState(read)
   useEffect(() => {
     const on = () => { setPath(read()); window.scrollTo(0, 0) }
