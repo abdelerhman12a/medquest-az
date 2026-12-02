@@ -194,7 +194,7 @@ export function shiverOffset(pose, t) {
 // Angles are in radians; the shoulder group turns forward (negative x) and inward, the elbow bends
 // the forearm forward. Any other case hangs the arms with the idle drift. Called every frame.
 const ARM_POSE = Object.freeze({
-  belly: Object.freeze({ shoulder: -0.35, inward: 0.35, elbow: -0.75 }),
+  belly: Object.freeze({ shoulder: -0.45, inward: 0.3, elbow: -1.25 }),
   flank: Object.freeze({ shoulder: -0.2, inward: 0.15, elbow: -1.0 }),
 })
 export function poseArms(built, arms, t = 0, reduceMotion = false) {
@@ -220,7 +220,7 @@ export function poseArms(built, arms, t = 0, reduceMotion = false) {
 // 'flank' (patient's right arm only) or null (hang). The arm side comes from the forearm direction, as
 // in armsDown(): the patient's right arm is the one on the viewer's left (world x below zero).
 const CHAR_ARM_TARGET = Object.freeze({
-  belly: Object.freeze({ upper: [0.35, -0.6, 0.7], fore: [0.6, -0.25, 0.75] }),
+  belly: Object.freeze({ upper: [-0.1, -0.8, 0.45], fore: [0.45, -0.3, 0.85] }),
   flank: Object.freeze({ upper: [0.2, -0.75, 0.5], fore: [0.7, -0.2, 0.5] }),
 })
 export function poseCharacterArms(object3d, arms) {
