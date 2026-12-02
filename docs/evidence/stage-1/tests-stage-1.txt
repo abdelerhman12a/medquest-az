@@ -1,0 +1,71 @@
+(node:3477) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> medsim-quest@0.1.0 test
+> node --test tests/*.test.mjs
+
+(node:3490) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:3497) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3497) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/agent/medquest-az-work/medquest-az/lib/engine.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /workspace/agent/medquest-az-work/medquest-az/package.json.
+# Subtest: (a) correct answers before treatment leave vitals unchanged, for every case
+ok 1 - (a) correct answers before treatment leave vitals unchanged, for every case
+  ---
+  duration_ms: 1.750984
+  type: 'test'
+  ...
+# Subtest: (a) a correct answer still advances the stage and a wrong one costs a heart
+ok 2 - (a) a correct answer still advances the stage and a wrong one costs a heart
+  ---
+  duration_ms: 0.227262
+  type: 'test'
+  ...
+# Subtest: (b) every case has an initial SpO2 value and the client projection keeps it
+ok 3 - (b) every case has an initial SpO2 value and the client projection keeps it
+  ---
+  duration_ms: 0.372995
+  type: 'test'
+  ...
+# Subtest: publicCase hides the correct flag on every option
+ok 4 - publicCase hides the correct flag on every option
+  ---
+  duration_ms: 0.238898
+  type: 'test'
+  ...
+# Subtest: (c) a loss in the first stage never mentions a drug
+ok 5 - (c) a loss in the first stage never mentions a drug
+  ---
+  duration_ms: 0.402036
+  type: 'test'
+  ...
+# Subtest: (c) EHEC loss names antibiotics only when antibiotics were chosen
+ok 6 - (c) EHEC loss names antibiotics only when antibiotics were chosen
+  ---
+  duration_ms: 0.3093
+  type: 'test'
+  ...
+# Subtest: (c) EHEC loss after loperamide only does not mention antibiotics
+ok 7 - (c) EHEC loss after loperamide only does not mention antibiotics
+  ---
+  duration_ms: 0.27648
+  type: 'test'
+  ...
+# Subtest: lossOutcome falls back to the base text for older saved sessions
+ok 8 - lossOutcome falls back to the base text for older saved sessions
+  ---
+  duration_ms: 0.118509
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 86.135066

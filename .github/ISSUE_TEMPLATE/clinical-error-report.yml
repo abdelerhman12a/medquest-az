@@ -1,0 +1,18 @@
+name: Clinical error report
+description: Report a clinical, dosing, laboratory or guideline error in a case
+labels: ["clinical-review"]
+body:
+  - type: dropdown
+    id: case
+    attributes:
+      label: Case
+      options: [staph-aureus-abscess, strep-pharyngitis, meningococcemia, diphtheria, tetanus, upec-pyelonephritis, typhoid, cholera, pseudomonas-burn, tuberculosis, ehec-hus]
+    validations: { required: true }
+  - type: textarea
+    id: error
+    attributes: { label: What is wrong?, description: Quote the exact stage / option text. }
+    validations: { required: true }
+  - type: textarea
+    id: source
+    attributes: { label: Primary source, description: Guideline or paper (org, title, year, URL/DOI) that supports the correction. }
+    validations: { required: true }

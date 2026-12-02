@@ -1,0 +1,103 @@
+(node:2710) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:2717) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:2717) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/s1check/base-d46fc02/lib/engine.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /tmp/s1check/base-d46fc02/package.json.
+# Subtest: (a) correct answers before treatment leave vitals unchanged, for every case
+ok 1 - (a) correct answers before treatment leave vitals unchanged, for every case
+  ---
+  duration_ms: 1.858435
+  type: 'test'
+  ...
+# Subtest: (a) a correct answer still advances the stage and a wrong one costs a heart
+ok 2 - (a) a correct answer still advances the stage and a wrong one costs a heart
+  ---
+  duration_ms: 0.226409
+  type: 'test'
+  ...
+# Subtest: (b) every case has an initial SpO2 value and the client projection keeps it
+ok 3 - (b) every case has an initial SpO2 value and the client projection keeps it
+  ---
+  duration_ms: 0.386165
+  type: 'test'
+  ...
+# Subtest: publicCase hides the correct flag on every option
+ok 4 - publicCase hides the correct flag on every option
+  ---
+  duration_ms: 0.241156
+  type: 'test'
+  ...
+# Subtest: (c) a loss in the first stage never mentions a drug
+not ok 5 - (c) a loss in the first stage never mentions a drug
+  ---
+  duration_ms: 0.730681
+  type: 'test'
+  location: '/tmp/s1check/base-d46fc02/tests/engine.test.mjs:64:1'
+  failureType: 'testCodeFailure'
+  error: 'loss text names a drug in a case where none was given'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'Given antibiotics and an antimotility agent, his risk of HUS rises. Over the next days his platelets fall, his urine output drops and his creatinine climbs - hemolytic uremic syndrome, a possible (not inevitable) outcome that the avoidable choices made more likely.'
+  operator: 'doesNotMatch'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/s1check/base-d46fc02/tests/engine.test.mjs:73:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: (c) EHEC loss names antibiotics only when antibiotics were chosen
+ok 6 - (c) EHEC loss names antibiotics only when antibiotics were chosen
+  ---
+  duration_ms: 0.300422
+  type: 'test'
+  ...
+# Subtest: (c) EHEC loss after loperamide only does not mention antibiotics
+not ok 7 - (c) EHEC loss after loperamide only does not mention antibiotics
+  ---
+  duration_ms: 0.378635
+  type: 'test'
+  location: '/tmp/s1check/base-d46fc02/tests/engine.test.mjs:88:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /loperamide/i. Input:
+    
+    'Given antibiotics and an antimotility agent, his risk of HUS rises. Over the next days his platelets fall, his urine output drops and his creatinine climbs - hemolytic uremic syndrome, a possible (not inevitable) outcome that the avoidable choices made more likely.'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'Given antibiotics and an antimotility agent, his risk of HUS rises. Over the next days his platelets fall, his urine output drops and his creatinine climbs - hemolytic uremic syndrome, a possible (not inevitable) outcome that the avoidable choices made more likely.'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/s1check/base-d46fc02/tests/engine.test.mjs:97:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: lossOutcome falls back to the base text for older saved sessions
+ok 8 - lossOutcome falls back to the base text for older saved sessions
+  ---
+  duration_ms: 0.116832
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 6
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 86.34787

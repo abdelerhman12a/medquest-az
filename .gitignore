@@ -1,0 +1,10 @@
+node_modules/
+.next/
+out/
+.env*
+.DS_Store
+*.log
+.vercel
+
+# Unlicensed binary assets (3D models and textures). Not committed; see ASSET-LICENSES.md.
+/public/
