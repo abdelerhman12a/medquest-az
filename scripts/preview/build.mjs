@@ -1,16 +1,19 @@
 // Builds one self-contained HTML preview of the current app (no /public binaries,
-// no network calls). Output goes outside the repo. Usage: node scripts/preview/build.mjs
+// no network calls). Usage: node scripts/preview/build.mjs
+// The output goes to the published path the host viewer reads. The build fails if
+// any text is smaller than 12px or if a /public binary is referenced.
 import { createRequire } from 'node:module'
-import { writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs'
+import { writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { fontSizeViolations } from './fontfloor.js'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const repo = resolve(here, '..', '..')
 const esbuildRoot = process.env.ESBUILD_ROOT || '/workspace/agent/tools/esbuild/package.json'
 const esbuild = createRequire(esbuildRoot)('esbuild')
-const outDir = process.env.PREVIEW_OUT_DIR || '/workspace/agent/medquest-az-work/preview'
-const outFile = join(outDir, 'index.html')
+const outFile = process.env.PREVIEW_OUT_FILE || '/workspace/agent/medquest-az-work/published/medquest-preview.html'
+const outDir = dirname(outFile)
 
 // Refuse any binary asset from /public: the preview ships code only.
 const blockBinaries = {
@@ -19,6 +22,8 @@ const blockBinaries = {
     build.onResolve({ filter: /\.(glb|gltf|bin|png|jpe?g|webp|ktx2|hdr|mp4|mp3)$/i }, args => {
       return { errors: [{ text: 'Binary asset not allowed in preview: ' + args.path }] }
     })
+    // The classic 3D exam room loads /public models. The preview shows the flat view instead.
+    build.onResolve({ filter: /(^|[\/\\])ExamRoom(\.jsx?)?$/ }, () => ({ path: join(here, 'shims', 'no-3d-room.jsx') }))
   },
 }
 
@@ -44,10 +49,13 @@ const result = await esbuild.build({
 
 const js = result.outputFiles.find(f => f.path.endsWith('.js')).text
 const css = result.outputFiles.filter(f => f.path.endsWith('.css')).map(f => f.text).join('\n')
-if (/https?:\/\/(?!www\.w3\.org|reactjs\.org|react\.dev|threejs\.org|github\.com\/mrdoob)/.test(js + css)) {
-  // Literal URLs in library code are fine if never fetched; the run-time check is the gate.
-  console.warn('note: literal URLs present in bundle (not fetched in preview)')
-}
+
+const bundleText = js + '\n' + css
+const fontBad = fontSizeViolations(bundleText)
+if (fontBad.length) throw new Error('font sizes below 12px: ' + [...new Set(fontBad)].join(', '))
+const binRef = bundleText.match(/\/(trial|candidate7)\/|\.glb\b|patient_refined/)
+if (binRef) throw new Error('reference to a /public binary in the bundle: ' + binRef[0])
+
 const title = 'MedSim Quest - private preview'
 const html = `<!doctype html>
 <html lang="en">
@@ -55,6 +63,7 @@ const html = `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
+<meta name="hyv-type" content="tool"><meta name="hyv-layout" content="document"><meta name="hyv-look" content="own">
 <title>${title}</title>
 <style>${css}</style>
 </head>

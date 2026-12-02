@@ -32,7 +32,7 @@ function BodyFigure({ visible }) {
         return (
           <g key={s.id}>
             <circle cx={p.x} cy={p.y} r="9" fill="#ffc24b" stroke="#06122b" strokeWidth="2" />
-            <text x={p.x} y={p.y + 4} textAnchor="middle" fontSize="11" fontWeight="700" fill="#06122b">{i + 1}</text>
+            <text x={p.x} y={p.y + 4} textAnchor="middle" fontSize="12" fontWeight="700" fill="#06122b">{i + 1}</text>
           </g>
         )
       })}
