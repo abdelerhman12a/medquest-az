@@ -8,6 +8,7 @@ import { dirname, join } from 'node:path'
 import * as THREE from 'three'
 import { CHARACTER_HEIGHT, CHARACTER_FEET_Y, frameCharacter, prepareCharacter, armsDown, tintSkin, breatheCharacter } from '../components/body/characterPose.js'
 import { figureAgeFromText, characterHeightScale, characterMarkerPosition } from '../src/engine/body.js'
+import { dataTexturePlugin, fallbackColour, giveFallbackColours } from '../components/body/characterTextures.js'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const repoFile = (p) => readFileSync(join(here, '..', p), 'utf8')
@@ -177,4 +178,44 @@ test('the camera frames the face and upper body when a character is shown', () =
   const body = repoFile('components/CausalBody3D.jsx')
   assert.match(body, /targetY: CHARACTER_FEET_Y \+ 0\.78 \* H/)
   assert.match(body, /distance: 1\.0 \* CHARACTER_HEIGHT/, 'same distance for children, so they look smaller')
+})
+
+test('a texture-less character gets plain colours per mesh, and the sign tint keeps them', () => {
+  const root = new THREE.Group()
+  const body = new THREE.Mesh(new THREE.BoxGeometry(1, 10, 1), new THREE.MeshStandardMaterial({ name: 'Bodymat' }))
+  body.name = 'Ch38_Body'
+  const shirt = new THREE.Mesh(new THREE.BoxGeometry(2, 4, 2), new THREE.MeshStandardMaterial({ name: 'Ch38_body' }))
+  shirt.name = 'Ch38_Shirt'
+  const textured = new THREE.MeshStandardMaterial({ name: 'Other', map: new THREE.Texture() })
+  const other = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), textured)
+  other.name = 'Ch38_Shorts'
+  root.add(body, shirt, other)
+  giveFallbackColours(root, 'female')
+  assert.equal(body.material.color.getHex(), new THREE.Color(fallbackColour('Ch38_Body', 'female')).getHex(), 'body is skin toned')
+  assert.notEqual(shirt.material.color.getHex(), body.material.color.getHex(), 'shirt is not skin toned')
+  assert.equal(other.material, textured, 'a textured material is left alone')
+  prepareCharacter(root)
+  const skinBefore = body.material.color.getHex()
+  tintSkin(root, [])
+  assert.equal(body.material.color.getHex(), skinBefore, 'no cues keep the plain skin colour')
+  tintSkin(root, ['pallor'])
+  assert.notEqual(body.material.color.getHex(), skinBefore, 'a cue still tints the plain skin colour')
+  assert.equal(body.material.map, null, 'the skin stays without a map and is not replaced')
+})
+
+test('fallback colours are plausible and hair differs by sex', () => {
+  assert.notEqual(fallbackColour('Hair', 'male'), fallbackColour('Hair', 'female'))
+  assert.equal(fallbackColour('Unknown part', 'male'), '#8a8a8a')
+  assert.notEqual(fallbackColour('Tops', 'male'), '#8a8a8a')
+})
+
+test('the texture plugin passes images it does not own back to the loader', () => {
+  const parser = { json: { textures: [{ source: 0 }], images: [{ uri: 'x.jpg' }] }, associations: new Map() }
+  assert.equal(dataTexturePlugin(parser).loadTexture(0), null)
+})
+
+test('the character texture code uses no blob, ImageBitmap or fetch path of its own', () => {
+  const src = repoFile('components/body/characterTextures.js').split('\n').filter(l => !l.trim().startsWith('//')).join('\n')
+  assert.ok(!/createObjectURL|createImageBitmap|fetch\(|new Blob/.test(src), 'data: images only')
+  assert.ok(/new Image\(\)/.test(src), 'decodes with an img element')
 })

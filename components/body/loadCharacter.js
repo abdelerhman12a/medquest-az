@@ -7,6 +7,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import { CHARACTER_SOURCES } from './characterSource.js'
 import { frameCharacter, prepareCharacter } from './characterPose.js'
+import { dataTexturePlugin, giveFallbackColours } from './characterTextures.js'
 
 const cache = {}
 
@@ -17,14 +18,14 @@ function base64ToBuffer(b64) {
   return bytes.buffer
 }
 
-function readScene(gltf) {
-  return prepareCharacter(frameCharacter(gltf.scene))
+function readScene(gltf, sex) {
+  return prepareCharacter(frameCharacter(giveFallbackColours(gltf.scene, sex)))
 }
 
 // Any problem while reading the scene means no character (null), so the procedural body stays.
-function readSceneSafely(gltf) {
+function readSceneSafely(gltf, sex) {
   try {
-    return readScene(gltf)
+    return readScene(gltf, sex)
   } catch {
     return null
   }
@@ -33,6 +34,7 @@ function readSceneSafely(gltf) {
 function makeLoader() {
   const loader = new GLTFLoader()
   loader.setMeshoptDecoder(MeshoptDecoder)
+  loader.register(parser => dataTexturePlugin(parser))
   return loader
 }
 
@@ -45,9 +47,9 @@ export function loadCharacter(sex) {
   cache[key] = new Promise(resolve => {
     try {
       if (base64) {
-        makeLoader().parse(base64ToBuffer(base64), '', g => resolve(readSceneSafely(g)), () => resolve(null))
+        makeLoader().parse(base64ToBuffer(base64), '', g => resolve(readSceneSafely(g, key)), () => resolve(null))
       } else if (url && typeof window !== 'undefined') {
-        makeLoader().load(url, g => resolve(readSceneSafely(g)), undefined, () => resolve(null))
+        makeLoader().load(url, g => resolve(readSceneSafely(g, key)), undefined, () => resolve(null))
       } else {
         resolve(null)
       }

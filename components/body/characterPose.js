@@ -70,6 +70,8 @@ export function prepareCharacter(object3d) {
       const cloned = [].concat(o.material).map(m => {
         const c = m.clone()
         c.name = (m.name || 'skin') + '_skin'
+        // The colour before any sign tint (white when the texture loaded, a plain skin colour when it did not).
+        c.userData.baseColor = m.color.clone()
         skinMaterials.push(c)
         return c
       })
@@ -85,14 +87,18 @@ export function prepareCharacter(object3d) {
 }
 
 // Tints the cloned skin materials with the sign cues. The texture already carries the skin
-// tone, so the tint is the ratio between the cue colour and the plain skin colour.
+// tone, so the tint is the ratio between the cue colour and the plain skin colour. The ratio
+// multiplies the material's own colour and never replaces its texture (the map stays as loaded).
 export function tintSkin(object3d, cues = []) {
   const materials = object3d && object3d.userData && object3d.userData.skinMaterials
   if (!materials || !materials.length) return
   const base = skinColorFor([])
   const cue = skinColorFor(cues)
   const ratio = new THREE.Color(cue.r / base.r, cue.g / base.g, cue.b / base.b)
-  for (const m of materials) m.color.copy(ratio)
+  for (const m of materials) {
+    const own = m.userData.baseColor || new THREE.Color(1, 1, 1)
+    m.color.copy(own).multiply(ratio)
+  }
 }
 
 // Small chest movement on the spine bones: a fraction of a degree forward and back, on the
