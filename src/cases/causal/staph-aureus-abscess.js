@@ -126,7 +126,7 @@ export const staphAureusAbscess = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "S. aureus is pyogenic: neutrophils are killed and pus is formed. The cornerstone of treating a localized abscess is drainage, with targeted antibiotics guided by susceptibility testing (pp. 2-5).",
+      "debrief": "Antibiotics without draining a formed abscess leave the pus collection in place and the fever persists.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 2-6 (S. aureus pathogenesis, diagnosis, resistance, treatment).",
         "locator": "stage \"assessment\", option b",
@@ -143,7 +143,7 @@ export const staphAureusAbscess = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "S. aureus is pyogenic: neutrophils are killed and pus is formed. The cornerstone of treating a localized abscess is drainage, with targeted antibiotics guided by susceptibility testing (pp. 2-5).",
+      "debrief": "Compression does not treat a pus collection; it delays definitive management.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 2-6 (S. aureus pathogenesis, diagnosis, resistance, treatment).",
         "locator": "stage \"assessment\", option c",
@@ -177,7 +177,7 @@ export const staphAureusAbscess = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "Lab identification: Gram-stained smear (clusters among pus cells), culture on blood/nutrient agar, positive catalase (vs streptococci) and positive coagulase & DNase (p. 5).",
+      "debrief": "Chains with negative catalase and bacitracin sensitivity describe Streptococcus pyogenes, not staphylococci.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 2-6 (S. aureus pathogenesis, diagnosis, resistance, treatment).",
         "locator": "stage \"investigations\", option b",
@@ -194,7 +194,7 @@ export const staphAureusAbscess = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "Lab identification: Gram-stained smear (clusters among pus cells), culture on blood/nutrient agar, positive catalase (vs streptococci) and positive coagulase & DNase (p. 5).",
+      "debrief": "That describes Neisseria. The smear here shows Gram-positive cocci.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 2-6 (S. aureus pathogenesis, diagnosis, resistance, treatment).",
         "locator": "stage \"investigations\", option c",
@@ -228,7 +228,7 @@ export const staphAureusAbscess = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "Textbook resistance patterns (p. 6): penicillinase (plasmid, about 90% of S. aureus) vs MRSA (mecA, resistance to all beta-lactams; drug of choice vancomycin) vs VRSA (drug of choice linezolid or streptogramins). The textbook names vancomycin as the drug of choice for MRSA; oral options come from guidance outside the book (clinician to confirm).",
+      "debrief": "Plasmid penicillinase (about 90% of S. aureus) is overcome by penicillinase-resistant penicillins such as methicillin, nafcillin and cloxacillin (textbook p. 6). mecA-mediated resistance covers all beta-lactams, so this route fails for MRSA.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 2-6 (S. aureus pathogenesis, diagnosis, resistance, treatment).",
         "locator": "stage \"diagnosis\", option b",
@@ -245,7 +245,7 @@ export const staphAureusAbscess = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "Textbook resistance patterns (p. 6): penicillinase (plasmid, about 90% of S. aureus) vs MRSA (mecA, resistance to all beta-lactams; drug of choice vancomycin) vs VRSA (drug of choice linezolid or streptogramins). The textbook names vancomycin as the drug of choice for MRSA; oral options come from guidance outside the book (clinician to confirm).",
+      "debrief": "VRSA requires documented vancomycin resistance, which is not shown here.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 2-6 (S. aureus pathogenesis, diagnosis, resistance, treatment).",
         "locator": "stage \"diagnosis\", option c",
@@ -304,7 +304,7 @@ export const staphAureusAbscess = parseCase({
       "effects": [],
       "complications": [],
       "commits": true,
-      "debrief": "Prevention in hospitals: hand hygiene, contact precautions for MRSA patients, mupirocin or relocation for carrier healthcare workers; no vaccine is available yet (p. 6).",
+      "debrief": "Amoxicillin is a beta-lactam, and MRSA is resistant to all beta-lactams (textbook p. 6). Amoxicillin does not treat an MRSA abscess.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 2-6 (S. aureus pathogenesis, diagnosis, resistance, treatment).",
         "locator": "stage \"treatment\", option b",
@@ -321,7 +321,7 @@ export const staphAureusAbscess = parseCase({
       "effects": [],
       "complications": [],
       "commits": true,
-      "debrief": "Prevention in hospitals: hand hygiene, contact precautions for MRSA patients, mupirocin or relocation for carrier healthcare workers; no vaccine is available yet (p. 6).",
+      "debrief": "Mupirocin ointment is used to decolonize nasal carriers, not to treat an established abscess with fever.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 2-6 (S. aureus pathogenesis, diagnosis, resistance, treatment).",
         "locator": "stage \"treatment\", option c",

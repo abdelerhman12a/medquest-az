@@ -126,7 +126,7 @@ export const strepPharyngitis = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "S. pyogenes colonizes pharyngeal mucosa and spreads by droplets or contact; localized pyogenic infection of the tonsils is its hallmark (pp. 9, 12).",
+      "debrief": "Diphtheria forms a tough adherent pseudomembrane that bleeds on removal, with a severely toxic child and bull neck - a different picture.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-15 (S. pyogenes infections, diagnosis, post-streptococcal diseases).",
         "locator": "stage \"assessment\", option b",
@@ -143,7 +143,7 @@ export const strepPharyngitis = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "S. pyogenes colonizes pharyngeal mucosa and spreads by droplets or contact; localized pyogenic infection of the tonsils is its hallmark (pp. 9, 12).",
+      "debrief": "S. aureus causes pyogenic skin and invasive infections, not exudative follicular tonsillitis.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-15 (S. pyogenes infections, diagnosis, post-streptococcal diseases).",
         "locator": "stage \"assessment\", option c",
@@ -177,7 +177,7 @@ export const strepPharyngitis = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "Identification: beta-hemolytic colonies, catalase negative (vs staphylococci), bacitracin sensitive (vs group B) (p. 13).",
+      "debrief": "Alpha-hemolysis points to pneumococci or viridans streptococci, not Group A (textbook p. 8).",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-15 (S. pyogenes infections, diagnosis, post-streptococcal diseases).",
         "locator": "stage \"investigations\", option b",
@@ -194,7 +194,7 @@ export const strepPharyngitis = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "Identification: beta-hemolytic colonies, catalase negative (vs staphylococci), bacitracin sensitive (vs group B) (p. 13).",
+      "debrief": "The infection is pharyngeal; the specimen is a throat (pharyngeal) swab.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-15 (S. pyogenes infections, diagnosis, post-streptococcal diseases).",
         "locator": "stage \"investigations\", option c",
@@ -228,7 +228,7 @@ export const strepPharyngitis = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "Poststreptococcal diseases are non-suppurative inflammations occurring after recovery from the initial infection (p. 14).",
+      "debrief": "Diphtheria is a different organism; this is not a progression pathway.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-15 (S. pyogenes infections, diagnosis, post-streptococcal diseases).",
         "locator": "stage \"diagnosis\", option b",
@@ -245,7 +245,7 @@ export const strepPharyngitis = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "Poststreptococcal diseases are non-suppurative inflammations occurring after recovery from the initial infection (p. 14).",
+      "debrief": "The tonsillar exudate of streptococcal pharyngitis does not behave like a diphtheritic pseudomembrane.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-15 (S. pyogenes infections, diagnosis, post-streptococcal diseases).",
         "locator": "stage \"diagnosis\", option c",
@@ -304,7 +304,7 @@ export const strepPharyngitis = parseCase({
       "effects": [],
       "complications": [],
       "commits": true,
-      "debrief": "The textbook says S. pyogenes is susceptible to penicillin, and penicillin-hypersensitive patients get erythromycin or azithromycin (p. 13). The choice between amoxicillin, penicillin V and cephalexin, the dose, the 10-day course and the rapid-test rules come from outside guidance (IDSA and CDC), not this textbook; clinician to confirm.",
+      "debrief": "The textbook names vancomycin for MRSA (p. 6), not for streptococci, and says S. pyogenes is penicillin-susceptible (p. 13). Escalation is not needed here.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-15 (S. pyogenes infections, diagnosis, post-streptococcal diseases).",
         "locator": "stage \"treatment\", option b",
@@ -321,7 +321,7 @@ export const strepPharyngitis = parseCase({
       "effects": [],
       "complications": [],
       "commits": true,
-      "debrief": "The textbook says S. pyogenes is susceptible to penicillin, and penicillin-hypersensitive patients get erythromycin or azithromycin (p. 13). The choice between amoxicillin, penicillin V and cephalexin, the dose, the 10-day course and the rapid-test rules come from outside guidance (IDSA and CDC), not this textbook; clinician to confirm.",
+      "debrief": "The textbook says early treatment of streptococcal pharyngitis helps prevent rheumatic fever (pp. 14-15). Shortening the illness is outside this textbook.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-15 (S. pyogenes infections, diagnosis, post-streptococcal diseases).",
         "locator": "stage \"treatment\", option c",

@@ -147,7 +147,7 @@ export const tetanus = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "Spores enter through deep penetrating trauma; after germination the toxin travels by retrograde axonal spread to the CNS - the organism stays at the wound, no bacteremia (p. 45).",
+      "debrief": "No headache, photophobia or projectile vomiting; the picture is spastic paralysis, not meningism.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 44-47 (C. tetani, tetanospasmin, clinical tetanus, treatment and prevention).",
         "locator": "stage \"assessment\", option b",
@@ -165,7 +165,7 @@ export const tetanus = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "Spores enter through deep penetrating trauma; after germination the toxin travels by retrograde axonal spread to the CNS - the organism stays at the wound, no bacteremia (p. 45).",
+      "debrief": "Trismus and opisthotonus with a contaminated wound are not a panic attack - this distractor tests a real triage error: discharging early tetanus.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 44-47 (C. tetani, tetanospasmin, clinical tetanus, treatment and prevention).",
         "locator": "stage \"assessment\", option c",
@@ -201,7 +201,7 @@ export const tetanus = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "Spores have a drum-stick appearance; the plasmid-mediated A-B toxin acts centrally; natural infection gives too little toxin to protect against a second attack (pp. 44-45).",
+      "debrief": "That is the cholera toxin mechanism in intestinal epithelium - a different A-B toxin.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 44-47 (C. tetani, tetanospasmin, clinical tetanus, treatment and prevention).",
         "locator": "stage \"investigations\", option b",
@@ -219,7 +219,7 @@ export const tetanus = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "Spores have a drum-stick appearance; the plasmid-mediated A-B toxin acts centrally; natural infection gives too little toxin to protect against a second attack (pp. 44-45).",
+      "debrief": "Tetanospasmin acts on spinal synapses, not on muscle tissue.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 44-47 (C. tetani, tetanospasmin, clinical tetanus, treatment and prevention).",
         "locator": "stage \"investigations\", option c",
@@ -255,7 +255,7 @@ export const tetanus = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "Spores are widespread in soil (especially agricultural soil with farm animals; horses are the main reservoir) and enter via deep penetrating trauma (p. 45).",
+      "debrief": "Tetanus follows traumatic spore introduction; foodborne botulism is a different disease.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 44-47 (C. tetani, tetanospasmin, clinical tetanus, treatment and prevention).",
         "locator": "stage \"diagnosis\", option b",
@@ -273,7 +273,7 @@ export const tetanus = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "Spores are widespread in soil (especially agricultural soil with farm animals; horses are the main reservoir) and enter via deep penetrating trauma (p. 45).",
+      "debrief": "Even a small rusty-nail puncture is enough - depth and anaerobiasis matter, not size.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 44-47 (C. tetani, tetanospasmin, clinical tetanus, treatment and prevention).",
         "locator": "stage \"diagnosis\", option c",
@@ -361,7 +361,7 @@ export const tetanus = parseCase({
         }
       ],
       "commits": true,
-      "debrief": "Prevention: toxoid at 2, 4, 6 and 18 months with boosters (every 10 years, in pregnancy, for the wounded) - tetanus is completely preventable (pp. 46-47).",
+      "debrief": "The toxoid prevents future disease but acts too slowly to neutralize toxin already circulating.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 44-47 (C. tetani, tetanospasmin, clinical tetanus, treatment and prevention).",
         "locator": "stage \"treatment\", option b",
@@ -405,7 +405,7 @@ export const tetanus = parseCase({
         }
       ],
       "commits": true,
-      "debrief": "Prevention: toxoid at 2, 4, 6 and 18 months with boosters (every 10 years, in pregnancy, for the wounded) - tetanus is completely preventable (pp. 46-47).",
+      "debrief": "The problem is a neurotoxin, not inflammation; steroids do nothing and delay real treatment.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 44-47 (C. tetani, tetanospasmin, clinical tetanus, treatment and prevention).",
         "locator": "stage \"treatment\", option c",

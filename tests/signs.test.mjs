@@ -30,10 +30,10 @@ test('signs show only when the variable reaches its threshold', () => {
   const low = structuredClone(ehecHus)
   low.variables[0].initial = 0.39
   const caseLow = parseCase(low)
-  const hiddenNow = signsFor(caseLow, { illness: 0.39, kidneyRisk: 0 })
+  const hiddenNow = signsFor(caseLow, { illness: 0.39 })
   assert.ok(hiddenNow.every(s => s.visible === false))
 
-  const atThreshold = signsFor(ehecHus, { illness: 0.4, kidneyRisk: 0 })
+  const atThreshold = signsFor(ehecHus, { illness: 0.4 })
   assert.ok(atThreshold.every(s => s.visible === true))
 })
 
@@ -52,7 +52,8 @@ test('bodySignState never exposes hidden variables', () => {
   const json = JSON.stringify(bodySignState(run))
   assert.ok(!json.includes('kidneyRisk'))
   const reveal = revealHidden(run)
-  assert.ok(reveal.some(v => v.id === 'kidneyRisk' && v.hidden === true))
+  assert.ok(reveal.every(v => typeof v.hidden === 'boolean'))
+  assert.deepEqual(reveal.map(v => v.id), ['illness'])
 })
 
 test('forearm sign is visible at its starting abscess burden', () => {
@@ -108,7 +109,7 @@ test('anchorFor rejects an unknown region', () => {
 test('a sign text is the same whether read from the body state or the sign list', () => {
   const run = createRun(ehecHus, 5)
   const fromState = bodySignState(run).visible.map(s => s.text)
-  const fromList = signsFor(ehecHus, { illness: 0.5, kidneyRisk: 0 }).map(s => s.text)
+  const fromList = signsFor(ehecHus, { illness: 0.5 }).map(s => s.text)
   assert.deepEqual(fromState, fromList)
 })
 

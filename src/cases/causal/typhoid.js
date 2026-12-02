@@ -110,7 +110,7 @@ export const typhoid = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "Transmission is faeco-oral via contaminated food or drinks; humans are the only reservoir - cases or carriers excreting the organism in feces or urine (pp. 64-65).",
+      "debrief": "A week of sustained fever with rose spots and splenomegaly is not self-limited food poisoning.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-68 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
         "locator": "stage \"assessment\", option b",
@@ -128,7 +128,7 @@ export const typhoid = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "Transmission is faeco-oral via contaminated food or drinks; humans are the only reservoir - cases or carriers excreting the organism in feces or urine (pp. 64-65).",
+      "debrief": "Appendicitis localizes to the right iliac fossa and does not cause rose spots or splenomegaly.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-68 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
         "locator": "stage \"assessment\", option c",
@@ -164,7 +164,7 @@ export const typhoid = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "First week: blood culture, bone marrow culture, clot culture. Second week onwards: stool and urine culture plus serology (p. 66).",
+      "debrief": "Stool culture becomes useful from the second week onwards, when the organism re-enters the intestine from the gall bladder.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-68 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
         "locator": "stage \"investigations\", option b",
@@ -182,7 +182,7 @@ export const typhoid = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "First week: blood culture, bone marrow culture, clot culture. Second week onwards: stool and urine culture plus serology (p. 66).",
+      "debrief": "A single early titer can be falsely negative (tested very early in week 1, or after early antibiotics). In Egypt the textbook reads an O or H titer of 1/160 or more as recent infection and 1/80 or less as not significant; a 4-fold rise over one week is the stronger proof (p. 67).",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-68 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
         "locator": "stage \"investigations\", option c",
@@ -218,7 +218,7 @@ export const typhoid = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "Salmonella: pale LNF colonies on MacConkey/DCA; SS agar detects H2S producers (black colonies); selenite/tetrathionate broth enrich stool isolates (p. 63).",
+      "debrief": "E. coli gives rose-pink lactose-FERMENTING colonies - the opposite picture.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-68 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
         "locator": "stage \"diagnosis\", option b",
@@ -236,7 +236,7 @@ export const typhoid = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "Salmonella: pale LNF colonies on MacConkey/DCA; SS agar detects H2S producers (black colonies); selenite/tetrathionate broth enrich stool isolates (p. 63).",
+      "debrief": "Vibrio is a curved oxidase-positive bacillus growing yellow on TCBS - and causes profuse watery diarrhea, not this picture.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-68 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
         "locator": "stage \"diagnosis\", option c",
@@ -324,7 +324,7 @@ export const typhoid = parseCase({
         }
       ],
       "commits": true,
-      "debrief": "Textbook (p. 67): a single O/H titer of 1/160 or more suggests recent infection in an endemic area such as Egypt, and a 4-fold rise over a week is the stronger proof. Current WHO and CDC guidance, which is not in this textbook, advises against relying on Widal because of poor specificity and cross-reaction; base diagnosis on blood culture and susceptibility testing. Clinician to confirm.",
+      "debrief": "Typhoid is a bacteremic systemic infection; without antibiotics it risks hemorrhage and perforation.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-68 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
         "locator": "stage \"treatment\", option b",
@@ -368,7 +368,7 @@ export const typhoid = parseCase({
         }
       ],
       "commits": true,
-      "debrief": "Textbook (p. 67): a single O/H titer of 1/160 or more suggests recent infection in an endemic area such as Egypt, and a 4-fold rise over a week is the stronger proof. Current WHO and CDC guidance, which is not in this textbook, advises against relying on Widal because of poor specificity and cross-reaction; base diagnosis on blood culture and susceptibility testing. Clinician to confirm.",
+      "debrief": "Vancomycin covers Gram-positives; Salmonella is a Gram-negative bacillus.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-68 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
         "locator": "stage \"treatment\", option c",

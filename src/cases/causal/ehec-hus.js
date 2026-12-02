@@ -37,7 +37,6 @@ export const ehecHus = parseCase({
   ],
   variables: [
     { id: 'illness', label: 'Illness severity (drives vitals)', initial: 0.5, hidden: false },
-    { id: 'kidneyRisk', label: 'Kidney injury risk', initial: 0, hidden: true },
   ],
   vitals: {
     initial: { hr: 128, bpSys: 95, bpDia: 60, rr: 24, temp: 37.4, spo2: 99 },

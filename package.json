@@ -6,7 +6,8 @@
     "dev": "next dev -p 3100",
     "build": "next build",
     "start": "next start -p 3100",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "review": "node scripts/review-cases.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

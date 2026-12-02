@@ -148,7 +148,7 @@ export const upecPyelonephritis = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "Textbook (p. 58): E. coli causing UTI usually comes from the patient's own colonic flora colonizing the urogenital area. The rest of this bedside reasoning is outside the textbook.",
+      "debrief": "Dysuria occurs in cystitis too; it does not localize to the kidney.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 56-60 (E. coli characters, UTI, lab diagnosis, treatment).",
         "locator": "stage \"assessment\", option b",
@@ -166,7 +166,7 @@ export const upecPyelonephritis = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "Textbook (p. 58): E. coli causing UTI usually comes from the patient's own colonic flora colonizing the urogenital area. The rest of this bedside reasoning is outside the textbook.",
+      "debrief": "Young women are at risk for UTI generally, but localization comes from the clinical signs.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 56-60 (E. coli characters, UTI, lab diagnosis, treatment).",
         "locator": "stage \"assessment\", option c",
@@ -202,7 +202,7 @@ export const upecPyelonephritis = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "Lab diagnosis: specimen urine; culture on MacConkey and blood agar at 37°C; identification after 24 h (p. 60).",
+      "debrief": "The textbook lists urine as the specimen for E. coli urinary infection (p. 60). A blood culture is a separate test and does not replace the urine culture.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 56-60 (E. coli characters, UTI, lab diagnosis, treatment).",
         "locator": "stage \"investigations\", option b",
@@ -220,7 +220,7 @@ export const upecPyelonephritis = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "Lab diagnosis: specimen urine; culture on MacConkey and blood agar at 37°C; identification after 24 h (p. 60).",
+      "debrief": "Gram-stained smears are useful only in specimens normally devoid of flora, such as CSF (p. 60). Urine is cultured instead.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 56-60 (E. coli characters, UTI, lab diagnosis, treatment).",
         "locator": "stage \"investigations\", option c",
@@ -256,7 +256,7 @@ export const upecPyelonephritis = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "Textbook: E. coli is a lactose fermenter with rose-pink colonies and IMViC ++-- (p. 57). Its uropathogenic factors are fimbrial adhesins that bind urinary epithelium, K antigen that interferes with phagocytosis, and haemolysins linked to kidney damage (p. 58). Pseudomonas and Salmonella are pale lactose non-fermenters (pp. 63, 87-88).",
+      "debrief": "Pseudomonas is a non-fermenter with pale colonies on MacConkey and is oxidase-positive (pp. 87-88) - a different profile.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 56-60 (E. coli characters, UTI, lab diagnosis, treatment).",
         "locator": "stage \"diagnosis\", option b",
@@ -274,7 +274,7 @@ export const upecPyelonephritis = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "Textbook: E. coli is a lactose fermenter with rose-pink colonies and IMViC ++-- (p. 57). Its uropathogenic factors are fimbrial adhesins that bind urinary epithelium, K antigen that interferes with phagocytosis, and haemolysins linked to kidney damage (p. 58). Pseudomonas and Salmonella are pale lactose non-fermenters (pp. 63, 87-88).",
+      "debrief": "Salmonella is a lactose NON-fermenter producing pale colonies on MacConkey (p. 63).",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 56-60 (E. coli characters, UTI, lab diagnosis, treatment).",
         "locator": "stage \"diagnosis\", option c",
@@ -336,7 +336,7 @@ export const upecPyelonephritis = parseCase({
       "effects": [],
       "complications": [],
       "commits": true,
-      "debrief": "IDSA 2025 cUTI: start empiric therapy immediately after cultures, guided by severity, ESBL risk, patient factors and the local antibiogram, then tailor by susceptibility and switch IV-to-oral early. Textbook cross-reference (p. 60) on ESBL prevalence.",
+      "debrief": "Textbook (p. 60): resistant strains, especially ESBL producers, are widespread, so therapy should be guided by susceptibility testing rather than assumed sensitivity.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 56-60 (E. coli characters, UTI, lab diagnosis, treatment).",
         "locator": "stage \"treatment\", option b",
@@ -354,7 +354,7 @@ export const upecPyelonephritis = parseCase({
       "effects": [],
       "complications": [],
       "commits": true,
-      "debrief": "IDSA 2025 cUTI: start empiric therapy immediately after cultures, guided by severity, ESBL risk, patient factors and the local antibiogram, then tailor by susceptibility and switch IV-to-oral early. Textbook cross-reference (p. 60) on ESBL prevalence.",
+      "debrief": "Dangerous error for pyelonephritis: nitrofurantoin and oral fosfomycin do not reach adequate renal or blood concentrations (IDSA 2025, outside this textbook; clinician to confirm).",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 56-60 (E. coli characters, UTI, lab diagnosis, treatment).",
         "locator": "stage \"treatment\", option c",

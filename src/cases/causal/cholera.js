@@ -147,7 +147,7 @@ export const cholera = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "The cholera toxin (5 B subunits + active A subunit) activates adenylate cyclase, raising cAMP and driving massive secretion of water and electrolytes into the lumen (p. 79).",
+      "debrief": "There is no cholera antitoxin; the toxin acts locally on intestinal epithelium and the killer is dehydration.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 76-81 (Vibrios, V. cholerae, cholera toxin, diagnosis, treatment).",
         "locator": "stage \"assessment\", option b",
@@ -165,7 +165,7 @@ export const cholera = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "The cholera toxin (5 B subunits + active A subunit) activates adenylate cyclase, raising cAMP and driving massive secretion of water and electrolytes into the lumen (p. 79).",
+      "debrief": "Profuse painless watery diarrhea is not obstruction.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 76-81 (Vibrios, V. cholerae, cholera toxin, diagnosis, treatment).",
         "locator": "stage \"assessment\", option c",
@@ -201,7 +201,7 @@ export const cholera = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "In an epidemic, a wet mount showing darting motility that is stopped by specific antibody can confirm secondary cases quickly (pp. 80-81).",
+      "debrief": "Blood agar is not the selective path for vibrios; alkaline enrichment plus TCBS is.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 76-81 (Vibrios, V. cholerae, cholera toxin, diagnosis, treatment).",
         "locator": "stage \"investigations\", option b",
@@ -219,7 +219,7 @@ export const cholera = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "In an epidemic, a wet mount showing darting motility that is stopped by specific antibody can confirm secondary cases quickly (pp. 80-81).",
+      "debrief": "Vibrios are destroyed by low pH and tolerate alkaline conditions - the opposite approach.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 76-81 (Vibrios, V. cholerae, cholera toxin, diagnosis, treatment).",
         "locator": "stage \"investigations\", option c",
@@ -255,7 +255,7 @@ export const cholera = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "O1 splits into serotypes (Ogawa, Inaba, Hikojima) and biotypes (classical vs El Tor); El Tor can produce a chronic carrier state (pp. 78, 80).",
+      "debrief": "Shigella is a non-motile Enterobacterium causing bloody dysentery, not rice-water stools.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 76-81 (Vibrios, V. cholerae, cholera toxin, diagnosis, treatment).",
         "locator": "stage \"diagnosis\", option b",
@@ -273,7 +273,7 @@ export const cholera = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "O1 splits into serotypes (Ogawa, Inaba, Hikojima) and biotypes (classical vs El Tor); El Tor can produce a chronic carrier state (pp. 78, 80).",
+      "debrief": "Pseudomonas is a non-fermenter of moist environments producing green pigment - not a cause of rice-water diarrhea.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 76-81 (Vibrios, V. cholerae, cholera toxin, diagnosis, treatment).",
         "locator": "stage \"diagnosis\", option c",
@@ -361,7 +361,7 @@ export const cholera = parseCase({
         }
       ],
       "commits": true,
-      "debrief": "Prevention: sanitation, safe water and household WASH. The textbook says tetracycline may be given to close contacts but cannot stop an epidemic (p. 81); WHO/GTFCC advise against mass or household antibiotic chemoprophylaxis, an outside-book position for clinician review.",
+      "debrief": "Stopping motility does not replace lost fluid and is not the textbook treatment - fluids are.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 76-81 (Vibrios, V. cholerae, cholera toxin, diagnosis, treatment).",
         "locator": "stage \"treatment\", option b",
@@ -405,7 +405,7 @@ export const cholera = parseCase({
         }
       ],
       "commits": true,
-      "debrief": "Prevention: sanitation, safe water and household WASH. The textbook says tetracycline may be given to close contacts but cannot stop an epidemic (p. 81); WHO/GTFCC advise against mass or household antibiotic chemoprophylaxis, an outside-book position for clinician review.",
+      "debrief": "Vaccines (killed IM, live-attenuated oral, whole-cell/B-subunit oral) are prevention, not treatment of established disease.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 76-81 (Vibrios, V. cholerae, cholera toxin, diagnosis, treatment).",
         "locator": "stage \"treatment\", option c",

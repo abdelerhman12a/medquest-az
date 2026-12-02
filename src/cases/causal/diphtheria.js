@@ -147,7 +147,7 @@ export const diphtheria = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "Local multiplication causes necrosis; fibrinous exudate with necrotic cells forms a tough adherent pseudomembrane that bleeds on removal and may block the airway (p. 34).",
+      "debrief": "Streptococcal exudate is whitish-grey and wipes off; it does not form a tough bleeding pseudomembrane with bull neck.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 32-36 (C. diphtheriae, diphtheria toxin, diagnosis and treatment).",
         "locator": "stage \"assessment\", option b",
@@ -165,7 +165,7 @@ export const diphtheria = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "Local multiplication causes necrosis; fibrinous exudate with necrotic cells forms a tough adherent pseudomembrane that bleeds on removal and may block the airway (p. 34).",
+      "debrief": "Mononucleosis can mimic the exudate but not the bleeding pseudomembrane, toxemia and bull neck.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 32-36 (C. diphtheriae, diphtheria toxin, diagnosis and treatment).",
         "locator": "stage \"assessment\", option c",
@@ -201,7 +201,7 @@ export const diphtheria = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "Diagnosis is mainly clinical; confirmation by culture (Loeffler serum, blood tellurite), PCR for the tox gene, and Elek toxigenicity testing (p. 35).",
+      "debrief": "Lab confirmation exists (culture on Loeffler serum and blood tellurite, PCR for the tox gene, Elek toxigenicity test) - but treatment never waits for it.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 32-36 (C. diphtheriae, diphtheria toxin, diagnosis and treatment).",
         "locator": "stage \"investigations\", option b",
@@ -219,7 +219,7 @@ export const diphtheria = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "Diagnosis is mainly clinical; confirmation by culture (Loeffler serum, blood tellurite), PCR for the tox gene, and Elek toxigenicity testing (p. 35).",
+      "debrief": "Antibiotics stop the organism, but only antitoxin neutralizes circulating toxin - and neither reverses damage already done.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 32-36 (C. diphtheriae, diphtheria toxin, diagnosis and treatment).",
         "locator": "stage \"investigations\", option c",
@@ -255,7 +255,7 @@ export const diphtheria = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "Diphtheria toxin (A-B exotoxin from phage-lysogenized strains) inhibits protein synthesis; a toxoid is made with 0.3% formalin for vaccination (p. 33).",
+      "debrief": "C. diphtheriae is non-invasive; the systemic effects are toxemia, not bacteremia.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 32-36 (C. diphtheriae, diphtheria toxin, diagnosis and treatment).",
         "locator": "stage \"diagnosis\", option b",
@@ -273,7 +273,7 @@ export const diphtheria = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "Diphtheria toxin (A-B exotoxin from phage-lysogenized strains) inhibits protein synthesis; a toxoid is made with 0.3% formalin for vaccination (p. 33).",
+      "debrief": "C. diphtheriae is a non-spore-forming bacillus.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 32-36 (C. diphtheriae, diphtheria toxin, diagnosis and treatment).",
         "locator": "stage \"diagnosis\", option c",
@@ -361,7 +361,7 @@ export const diphtheria = parseCase({
         }
       ],
       "commits": true,
-      "debrief": "Death comes from airway obstruction, nerve paralysis (swallowing, speech) and myocarditis with heart failure - all toxin effects (p. 34).",
+      "debrief": "Without antitoxin the circulating toxin continues to damage heart and nerves.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 32-36 (C. diphtheriae, diphtheria toxin, diagnosis and treatment).",
         "locator": "stage \"treatment\", option b",
@@ -405,7 +405,7 @@ export const diphtheria = parseCase({
         }
       ],
       "commits": true,
-      "debrief": "Death comes from airway obstruction, nerve paralysis (swallowing, speech) and myocarditis with heart failure - all toxin effects (p. 34).",
+      "debrief": "Forcible removal bleeds and risks the airway; antitoxin and antibiotics come first, with airway support if obstruction threatens.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 32-36 (C. diphtheriae, diphtheria toxin, diagnosis and treatment).",
         "locator": "stage \"treatment\", option c",

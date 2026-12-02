@@ -129,7 +129,7 @@ export const pseudomonasBurn = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "P. aeruginosa prefers moist environments, grows even in tap water with trace nutrients, and resists disinfectants - favoring persistence in the hospital environment (p. 87).",
+      "debrief": "Staph wound infections produce pus without green pigment or fruity odor.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 87-89 (P. aeruginosa characters, diseases, lab diagnosis, resistance).",
         "locator": "stage \"assessment\", option b",
@@ -147,7 +147,7 @@ export const pseudomonasBurn = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "P. aeruginosa prefers moist environments, grows even in tap water with trace nutrients, and resists disinfectants - favoring persistence in the hospital environment (p. 87).",
+      "debrief": "Gas gangrene brings crepitus and tissue gas - not a green, fruity-smelling discharge.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 87-89 (P. aeruginosa characters, diseases, lab diagnosis, resistance).",
         "locator": "stage \"assessment\", option c",
@@ -183,7 +183,7 @@ export const pseudomonasBurn = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "Specimen is pus (possibly greenish-blue); colonies are identified by pigment production, Gram stain and biochemical reactions (pp. 87-88).",
+      "debrief": "That is E. coli - a fermenter, the opposite biochemical behavior.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 87-89 (P. aeruginosa characters, diseases, lab diagnosis, resistance).",
         "locator": "stage \"investigations\", option b",
@@ -201,7 +201,7 @@ export const pseudomonasBurn = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "Specimen is pus (possibly greenish-blue); colonies are identified by pigment production, Gram stain and biochemical reactions (pp. 87-88).",
+      "debrief": "TCBS with yellow colonies points to Vibrio cholerae.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 87-89 (P. aeruginosa characters, diseases, lab diagnosis, resistance).",
         "locator": "stage \"investigations\", option c",
@@ -237,7 +237,7 @@ export const pseudomonasBurn = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "Other virulence factors: pili, exotoxin A (acts like diphtheria toxin), proteases and elastases, and endotoxin (p. 88).",
+      "debrief": "Pseudomonas does not form spores; its persistence comes from biofilm and resistance.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 87-89 (P. aeruginosa characters, diseases, lab diagnosis, resistance).",
         "locator": "stage \"diagnosis\", option b",
@@ -255,7 +255,7 @@ export const pseudomonasBurn = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "Other virulence factors: pili, exotoxin A (acts like diphtheria toxin), proteases and elastases, and endotoxin (p. 88).",
+      "debrief": "P. aeruginosa is an extracellular aerobe; its defenses are biofilm, toxins and enzymes.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 87-89 (P. aeruginosa characters, diseases, lab diagnosis, resistance).",
         "locator": "stage \"diagnosis\", option c",
@@ -343,7 +343,7 @@ export const pseudomonasBurn = parseCase({
         }
       ],
       "commits": true,
-      "debrief": "Other diseases: UTI, respiratory infections (intubation, cystic fibrosis), wound infections especially burns, swimmer's ear, contact-lens eye infections (p. 88).",
+      "debrief": "Pseudomonas is intrinsically resistant to many common antibiotics - guessing wastes critical time.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 87-89 (P. aeruginosa characters, diseases, lab diagnosis, resistance).",
         "locator": "stage \"treatment\", option b",
@@ -387,7 +387,7 @@ export const pseudomonasBurn = parseCase({
         }
       ],
       "commits": true,
-      "debrief": "Other diseases: UTI, respiratory infections (intubation, cystic fibrosis), wound infections especially burns, swimmer's ear, contact-lens eye infections (p. 88).",
+      "debrief": "Burn wound sepsis with spiking fevers is dangerous; the pigment marks real invasive infection.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 87-89 (P. aeruginosa characters, diseases, lab diagnosis, resistance).",
         "locator": "stage \"treatment\", option c",

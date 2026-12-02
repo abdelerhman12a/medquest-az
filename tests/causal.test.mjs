@@ -93,7 +93,7 @@ test('rewind keeps history and replays the earlier state', () => {
 test('same seed gives the same state; a sourced probability is drawn from the seed', () => {
   const raw = base()
   raw.actions.find(a => a.id === 'give-antibiotics').complications[0].probability = { value: 0.5, status: 'sourced', note: 'test value' }
-  raw.actions.find(a => a.id === 'give-antibiotics').complications[0].effects = [{ variable: 'kidneyRisk', delta: 0.4, paramStatus: 'illustrative_needs_review' }]
+  raw.actions.find(a => a.id === 'give-antibiotics').complications[0].effects = [{ variable: 'illness', delta: 0.4, paramStatus: 'illustrative_needs_review' }]
   const c = parseCase(raw)
   const one = step(createRun(c, 11), 'give-antibiotics')
   assert.deepEqual(stateOf(one), stateOf(step(createRun(c, 11), 'give-antibiotics')))

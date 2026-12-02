@@ -133,7 +133,7 @@ export const meningococcemia = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "Meningitis: sudden severe headache, photophobia, neck and back rigidity, projectile vomiting, high fever proceeding to coma. Meningococcemia: shock, skin rash, multiorgan failure (p. 28).",
+      "debrief": "Neck rigidity, projectile vomiting and a purpuric rash are red flags no clinician can send home.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 26-30 (N. meningitidis, cerebrospinal meningitis, lab diagnosis, emergency treatment).",
         "locator": "stage \"assessment\", option b",
@@ -150,7 +150,7 @@ export const meningococcemia = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "Meningitis: sudden severe headache, photophobia, neck and back rigidity, projectile vomiting, high fever proceeding to coma. Meningococcemia: shock, skin rash, multiorgan failure (p. 28).",
+      "debrief": "High fever with meningeal signs is never tension headache.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 26-30 (N. meningitidis, cerebrospinal meningitis, lab diagnosis, emergency treatment).",
         "locator": "stage \"assessment\", option c",
@@ -184,7 +184,7 @@ export const meningococcemia = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "Textbook (pp. 28-30): CSF is turbid, under tension, with a high count of pus cells, low glucose and high protein; the treatment is an empiric IV third-generation cephalosporin. The 2 g dose, dexamethasone, the rule on deferring LP, ampicillin and audiology follow-up come from WHO and NICE guidance outside this textbook; clinician to confirm.",
+      "debrief": "That is a normal CSF profile - incompatible with this clinical picture.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 26-30 (N. meningitidis, cerebrospinal meningitis, lab diagnosis, emergency treatment).",
         "locator": "stage \"investigations\", option b",
@@ -201,7 +201,7 @@ export const meningococcemia = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "Textbook (pp. 28-30): CSF is turbid, under tension, with a high count of pus cells, low glucose and high protein; the treatment is an empiric IV third-generation cephalosporin. The 2 g dose, dexamethasone, the rule on deferring LP, ampicillin and audiology follow-up come from WHO and NICE guidance outside this textbook; clinician to confirm.",
+      "debrief": "That pattern suggests hemorrhage, not the purulent CSF of meningococcal meningitis.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 26-30 (N. meningitidis, cerebrospinal meningitis, lab diagnosis, emergency treatment).",
         "locator": "stage \"investigations\", option c",
@@ -235,7 +235,7 @@ export const meningococcemia = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "The textbook states verbatim: \"This picture is DIAGNOSTIC and physician must start immediate empirical antibiotics without waiting for the results of culture and antibiotic susceptibility\" (p. 29). Latex agglutination can detect the capsular polysaccharide (pp. 26, 29). No test in this case delays the antibiotic.",
+      "debrief": "Waiting is how meningococcemia kills. The smear picture is diagnostic and mandates immediate treatment.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 26-30 (N. meningitidis, cerebrospinal meningitis, lab diagnosis, emergency treatment).",
         "locator": "stage \"diagnosis\", option b",
@@ -252,7 +252,7 @@ export const meningococcemia = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "The textbook states verbatim: \"This picture is DIAGNOSTIC and physician must start immediate empirical antibiotics without waiting for the results of culture and antibiotic susceptibility\" (p. 29). Latex agglutination can detect the capsular polysaccharide (pp. 26, 29). No test in this case delays the antibiotic.",
+      "debrief": "Intracellular Gram-negative diplococci in turbid CSF are not contamination.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 26-30 (N. meningitidis, cerebrospinal meningitis, lab diagnosis, emergency treatment).",
         "locator": "stage \"diagnosis\", option c",
@@ -336,7 +336,7 @@ export const meningococcemia = parseCase({
         }
       ],
       "commits": true,
-      "debrief": "Textbook (p. 30): IV third-generation cephalosporin such as ceftriaxone or cefotaxime, adjusted by susceptibility; amoxicillin is added for immunocompromised patients; oral rifampin for household contacts and healthcare workers; droplet precautions. The ceftriaxone dose, the ampicillin-for-Listeria rule, single-dose alternatives and the precaution duration come from WHO, NICE and CDC guidance outside this textbook; clinician to confirm.",
+      "debrief": "The textbook calls this a MEDICAL EMERGENCY with immediate empiric antibiotics (p. 30). Observation for 72 hours is not an option.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 26-30 (N. meningitidis, cerebrospinal meningitis, lab diagnosis, emergency treatment).",
         "locator": "stage \"treatment\", option b",
@@ -378,7 +378,7 @@ export const meningococcemia = parseCase({
         }
       ],
       "commits": true,
-      "debrief": "Textbook (p. 30): IV third-generation cephalosporin such as ceftriaxone or cefotaxime, adjusted by susceptibility; amoxicillin is added for immunocompromised patients; oral rifampin for household contacts and healthcare workers; droplet precautions. The ceftriaxone dose, the ampicillin-for-Listeria rule, single-dose alternatives and the precaution duration come from WHO, NICE and CDC guidance outside this textbook; clinician to confirm.",
+      "debrief": "Close contacts need chemoprophylaxis - serogroup A spreads rapidly and causes epidemics (textbook pp. 27, 30).",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 26-30 (N. meningitidis, cerebrospinal meningitis, lab diagnosis, emergency treatment).",
         "locator": "stage \"treatment\", option c",

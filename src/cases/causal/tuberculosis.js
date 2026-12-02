@@ -130,7 +130,7 @@ export const tuberculosis = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "Symptoms of TB disease: malaise, fatigue, night sweats, fever, persistent cough and possibly bloody sputum; reactivation favors the lung apex (p. 104).",
+      "debrief": "Hemoptysis, night sweats and weight loss are not simple bronchitis, and TB is infectious.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 101-109 (Mycobacterium, TB pathogenesis, lab diagnosis, treatment).",
         "locator": "stage \"assessment\", option b",
@@ -148,7 +148,7 @@ export const tuberculosis = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "Symptoms of TB disease: malaise, fatigue, night sweats, fever, persistent cough and possibly bloody sputum; reactivation favors the lung apex (p. 104).",
+      "debrief": "Cancer is a differential, but the infectious picture must be worked up first - and it is treatable.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 101-109 (Mycobacterium, TB pathogenesis, lab diagnosis, treatment).",
         "locator": "stage \"assessment\", option c",
@@ -184,7 +184,7 @@ export const tuberculosis = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "Sputum is liquefied (NALC), decontaminated (4% NaOH) and concentrated before smear and culture; fluid systems (MGIT, BACTEC) detect growth in 4-14 days (pp. 105-106).",
+      "debrief": "Mycobacteria do not take up Gram stain usefully - acid-fast staining is the method.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 101-109 (Mycobacterium, TB pathogenesis, lab diagnosis, treatment).",
         "locator": "stage \"investigations\", option b",
@@ -202,7 +202,7 @@ export const tuberculosis = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "Sputum is liquefied (NALC), decontaminated (4% NaOH) and concentrated before smear and culture; fluid systems (MGIT, BACTEC) detect growth in 4-14 days (pp. 105-106).",
+      "debrief": "M. tuberculosis grows slowly (2-8 weeks) on Lowenstein-Jensen or Middlebrook media, not overnight on blood agar.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 101-109 (Mycobacterium, TB pathogenesis, lab diagnosis, treatment).",
         "locator": "stage \"investigations\", option c",
@@ -238,7 +238,7 @@ export const tuberculosis = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "Latent infection vs disease: both are tuberculin-positive, but only disease has symptoms and positive sputum smears/cultures - and only open disease is infectious (p. 104).",
+      "debrief": "The result is read at 48-72 h by palpating induration, and positivity does not equal active disease.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 101-109 (Mycobacterium, TB pathogenesis, lab diagnosis, treatment).",
         "locator": "stage \"diagnosis\", option b",
@@ -256,7 +256,7 @@ export const tuberculosis = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "Latent infection vs disease: both are tuberculin-positive, but only disease has symptoms and positive sputum smears/cultures - and only open disease is infectious (p. 104).",
+      "debrief": "False negatives occur with anergy (severe TB, HIV) and in the first 4-6 weeks after infection.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 101-109 (Mycobacterium, TB pathogenesis, lab diagnosis, treatment).",
         "locator": "stage \"diagnosis\", option c",
@@ -318,7 +318,7 @@ export const tuberculosis = parseCase({
       "effects": [],
       "complications": [],
       "commits": true,
-      "debrief": "The textbook lists isoniazid, rifampin, pyrazinamide, ethambutol and streptomycin as first-line drugs, and second-line drugs only when resistance occurs (p. 108). It says the tuberculin test cannot tell latent infection from disease (p. 106) and that the GeneXpert test gives same-day DNA and rifampicin-resistance results (p. 105). The rapid-test sequence and the rule that skin and blood tests never rule out active TB are outside this textbook.",
+      "debrief": "Monotherapy for days breeds drug-resistant mutants - TB needs months of combination therapy.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 101-109 (Mycobacterium, TB pathogenesis, lab diagnosis, treatment).",
         "locator": "stage \"treatment\", option b",
@@ -336,7 +336,7 @@ export const tuberculosis = parseCase({
       "effects": [],
       "complications": [],
       "commits": true,
-      "debrief": "The textbook lists isoniazid, rifampin, pyrazinamide, ethambutol and streptomycin as first-line drugs, and second-line drugs only when resistance occurs (p. 108). It says the tuberculin test cannot tell latent infection from disease (p. 106) and that the GeneXpert test gives same-day DNA and rifampicin-resistance results (p. 105). The rapid-test sequence and the rule that skin and blood tests never rule out active TB are outside this textbook.",
+      "debrief": "Open pulmonary TB is infectious and progressive; delaying treatment harms him and his household.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 101-109 (Mycobacterium, TB pathogenesis, lab diagnosis, treatment).",
         "locator": "stage \"treatment\", option c",

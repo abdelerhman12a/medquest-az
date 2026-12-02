@@ -74,6 +74,7 @@ Nothing was downloaded in this review. Names below come from a web search on 202
 ## 6. Unresolved items (for the maintainer)
 
 1. **Mixamo terms (Remy and Shannon).** Confirm the current official Adobe Mixamo terms, including any additional terms. Until then: no public use and no file sharing. Decide whether to replace them with a CC0 pack before a wider release.
+   - Member statement (2026-12-03): the member reviewed the Mixamo terms and considers them suitable for this use. The assistant did not verify this independently (no official Adobe page was reached on 2026-12-02), so the item stays open until the official terms are checked.
 2. **Mixamo private preview.** `published/medquest-preview-mixamo.html` contains both characters. Share only with the member.
 3. **grab-lite.glb and grab.glb (default patient mesh).** Confirm the CC0 licence on the specific grab3d model page and save the link. This affects the live patient visual.
 4. **sam.glb.** Confirm the licences of the MakeHuman clothing, hair, skin and shoe assets, or remove the file.
