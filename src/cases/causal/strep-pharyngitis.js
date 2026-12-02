@@ -68,11 +68,10 @@ export const strepPharyngitis = parseCase({
       },
       "text": "Child with flushed cheeks.",
       "provenance": {
-        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-14 (Streptococcus pyogenes infections, diagnosis, treatment).",
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-15 (S. pyogenes infections, diagnosis, post-streptococcal diseases).",
         "locator": "presentation, inspection finding 1: Child with flushed cheeks",
-        "grade": "textbook_pointer",
-        "reviewStatus": "needs_clinician_review",
-        "url": "https://www.idsociety.org/practice-guideline/streptococcal-pharyngitis2/"
+        "grade": "not_sourced",
+        "reviewStatus": "needs_clinician_review"
       }
     },
     {
@@ -86,11 +85,10 @@ export const strepPharyngitis = parseCase({
       },
       "text": "Tender, enlarged lumps on both sides of the neck (cervical lymph nodes).",
       "provenance": {
-        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-14 (Streptococcus pyogenes infections, diagnosis, treatment).",
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-15 (S. pyogenes infections, diagnosis, post-streptococcal diseases).",
         "locator": "presentation, inspection finding 2: Tender enlarged lumps on both sides of the neck (cervical lymph nodes)",
         "grade": "textbook_pointer",
-        "reviewStatus": "needs_clinician_review",
-        "url": "https://www.idsociety.org/practice-guideline/streptococcal-pharyngitis2/"
+        "reviewStatus": "needs_clinician_review"
       }
     }
   ],
@@ -106,11 +104,10 @@ export const strepPharyngitis = parseCase({
       "commits": false,
       "debrief": "S. pyogenes colonizes pharyngeal mucosa and spreads by droplets or contact; localized pyogenic infection of the tonsils is its hallmark (pp. 9, 12).",
       "provenance": {
-        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-14 (Streptococcus pyogenes infections, diagnosis, treatment).",
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-15 (S. pyogenes infections, diagnosis, post-streptococcal diseases).",
         "locator": "stage \"assessment\", option a",
         "grade": "textbook_pointer",
-        "reviewStatus": "needs_clinician_review",
-        "url": "https://www.idsociety.org/practice-guideline/streptococcal-pharyngitis2/"
+        "reviewStatus": "needs_clinician_review"
       }
     },
     {
@@ -124,11 +121,10 @@ export const strepPharyngitis = parseCase({
       "commits": false,
       "debrief": "S. pyogenes colonizes pharyngeal mucosa and spreads by droplets or contact; localized pyogenic infection of the tonsils is its hallmark (pp. 9, 12).",
       "provenance": {
-        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-14 (Streptococcus pyogenes infections, diagnosis, treatment).",
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-15 (S. pyogenes infections, diagnosis, post-streptococcal diseases).",
         "locator": "stage \"assessment\", option b",
         "grade": "textbook_pointer",
-        "reviewStatus": "needs_clinician_review",
-        "url": "https://www.idsociety.org/practice-guideline/streptococcal-pharyngitis2/"
+        "reviewStatus": "needs_clinician_review"
       }
     },
     {
@@ -142,11 +138,10 @@ export const strepPharyngitis = parseCase({
       "commits": false,
       "debrief": "S. pyogenes colonizes pharyngeal mucosa and spreads by droplets or contact; localized pyogenic infection of the tonsils is its hallmark (pp. 9, 12).",
       "provenance": {
-        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-14 (Streptococcus pyogenes infections, diagnosis, treatment).",
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-15 (S. pyogenes infections, diagnosis, post-streptococcal diseases).",
         "locator": "stage \"assessment\", option c",
         "grade": "textbook_pointer",
-        "reviewStatus": "needs_clinician_review",
-        "url": "https://www.idsociety.org/practice-guideline/streptococcal-pharyngitis2/"
+        "reviewStatus": "needs_clinician_review"
       }
     },
     {
@@ -158,31 +153,29 @@ export const strepPharyngitis = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "Identification: beta-hemolytic colonies, catalase negative (vs staphylococci), bacitracin sensitive (vs group B) (pp. 13-14).",
+      "debrief": "Identification: beta-hemolytic colonies, catalase negative (vs staphylococci), bacitracin sensitive (vs group B) (p. 13).",
       "provenance": {
-        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-14 (Streptococcus pyogenes infections, diagnosis, treatment).",
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-15 (S. pyogenes infections, diagnosis, post-streptococcal diseases).",
         "locator": "stage \"investigations\", option a",
         "grade": "textbook_pointer",
-        "reviewStatus": "needs_clinician_review",
-        "url": "https://www.idsociety.org/practice-guideline/streptococcal-pharyngitis2/"
+        "reviewStatus": "needs_clinician_review"
       }
     },
     {
       "id": "investigations-b",
       "phase": "test",
       "label": "Blood agar showing greenish alpha-hemolysis with optochin sensitivity.",
-      "result": "Alpha-hemolysis points to pneumococci or viridans streptococci, not Group A.",
+      "result": "Alpha-hemolysis points to pneumococci or viridans streptococci, not Group A (textbook p. 8).",
       "minutes": 20,
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "Identification: beta-hemolytic colonies, catalase negative (vs staphylococci), bacitracin sensitive (vs group B) (pp. 13-14).",
+      "debrief": "Identification: beta-hemolytic colonies, catalase negative (vs staphylococci), bacitracin sensitive (vs group B) (p. 13).",
       "provenance": {
-        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-14 (Streptococcus pyogenes infections, diagnosis, treatment).",
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-15 (S. pyogenes infections, diagnosis, post-streptococcal diseases).",
         "locator": "stage \"investigations\", option b",
         "grade": "textbook_pointer",
-        "reviewStatus": "needs_clinician_review",
-        "url": "https://www.idsociety.org/practice-guideline/streptococcal-pharyngitis2/"
+        "reviewStatus": "needs_clinician_review"
       }
     },
     {
@@ -194,13 +187,12 @@ export const strepPharyngitis = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "Identification: beta-hemolytic colonies, catalase negative (vs staphylococci), bacitracin sensitive (vs group B) (pp. 13-14).",
+      "debrief": "Identification: beta-hemolytic colonies, catalase negative (vs staphylococci), bacitracin sensitive (vs group B) (p. 13).",
       "provenance": {
-        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-14 (Streptococcus pyogenes infections, diagnosis, treatment).",
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-15 (S. pyogenes infections, diagnosis, post-streptococcal diseases).",
         "locator": "stage \"investigations\", option c",
         "grade": "textbook_pointer",
-        "reviewStatus": "needs_clinician_review",
-        "url": "https://www.idsociety.org/practice-guideline/streptococcal-pharyngitis2/"
+        "reviewStatus": "needs_clinician_review"
       }
     },
     {
@@ -214,11 +206,10 @@ export const strepPharyngitis = parseCase({
       "commits": false,
       "debrief": "Poststreptococcal diseases are non-suppurative inflammations occurring after recovery from the initial infection (p. 14).",
       "provenance": {
-        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-14 (Streptococcus pyogenes infections, diagnosis, treatment).",
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-15 (S. pyogenes infections, diagnosis, post-streptococcal diseases).",
         "locator": "stage \"diagnosis\", option a",
         "grade": "textbook_pointer",
-        "reviewStatus": "needs_clinician_review",
-        "url": "https://www.idsociety.org/practice-guideline/streptococcal-pharyngitis2/"
+        "reviewStatus": "needs_clinician_review"
       }
     },
     {
@@ -232,11 +223,10 @@ export const strepPharyngitis = parseCase({
       "commits": false,
       "debrief": "Poststreptococcal diseases are non-suppurative inflammations occurring after recovery from the initial infection (p. 14).",
       "provenance": {
-        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-14 (Streptococcus pyogenes infections, diagnosis, treatment).",
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-15 (S. pyogenes infections, diagnosis, post-streptococcal diseases).",
         "locator": "stage \"diagnosis\", option b",
         "grade": "textbook_pointer",
-        "reviewStatus": "needs_clinician_review",
-        "url": "https://www.idsociety.org/practice-guideline/streptococcal-pharyngitis2/"
+        "reviewStatus": "needs_clinician_review"
       }
     },
     {
@@ -250,18 +240,17 @@ export const strepPharyngitis = parseCase({
       "commits": false,
       "debrief": "Poststreptococcal diseases are non-suppurative inflammations occurring after recovery from the initial infection (p. 14).",
       "provenance": {
-        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-14 (Streptococcus pyogenes infections, diagnosis, treatment).",
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-15 (S. pyogenes infections, diagnosis, post-streptococcal diseases).",
         "locator": "stage \"diagnosis\", option c",
         "grade": "textbook_pointer",
-        "reviewStatus": "needs_clinician_review",
-        "url": "https://www.idsociety.org/practice-guideline/streptococcal-pharyngitis2/"
+        "reviewStatus": "needs_clinician_review"
       }
     },
     {
       "id": "treatment-a",
       "phase": "treatment",
       "label": "Oral amoxicillin 50 mg/kg once daily (max 1,000 mg) for 10 days, or penicillin V for 10 days. For non-immediate penicillin allergy use cephalexin; reserve clindamycin, clarithromycin or azithromycin for immediate/anaphylactic allergy.",
-      "result": "Correct: no GAS isolate has ever been penicillin-resistant. First-generation cephalosporins are preferred over macrolides for non-anaphylactic allergy because macrolide resistance varies (about 5-20%).",
+      "result": "Penicillin is the textbook choice: S. pyogenes is susceptible to penicillin (p. 13). The book gives erythromycin or azithromycin for penicillin-hypersensitive patients (p. 13). Cephalexin for non-immediate allergy, the dose, and the claim about macrolide resistance rates are outside this textbook; clinician to confirm.",
       "minutes": 60,
       "effects": [],
       "complications": [
@@ -283,58 +272,54 @@ export const strepPharyngitis = parseCase({
           ],
           "text": "The patient starts to respond to this treatment. The size of the change is illustrative, not a measured rate.",
           "provenance": {
-            "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-14 (Streptococcus pyogenes infections, diagnosis, treatment).",
+            "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-15 (S. pyogenes infections, diagnosis, post-streptococcal diseases).",
             "locator": "stage \"treatment\", option a",
             "grade": "textbook_pointer",
-            "reviewStatus": "needs_clinician_review",
-            "url": "https://www.idsociety.org/practice-guideline/streptococcal-pharyngitis2/"
+            "reviewStatus": "needs_clinician_review"
           }
         }
       ],
       "commits": true,
-      "debrief": "IDSA 2025 / CDC: confirm with RADT, with backup throat culture after a negative RADT in ages 3-18. First-line amoxicillin or penicillin V x10 days; cephalexin for non-immediate allergy; macrolides/clindamycin only for immediate allergy.",
+      "debrief": "The textbook says S. pyogenes is susceptible to penicillin, and penicillin-hypersensitive patients get erythromycin or azithromycin (p. 13). The choice between amoxicillin, penicillin V and cephalexin, the dose, the 10-day course and the rapid-test rules come from outside guidance (IDSA and CDC), not this textbook; clinician to confirm.",
       "provenance": {
-        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-14 (Streptococcus pyogenes infections, diagnosis, treatment).",
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-15 (S. pyogenes infections, diagnosis, post-streptococcal diseases).",
         "locator": "stage \"treatment\", option a",
         "grade": "textbook_pointer",
-        "reviewStatus": "needs_clinician_review",
-        "url": "https://www.idsociety.org/practice-guideline/streptococcal-pharyngitis2/"
+        "reviewStatus": "needs_clinician_review"
       }
     },
     {
       "id": "treatment-b",
       "phase": "treatment",
       "label": "Vancomycin as first line for all children.",
-      "result": "Vancomycin is reserved for problems like MRSA - a needless escalation here.",
+      "result": "The textbook names vancomycin for MRSA (p. 6), not for streptococci, and says S. pyogenes is penicillin-susceptible (p. 13). Escalation is not needed here.",
       "minutes": 60,
       "effects": [],
       "complications": [],
       "commits": true,
-      "debrief": "IDSA 2025 / CDC: confirm with RADT, with backup throat culture after a negative RADT in ages 3-18. First-line amoxicillin or penicillin V x10 days; cephalexin for non-immediate allergy; macrolides/clindamycin only for immediate allergy.",
+      "debrief": "The textbook says S. pyogenes is susceptible to penicillin, and penicillin-hypersensitive patients get erythromycin or azithromycin (p. 13). The choice between amoxicillin, penicillin V and cephalexin, the dose, the 10-day course and the rapid-test rules come from outside guidance (IDSA and CDC), not this textbook; clinician to confirm.",
       "provenance": {
-        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-14 (Streptococcus pyogenes infections, diagnosis, treatment).",
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-15 (S. pyogenes infections, diagnosis, post-streptococcal diseases).",
         "locator": "stage \"treatment\", option b",
         "grade": "textbook_pointer",
-        "reviewStatus": "needs_clinician_review",
-        "url": "https://www.idsociety.org/practice-guideline/streptococcal-pharyngitis2/"
+        "reviewStatus": "needs_clinician_review"
       }
     },
     {
       "id": "treatment-c",
       "phase": "treatment",
       "label": "No antibiotics - streptococcal pharyngitis never needs treatment.",
-      "result": "Treatment shortens illness and protects against post-streptococcal sequelae.",
+      "result": "The textbook says early treatment of streptococcal pharyngitis helps prevent rheumatic fever (pp. 14-15). Shortening the illness is outside this textbook.",
       "minutes": 60,
       "effects": [],
       "complications": [],
       "commits": true,
-      "debrief": "IDSA 2025 / CDC: confirm with RADT, with backup throat culture after a negative RADT in ages 3-18. First-line amoxicillin or penicillin V x10 days; cephalexin for non-immediate allergy; macrolides/clindamycin only for immediate allergy.",
+      "debrief": "The textbook says S. pyogenes is susceptible to penicillin, and penicillin-hypersensitive patients get erythromycin or azithromycin (p. 13). The choice between amoxicillin, penicillin V and cephalexin, the dose, the 10-day course and the rapid-test rules come from outside guidance (IDSA and CDC), not this textbook; clinician to confirm.",
       "provenance": {
-        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-14 (Streptococcus pyogenes infections, diagnosis, treatment).",
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-15 (S. pyogenes infections, diagnosis, post-streptococcal diseases).",
         "locator": "stage \"treatment\", option c",
         "grade": "textbook_pointer",
-        "reviewStatus": "needs_clinician_review",
-        "url": "https://www.idsociety.org/practice-guideline/streptococcal-pharyngitis2/"
+        "reviewStatus": "needs_clinician_review"
       }
     }
   ],
@@ -345,12 +330,12 @@ export const strepPharyngitis = parseCase({
     "treatment-a"
   ],
   "outcomes": {
-    "good": "On amoxicillin the fever and exudate settle over the following days, and he returns to school once afebrile and at least 12-24 hours after starting antibiotics - not only after completing the full course.",
+    "good": "On amoxicillin the fever and exudate settle over the following days, and he returns to school once afebrile and at least 12-24 hours after starting antibiotics - not only after completing the full course (return-to-school timing is outside the textbook; clinician to confirm).",
     "poor": "Untreated, the infection smoldered; weeks later a non-suppurative post-streptococcal complication developed."
   },
   "pearls": [
-    "Tonsillar exudate alone does not prove GAS - viruses cause most pharyngitis. Use a McIsaac/Centor score in children aged 3+, test with RADT (or NAAT), and back up a negative RADT with a throat culture in children and adolescents.",
-    "Catalase negative + bacitracin sensitive + beta hemolysis = Group A streptococcus (p. 14).",
-    "Treat confirmed GAS to shorten symptoms, reduce transmission and prevent acute rheumatic fever and suppurative complications - antibiotics have NOT been shown to prevent post-streptococcal glomerulonephritis."
+    "Tonsillar exudate alone does not prove GAS: acute follicular tonsillitis is a pyogenic infection with whitish exudate and fever, and the lab confirms group A by culture, catalase, bacitracin or latex agglutination (textbook pp. 12-13). Scoring tools, rapid-test and back-up culture rules are outside this textbook (clinician to confirm).",
+    "Catalase negative + bacitracin sensitive + beta hemolysis = Group A streptococcus (p. 13).",
+    "Early treatment of streptococcal pharyngitis helps prevent acute rheumatic fever (pp. 14-15). Antibiotics do not prevent acute glomerulonephritis (Table 1.2, p. 15)."
   ]
 })
