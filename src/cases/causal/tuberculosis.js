@@ -88,7 +88,7 @@ export const tuberculosis = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 101-109 (Mycobacterium, TB pathogenesis, lab diagnosis, treatment).",
         "locator": "presentation, inspection finding 2: Pale skin with sweat on the forehead",
-        "grade": "textbook_pointer",
+        "grade": "not_sourced",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.who.int/publications/i/item/9789240089488"
       }
@@ -260,8 +260,8 @@ export const tuberculosis = parseCase({
     {
       "id": "treatment-a",
       "phase": "treatment",
-      "label": "Daily combination therapy: either the standard 6-month 2HRZE/4HR regimen (2 months isoniazid, rifampin, pyrazinamide, ethambutol, then 4 months isoniazid + rifampin) or, if eligible (age 12+, >=40 kg, drug-susceptible), the 4-month 2HPZM/2HPM rifapentine-moxifloxacin regimen - with directly observed support.",
-      "result": "Correct: daily dosing, never streptomycin as a first-line drug. Airborne isolation is lifted only after clinical response on effective therapy (usually at least 2 weeks) AND three consecutive negative AFB smears 8-24h apart. His four household contacts need screening for TB infection and preventive treatment once active disease is excluded.",
+      "label": "Daily combination therapy of at least four first-line drugs for at least 6 months (isoniazid, rifampin, pyrazinamide, ethambutol, and streptomycin, p. 108), with directly observed support (DOTS, p. 108). The exact regimen, phases and any shorter rifapentine-moxifloxacin option come from TB programme guidance outside this textbook; clinician to confirm.",
+      "result": "Correct: combination therapy for at least 6 months, with sputum becoming non-infectious within 2-3 weeks (p. 108). The textbook lists streptomycin among the first-line drugs (p. 108); current practice has moved away from it, which is outside this textbook. The regimen, daily dosing, the isolation-lifting rule (three negative smears) and contact preventive treatment come from guidance outside this textbook; clinician to confirm.",
       "minutes": 60,
       "effects": [],
       "complications": [
@@ -292,7 +292,7 @@ export const tuberculosis = parseCase({
         }
       ],
       "commits": true,
-      "debrief": "First-line drugs are isoniazid, rifampin, pyrazinamide and ethambutol - streptomycin is NOT first-line. Diagnosis starts with a molecular WHO-recommended rapid test (Xpert MTB/RIF Ultra) plus culture/DST and HIV testing; TST/IGRA are for screening contacts for latent infection, never to rule out active TB. Textbook cross-reference (pp. 108-109).",
+      "debrief": "The textbook lists isoniazid, rifampin, pyrazinamide, ethambutol and streptomycin as first-line drugs, and second-line drugs only when resistance occurs (p. 108). It says the tuberculin test cannot tell latent infection from disease (p. 106) and that the GeneXpert test gives same-day DNA and rifampicin-resistance results (p. 105). The rapid-test sequence and the rule that skin and blood tests never rule out active TB are outside this textbook.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 101-109 (Mycobacterium, TB pathogenesis, lab diagnosis, treatment).",
         "locator": "stage \"treatment\", option a",
@@ -310,7 +310,7 @@ export const tuberculosis = parseCase({
       "effects": [],
       "complications": [],
       "commits": true,
-      "debrief": "First-line drugs are isoniazid, rifampin, pyrazinamide and ethambutol - streptomycin is NOT first-line. Diagnosis starts with a molecular WHO-recommended rapid test (Xpert MTB/RIF Ultra) plus culture/DST and HIV testing; TST/IGRA are for screening contacts for latent infection, never to rule out active TB. Textbook cross-reference (pp. 108-109).",
+      "debrief": "The textbook lists isoniazid, rifampin, pyrazinamide, ethambutol and streptomycin as first-line drugs, and second-line drugs only when resistance occurs (p. 108). It says the tuberculin test cannot tell latent infection from disease (p. 106) and that the GeneXpert test gives same-day DNA and rifampicin-resistance results (p. 105). The rapid-test sequence and the rule that skin and blood tests never rule out active TB are outside this textbook.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 101-109 (Mycobacterium, TB pathogenesis, lab diagnosis, treatment).",
         "locator": "stage \"treatment\", option b",
@@ -328,7 +328,7 @@ export const tuberculosis = parseCase({
       "effects": [],
       "complications": [],
       "commits": true,
-      "debrief": "First-line drugs are isoniazid, rifampin, pyrazinamide and ethambutol - streptomycin is NOT first-line. Diagnosis starts with a molecular WHO-recommended rapid test (Xpert MTB/RIF Ultra) plus culture/DST and HIV testing; TST/IGRA are for screening contacts for latent infection, never to rule out active TB. Textbook cross-reference (pp. 108-109).",
+      "debrief": "The textbook lists isoniazid, rifampin, pyrazinamide, ethambutol and streptomycin as first-line drugs, and second-line drugs only when resistance occurs (p. 108). It says the tuberculin test cannot tell latent infection from disease (p. 106) and that the GeneXpert test gives same-day DNA and rifampicin-resistance results (p. 105). The rapid-test sequence and the rule that skin and blood tests never rule out active TB are outside this textbook.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 101-109 (Mycobacterium, TB pathogenesis, lab diagnosis, treatment).",
         "locator": "stage \"treatment\", option c",
@@ -351,6 +351,6 @@ export const tuberculosis = parseCase({
   "pearls": [
     "Night sweats + evening fever + bloody sputum + weight loss = pulmonary TB workup (p. 104).",
     "AFB: pink in blue on Ziehl-Neelsen; GeneXpert gives same-day DNA + rifampicin resistance (p. 105).",
-    "Daily 2HRZE/4HR for 6 months (or eligible 4-month 2HPZM/2HPM); de-isolate only after response plus 3 negative AFB smears 8-24h apart."
+    "At least four first-line drugs for at least 6 months, DOTS support (p. 108); first-line drugs include streptomycin (p. 108). Regimen details and isolation rules are outside this textbook."
   ]
 })
