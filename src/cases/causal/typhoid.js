@@ -68,7 +68,7 @@ export const typhoid = parseCase({
       },
       "text": "Faint rose-coloured spots (rose spots) on the trunk, the classic site.",
       "provenance": {
-        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-67 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-68 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
         "locator": "presentation, inspection finding 1: Faint rose-colored spots (rose spots) on the trunk / abdomen - the classic site",
         "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
@@ -88,7 +88,7 @@ export const typhoid = parseCase({
       "commits": false,
       "debrief": "Transmission is faeco-oral via contaminated food or drinks; humans are the only reservoir - cases or carriers excreting the organism in feces or urine (pp. 64-65).",
       "provenance": {
-        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-67 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-68 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
         "locator": "stage \"assessment\", option a",
         "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
@@ -106,7 +106,7 @@ export const typhoid = parseCase({
       "commits": false,
       "debrief": "Transmission is faeco-oral via contaminated food or drinks; humans are the only reservoir - cases or carriers excreting the organism in feces or urine (pp. 64-65).",
       "provenance": {
-        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-67 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-68 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
         "locator": "stage \"assessment\", option b",
         "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
@@ -124,7 +124,7 @@ export const typhoid = parseCase({
       "commits": false,
       "debrief": "Transmission is faeco-oral via contaminated food or drinks; humans are the only reservoir - cases or carriers excreting the organism in feces or urine (pp. 64-65).",
       "provenance": {
-        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-67 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-68 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
         "locator": "stage \"assessment\", option c",
         "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
@@ -134,15 +134,15 @@ export const typhoid = parseCase({
     {
       "id": "investigations-a",
       "phase": "test",
-      "label": "Blood culture before antibiotics (at least 2 sets / larger volume) - bone marrow culture is the most sensitive test (about 80-96%) but is NOT always positive and is too invasive for routine use.",
-      "result": "During the first week, blood culture is the diagnostic mainstay (single-set sensitivity only about 50-66%) and is essential for susceptibility testing. Stool culture is usually negative in week 1.",
+      "label": "Blood culture before antibiotics (at least 2 sets / larger volume) - bone marrow culture is the most sensitive test, and the textbook calls it always positive (p. 66), but it is invasive and not for routine use.",
+      "result": "During the first week, blood culture is the diagnostic mainstay and is essential for susceptibility testing. Stool culture is not useful until the second week (p. 66).",
       "minutes": 20,
       "effects": [],
       "complications": [],
       "commits": false,
       "debrief": "First week: blood culture, bone marrow culture, clot culture. Second week onwards: stool and urine culture plus serology (p. 66).",
       "provenance": {
-        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-67 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-68 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
         "locator": "stage \"investigations\", option a",
         "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
@@ -160,7 +160,7 @@ export const typhoid = parseCase({
       "commits": false,
       "debrief": "First week: blood culture, bone marrow culture, clot culture. Second week onwards: stool and urine culture plus serology (p. 66).",
       "provenance": {
-        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-67 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-68 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
         "locator": "stage \"investigations\", option b",
         "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
@@ -171,14 +171,14 @@ export const typhoid = parseCase({
       "id": "investigations-c",
       "phase": "test",
       "label": "Widal serology today, read as a single result.",
-      "result": "A single early titer can be falsely negative in the first week; a rising (4-fold) titer is what counts.",
+      "result": "A single early titer can be falsely negative (tested very early in week 1, or after early antibiotics). In Egypt the textbook reads an O or H titer of 1/160 or more as recent infection and 1/80 or less as not significant; a 4-fold rise over one week is the stronger proof (p. 67).",
       "minutes": 20,
       "effects": [],
       "complications": [],
       "commits": false,
       "debrief": "First week: blood culture, bone marrow culture, clot culture. Second week onwards: stool and urine culture plus serology (p. 66).",
       "provenance": {
-        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-67 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-68 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
         "locator": "stage \"investigations\", option c",
         "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
@@ -196,7 +196,7 @@ export const typhoid = parseCase({
       "commits": false,
       "debrief": "Salmonella: pale LNF colonies on MacConkey/DCA; SS agar detects H2S producers (black colonies); selenite/tetrathionate broth enrich stool isolates (p. 63).",
       "provenance": {
-        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-67 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-68 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
         "locator": "stage \"diagnosis\", option a",
         "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
@@ -214,7 +214,7 @@ export const typhoid = parseCase({
       "commits": false,
       "debrief": "Salmonella: pale LNF colonies on MacConkey/DCA; SS agar detects H2S producers (black colonies); selenite/tetrathionate broth enrich stool isolates (p. 63).",
       "provenance": {
-        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-67 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-68 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
         "locator": "stage \"diagnosis\", option b",
         "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
@@ -232,7 +232,7 @@ export const typhoid = parseCase({
       "commits": false,
       "debrief": "Salmonella: pale LNF colonies on MacConkey/DCA; SS agar detects H2S producers (black colonies); selenite/tetrathionate broth enrich stool isolates (p. 63).",
       "provenance": {
-        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-67 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-68 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
         "locator": "stage \"diagnosis\", option c",
         "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
@@ -265,7 +265,7 @@ export const typhoid = parseCase({
           ],
           "text": "The patient starts to respond to this treatment. The size of the change is illustrative, not a measured rate.",
           "provenance": {
-            "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-67 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
+            "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-68 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
             "locator": "stage \"treatment\", option a",
             "grade": "textbook_pointer",
             "reviewStatus": "needs_clinician_review",
@@ -274,9 +274,9 @@ export const typhoid = parseCase({
         }
       ],
       "commits": true,
-      "debrief": "Textbook vs current guideline: WHO and CDC advise AGAINST the Widal test (poor sensitivity/specificity and cross-reactivity) - a single O/H titer of 1/160 or more is NOT diagnostic, whatever local exam tradition says. Base diagnosis on blood culture and susceptibility testing. Textbook cross-reference (pp. 66-67).",
+      "debrief": "Textbook (p. 67): a single O/H titer of 1/160 or more suggests recent infection in an endemic area such as Egypt, and a 4-fold rise over a week is the stronger proof. Current WHO and CDC guidance, which is not in this textbook, advises against relying on Widal because of poor specificity and cross-reaction; base diagnosis on blood culture and susceptibility testing. Clinician to confirm.",
       "provenance": {
-        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-67 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-68 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
         "locator": "stage \"treatment\", option a",
         "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
@@ -309,7 +309,7 @@ export const typhoid = parseCase({
           ],
           "text": "Without the right treatment the condition worsens. The size of the change is illustrative, not a measured rate.",
           "provenance": {
-            "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-67 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
+            "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-68 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
             "locator": "stage \"treatment\", option b",
             "grade": "textbook_pointer",
             "reviewStatus": "needs_clinician_review",
@@ -318,9 +318,9 @@ export const typhoid = parseCase({
         }
       ],
       "commits": true,
-      "debrief": "Textbook vs current guideline: WHO and CDC advise AGAINST the Widal test (poor sensitivity/specificity and cross-reactivity) - a single O/H titer of 1/160 or more is NOT diagnostic, whatever local exam tradition says. Base diagnosis on blood culture and susceptibility testing. Textbook cross-reference (pp. 66-67).",
+      "debrief": "Textbook (p. 67): a single O/H titer of 1/160 or more suggests recent infection in an endemic area such as Egypt, and a 4-fold rise over a week is the stronger proof. Current WHO and CDC guidance, which is not in this textbook, advises against relying on Widal because of poor specificity and cross-reaction; base diagnosis on blood culture and susceptibility testing. Clinician to confirm.",
       "provenance": {
-        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-67 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-68 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
         "locator": "stage \"treatment\", option b",
         "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
@@ -353,7 +353,7 @@ export const typhoid = parseCase({
           ],
           "text": "Without the right treatment the condition worsens. The size of the change is illustrative, not a measured rate.",
           "provenance": {
-            "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-67 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
+            "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-68 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
             "locator": "stage \"treatment\", option c",
             "grade": "textbook_pointer",
             "reviewStatus": "needs_clinician_review",
@@ -362,9 +362,9 @@ export const typhoid = parseCase({
         }
       ],
       "commits": true,
-      "debrief": "Textbook vs current guideline: WHO and CDC advise AGAINST the Widal test (poor sensitivity/specificity and cross-reactivity) - a single O/H titer of 1/160 or more is NOT diagnostic, whatever local exam tradition says. Base diagnosis on blood culture and susceptibility testing. Textbook cross-reference (pp. 66-67).",
+      "debrief": "Textbook (p. 67): a single O/H titer of 1/160 or more suggests recent infection in an endemic area such as Egypt, and a 4-fold rise over a week is the stronger proof. Current WHO and CDC guidance, which is not in this textbook, advises against relying on Widal because of poor specificity and cross-reaction; base diagnosis on blood culture and susceptibility testing. Clinician to confirm.",
       "provenance": {
-        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-67 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-68 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
         "locator": "stage \"treatment\", option c",
         "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
@@ -384,7 +384,7 @@ export const typhoid = parseCase({
   },
   "pearls": [
     "Week 1 = blood culture; week 2+ = stool/urine culture and Widal serology (p. 66).",
-    "Widal is unreliable and not recommended by WHO/CDC - do not diagnose typhoid from a single titer of 1/160 or more.",
-    "No single drug of choice: stratify by resistance risk - ceftriaxone, azithromycin, or meropenem for XDR; ciprofloxacin only if susceptible."
+    "Widal: the textbook reads a single O/H titer of 1/160 or more as recent infection in Egypt (p. 67), but current WHO/CDC guidance (external, not in the textbook) advises against relying on it. Confirm by culture.",
+    "Textbook drug of choice: a fluoroquinolone (ciprofloxacin) or a 3rd-generation cephalosporin (ceftriaxone) (p. 68). Resistance now means choosing by severity and susceptibility: ceftriaxone, azithromycin or meropenem for XDR (external guidance)."
   ]
 })
