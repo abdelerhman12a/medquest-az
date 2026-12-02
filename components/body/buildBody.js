@@ -420,6 +420,7 @@ function buildArm(side, m, P) {
   ])
   shoulder.add(mesh(upper, m.skin, 'upper-arm'))
   const elbow = new THREE.Group()
+  elbow.name = 'elbow'
   elbow.position.set(0, -0.6, 0)
   elbow.rotation.x = 0.12
   const forearm = ringLoft([

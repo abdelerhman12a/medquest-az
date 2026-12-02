@@ -161,7 +161,7 @@ export function characterMarkerPosition(x, y, heightScale = 1) {
 // extra data. Only signs that are visible now count. Returns a sorted list of cue names.
 export const BODY_CUES = Object.freeze([
   'pallor', 'flush', 'sweat', 'cyanosis', 'jaundice', 'roseSpots', 'purpura', 'sunkenEyes', 'neckNodes', 'bullNeck',
-  'mottle', 'burn', 'discharge', 'redPatch', 'tent', 'grin', 'arch', 'shiver', 'slump', 'guard',
+  'mottle', 'burn', 'discharge', 'redPatch', 'tent', 'grin', 'arch', 'shiver', 'slump', 'guard', 'handsBelly', 'flankHand',
 ])
 
 // Each rule says when a visible sign asks for a visual cue. Rules read the sign wording (label and
@@ -188,6 +188,10 @@ const CUE_RULES = {
   shiver: s => /\b(shiver|rigor)/.test(wordsOf(s)),
   slump: s => /\b(drows|lethar|unrous|stupor)/.test(wordsOf(s)),
   guard: s => /\b(holding|guard)/.test(wordsOf(s)) && (s.region === 'abdomen' || s.region === 'flank'),
+  // Both hands held over the belly ("holds both hands over the abdomen", "holding the abdomen").
+  handsBelly: s => /\b(hands?|holding)\b[^.]*\b(abdomen|belly)\b/.test(wordsOf(s)),
+  // One hand held on the flank ("guarding her right flank with her hand").
+  flankHand: s => /\bhand\b/.test(wordsOf(s)) && s.region === 'flank',
 }
 
 // Short plain-words name of each cue, for the on-screen legend.
@@ -212,6 +216,8 @@ export const EFFECT_TEXT = Object.freeze({
   shiver: 'body shaking',
   slump: 'head drooping forward',
   guard: 'body bent forward, guarding the belly or side',
+  handsBelly: 'both hands held over the abdomen, elbows out',
+  flankHand: 'one hand held on the flank',
 })
 
 // Cues that are painted as decals on any body (procedural or character).
@@ -270,6 +276,8 @@ export function decalPlan(cues = [], severity = 0.5) {
 // Posture changes, in radians: a lean forward when guarding (positive), an arched back (backward bend
 // of the spine, positive value means a bend back), a drooping head (forward nod) and a small shaking
 // amplitude (body units). Zero when the cue is absent.
+// arms: 'belly' when both hands are held over the abdomen, 'flank' when the patient's right hand is on
+// the flank, null when the arms hang at the sides.
 export function posturePlan(cues = [], severity = 0.5) {
   const sev = Math.min(1, Math.max(0, severity))
   return {
@@ -277,6 +285,7 @@ export function posturePlan(cues = [], severity = 0.5) {
     arch: cues.includes('arch') ? 0.2 + 0.12 * sev : 0,
     slump: cues.includes('slump') ? 0.3 : 0,
     shiver: cues.includes('shiver') ? 0.006 + 0.004 * sev : 0,
+    arms: cues.includes('handsBelly') ? 'belly' : cues.includes('flankHand') ? 'flank' : null,
   }
 }
 

@@ -36,7 +36,7 @@ export function frameCharacter(object3d, height = CHARACTER_HEIGHT) {
 // Puts the arms down from the Mixamo T-pose. Mixamo FBX files can carry several copies of the rig
 // (the GLB keeps them as "mixamorig5LeftArm_3" and so on), so every copy is posed. Each upper arm
 // turns in world space until its forearm points down and slightly out. Returns the object.
-const boneKey = o => o.name.replace(/^mixamorig\d*/, '').replace(/_\d+$/, '')
+export const boneKey = o => o.name.replace(/^mixamorig\d*/, '').replace(/_\d+$/, '')
 export function armsDown(object3d) {
   object3d.updateMatrixWorld(true)
   const bones = []
@@ -86,6 +86,10 @@ export function prepareCharacter(object3d) {
       headBones.push({ bone: o, base: o.quaternion.clone() })
     }
   })
+  // The arm bones as they hang now. poseCharacterArms() starts from these, so a pose never piles up.
+  const armBones = []
+  object3d.traverse(o => { if (o.isBone && /^(Left|Right)(Fore)?Arm$/.test(boneKey(o))) armBones.push({ bone: o, base: o.quaternion.clone() }) })
+  object3d.userData.armBones = armBones
   object3d.userData.skinMaterials = skinMaterials
   object3d.userData.spineBones = spineBones
   object3d.userData.headBones = headBones

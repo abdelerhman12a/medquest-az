@@ -26,7 +26,7 @@ test('the procedural-only cues are all cues the body knows', () => {
 })
 
 test('guarding, arching and shivering wording maps to its visual cue', () => {
-  assert.deepEqual(signCues(sign('Holding the abdomen', 'Holding the abdomen', 'abdomen')), ['guard'])
+  assert.deepEqual(signCues(sign('Holding the abdomen', 'Holding the abdomen', 'abdomen')), ['guard', 'handsBelly'])
   assert.deepEqual(signCues(sign('Guarding the right flank', 'Guarding', 'flank')), ['guard'])
   assert.ok(signCues(sign('Back arches in spasms', 'Back arches', 'back')).includes('arch'))
   assert.ok(signCues(sign('Shivering with rigors', 'Shivering', 'general')).includes('shiver'))
@@ -58,7 +58,7 @@ test('a stronger picture paints more decals and with more opacity', () => {
 })
 
 test('posture is zero without its cue and moves with severity when present', () => {
-  assert.deepEqual(posturePlan([], 0.5), { lean: 0, arch: 0, slump: 0, shiver: 0 })
+  assert.deepEqual(posturePlan([], 0.5), { lean: 0, arch: 0, slump: 0, shiver: 0, arms: null })
   assert.ok(posturePlan(['arch'], 1).arch > posturePlan(['arch'], 0).arch)
   assert.ok(posturePlan(['guard'], 0.5).lean > 0)
   assert.ok(trunkAngle(posturePlan(['arch'], 0.5)) < 0)

@@ -2,6 +2,7 @@
 // (arched back, drooping head, shaking). Everything is built in code from canvas textures and
 // the case data. No files, no blob: URLs, no WebAssembly. Plans come from src/engine/body.js.
 import * as THREE from 'three'
+import { boneKey } from './characterPose.js'
 
 // Paint colour of each decal cue, as rgb. Kept close to how the sign looks on a real body.
 const DECAL_RGB = {
@@ -186,4 +187,76 @@ export function applyCharacterPosture(object3d, pose) {
 // Shaking: a small side-to-side movement of the whole figure, quick enough to read as a shiver.
 export function shiverOffset(pose, t) {
   return pose && pose.shiver ? pose.shiver * Math.sin(t * 38) : 0
+}
+
+// Arm poses for the procedural body. belly: both hands over the abdomen, elbows out and forward. flank:
+// the patient's right hand on the flank (the right arm is the one on the viewer's left, side -1).
+// Angles are in radians; the shoulder group turns forward (negative x) and inward, the elbow bends
+// the forearm forward. Any other case hangs the arms with the idle drift. Called every frame.
+const ARM_POSE = Object.freeze({
+  belly: Object.freeze({ shoulder: -0.35, inward: 0.35, elbow: -0.75 }),
+  flank: Object.freeze({ shoulder: -0.2, inward: 0.15, elbow: -1.0 }),
+})
+export function poseArms(built, arms, t = 0, reduceMotion = false) {
+  if (!built) return
+  for (const side of [-1, 1]) {
+    const shoulder = side < 0 ? built.armL : built.armR
+    const elbow = shoulder && shoulder.getObjectByName('elbow')
+    if (!shoulder || !elbow) continue
+    const p = arms === 'belly' ? ARM_POSE.belly : (arms === 'flank' && side < 0 ? ARM_POSE.flank : null)
+    if (p) {
+      shoulder.rotation.set(p.shoulder, 0, -side * p.inward)
+      elbow.rotation.x = p.elbow
+      continue
+    }
+    const idle = reduceMotion ? 0 : -side * 0.02 * Math.sin(t * 0.6)
+    shoulder.rotation.set(idle, 0, side * 0.1)
+    elbow.rotation.x = 0.12
+  }
+}
+
+// Arm poses for a loaded Mixamo character. prepareCharacter() stores the arm bones after they hang down
+// (userData.armBones); each call starts from those and then turns the arms to the pose. arms: 'belly',
+// 'flank' (patient's right arm only) or null (hang). The arm side comes from the forearm direction, as
+// in armsDown(): the patient's right arm is the one on the viewer's left (world x below zero).
+const CHAR_ARM_TARGET = Object.freeze({
+  belly: Object.freeze({ upper: [0.35, -0.6, 0.7], fore: [0.6, -0.25, 0.75] }),
+  flank: Object.freeze({ upper: [0.2, -0.75, 0.5], fore: [0.7, -0.2, 0.5] }),
+})
+export function poseCharacterArms(object3d, arms) {
+  const bones = object3d && object3d.userData && object3d.userData.armBones
+  if (!bones || !bones.length) return object3d
+  for (const { bone, base } of bones) bone.quaternion.copy(base)
+  object3d.updateMatrixWorld(true)
+  if (!arms || !CHAR_ARM_TARGET[arms]) return object3d
+  const target = CHAR_ARM_TARGET[arms]
+  const all = []
+  object3d.traverse(o => { if (o.isBone) all.push(o) })
+  const turnTo = (bone, from, to) => {
+    bone.updateMatrixWorld(true)
+    const worldQ = bone.getWorldQuaternion(new THREE.Quaternion())
+    const newWorldQ = new THREE.Quaternion().setFromUnitVectors(from, to).multiply(worldQ)
+    const parentQ = bone.parent.getWorldQuaternion(new THREE.Quaternion())
+    bone.quaternion.copy(parentQ.invert().multiply(newWorldQ))
+    bone.updateMatrixWorld(true)
+  }
+  for (const [upperKey, foreKey] of [['LeftArm', 'LeftForeArm'], ['RightArm', 'RightForeArm']]) {
+    for (const arm of all.filter(b => boneKey(b) === upperKey && b.parent)) {
+      let fore = null
+      arm.traverse(o => { if (!fore && o !== arm && o.isBone && boneKey(o) === foreKey) fore = o })
+      if (!fore) continue
+      let hand = null
+      fore.traverse(o => { if (!hand && o !== fore && o.isBone && /Hand$/.test(boneKey(o))) hand = o })
+      arm.updateMatrixWorld(true)
+      const upperDir = fore.getWorldPosition(new THREE.Vector3()).sub(arm.getWorldPosition(new THREE.Vector3())).normalize()
+      const side = upperDir.x >= 0 ? 1 : -1
+      if (arms === 'flank' && side > 0) continue
+      const inward = -side
+      turnTo(arm, upperDir, new THREE.Vector3(inward * target.upper[0], target.upper[1], target.upper[2]).normalize())
+      if (!hand) continue
+      const foreDir = hand.getWorldPosition(new THREE.Vector3()).sub(fore.getWorldPosition(new THREE.Vector3())).normalize()
+      turnTo(fore, foreDir, new THREE.Vector3(inward * target.fore[0], target.fore[1], target.fore[2]).normalize())
+    }
+  }
+  return object3d
 }

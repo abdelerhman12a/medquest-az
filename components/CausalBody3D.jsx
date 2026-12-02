@@ -15,7 +15,7 @@ import {
 } from '../src/engine/body.js'
 import { buildFigure, disposeFigure, swapCharacter, applyBlink } from './body/buildBody.js'
 import { breatheCharacter, CHARACTER_HEIGHT, CHARACTER_FEET_Y } from './body/characterPose.js'
-import { buildDecals, applyCharacterPosture, shiverOffset, trunkAngle } from './body/visualEffects.js'
+import { buildDecals, applyCharacterPosture, shiverOffset, trunkAngle, poseArms, poseCharacterArms } from './body/visualEffects.js'
 
 const MARK = '#ffc24b'
 
@@ -98,6 +98,12 @@ function Figure({ markers, breathingPeriod, sex, child, cues, reduceMotion, char
     return () => { restore(); holder.remove(character) }
   }, [built, character, heightScale])
 
+  // Hands on the belly, or the right hand on the flank, when the signs say so. The character's arms are
+  // set once per change (the bones start from their hanging pose); the procedural arms every frame.
+  useEffect(() => {
+    if (character) poseCharacterArms(character, pose.arms)
+  }, [character, pose.arms, heightScale])
+
   // Paints the decals on the visible skin (or clothing) at the sign points. They sit in the figure
   // root, so they move with it, and they are rebuilt only when the plan changes.
   useEffect(() => {
@@ -144,10 +150,9 @@ function Figure({ markers, breathingPeriod, sex, child, cues, reduceMotion, char
       built.head.rotation.y = 0.05 * Math.sin(t * 0.5)
       built.head.rotation.x = 0.02 * Math.sin(t * 0.37)
       built.body.rotation.z = 0.008 * Math.sin(t * 0.23)
-      built.armL.rotation.x = 0.02 * Math.sin(t * 0.6)
-      built.armR.rotation.x = -0.02 * Math.sin(t * 0.6)
       applyBlink(built, t)
     }
+    poseArms(built, pose.arms, t, reduceMotion)
     built.head.rotation.x += pose.slump
   })
 
