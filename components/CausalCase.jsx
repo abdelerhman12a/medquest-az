@@ -53,7 +53,13 @@ function BodyView({ markers, breathingPeriod, variant, cues, reduceMotion, sever
   }, [])
   // The optional Mixamo character loads here (the caller), never inside CausalBody3D. Null keeps the procedural body.
   // Children too: the character is scaled down by age (variant.heightScale). The sex picks Remy (male) or Shannon (female).
-  const character = useCharacter(webgl, variant ? variant.sex : 'male')
+  // The member can switch to the other character. The name is shown only when a character file really loaded.
+  const [swapped, setSwapped] = useState(false)
+  const sexNow = (variant ? variant.sex : 'male') === 'female' ? 'female' : 'male'
+  const sexShown = swapped ? (sexNow === 'male' ? 'female' : 'male') : sexNow
+  const character = useCharacter(webgl, sexShown)
+  const characterName = sexShown === 'female' ? 'Shannon' : 'Remy'
+  const otherName = sexShown === 'female' ? 'Remy' : 'Shannon'
   const cueKey = cues.join(',')
   useEffect(() => { if (character) tintSkin(character, cues) }, [character, cueKey]) // eslint-disable-line react-hooks/exhaustive-deps
   const flat = <BodyFigure markers={markers} />
@@ -63,6 +69,12 @@ function BodyView({ markers, breathingPeriod, variant, cues, reduceMotion, sever
         {webgl && <button className="opt small-opt" aria-pressed={view === '3d'} onClick={() => setView('3d')}>3D body</button>}
         <button className="opt small-opt" aria-pressed={view === 'flat'} onClick={() => setView('flat')}>Flat figure</button>
       </div>
+      {view === '3d' && webgl && character && (
+        <div className="causal-character-line">
+          <span>Character: <strong>{characterName}</strong></span>
+          <button className="opt small-opt" onClick={() => setSwapped(v => !v)}>Switch to {otherName}</button>
+        </div>
+      )}
       {view === '3d' && webgl
         ? <CausalBody3D markers={markers} breathingPeriod={breathingPeriod} variant={variant} cues={cues} reduceMotion={reduceMotion} character={character} fullBody={fullBody} severity={severity} fallback={flat} />
         : <div className="causal-figure-wrap">{flat}</div>}

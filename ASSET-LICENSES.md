@@ -32,7 +32,7 @@ Do not remove a surrogate disclaimer from any case until a clinician has signed 
 
 | Asset | File | Source | Licence / terms | Where it may go | Status |
 |---|---|---|---|---|---|
-| Male character "Remy" (for male patients) | `public/mixamo/male.glb` (2.0 MB) | Adobe Mixamo character, converted to GLB (file says `THREE.GLTFExporter r187`). Arms-down pose. | Adobe Mixamo terms. Maintainer note: allowed in the maintainer's own projects, **not** redistributable as standalone files. | Used in the app and in the private Mixamo preview only. Not in git, not on GitHub Pages, not in the public preview. | Allowed for own app use per maintainer note. **Open:** the official Adobe terms page was not reachable in this review; search only found forum posts. Re-check before any wider use. |
+| Male character "Remy" (for male patients) | `public/mixamo/male.glb` (2.0 MB) | Adobe Mixamo character, converted to GLB (file says `THREE.GLTFExporter r187`). Arms-down pose. | Adobe Mixamo terms. Maintainer note: allowed in the maintainer's own projects, **not** redistributable as standalone files. | Used in the app and in the private Mixamo preview only. Not in git, not on GitHub Pages, not in the public preview. | Allowed for own app use per maintainer note. **Not confirmed (2026-12-02).** The Adobe general terms page (published 3 Oct 2025) does not mention Mixamo. The Mixamo Additional Terms PDF (dated 23 June 2021) could not be read here, and the help-centre FAQ returned 403. Forum posts say the raw character files may not be redistributed. Until the member checks the Additional Terms and confirms in writing, keep the Mixamo files private, or replace them with a CC0 set. |
 | Female character "Shannon" (for female patients) | `public/mixamo/female.glb` (1.9 MB) | As above | As above | As above | As above |
 | Mixamo private preview | `published/medquest-preview-mixamo.html` (outside the repo) | Build script `scripts/preview/build-mixamo.mjs` inlines both characters as base64 | As above | **Share only with the maintainer / member.** This file is a standalone copy of the characters. | Private only |
 
@@ -59,8 +59,8 @@ The public GitHub Pages build intentionally has no Mixamo files. The public prev
 |---|---|
 | Causal-mode 3D body and flat figure | Schematic only. Not a validated anatomical model. |
 | Adult-male patient mesh in classic mode (from `public/`) | Surrogate for the 22-year-old female pyelonephritis patient and for child cases. Disclosed in the UI. Not confirmed as project-authored. |
-| Child proportions (classic mode) | Scaled via WHO 2006/2007 median heights (`lib/heightForAge.js`). Approximate only. Causal child cases use the adult placeholder body. |
-| Mixamo characters | Visual characters only. Not validated anatomical models. Children use the same characters scaled by age about their feet (about 0.68 for a 9-year-old, about 0.88 for a 13-year-old). The procedural body stays the fallback when a file is missing. |
+| Child proportions (classic mode) | Scaled via WHO 2006/2007 median heights (`lib/heightForAge.js`). Approximate only. Causal child cases use the Mixamo body scaled by age (see the Mixamo row below). |
+| Mixamo characters | Visual characters only. Not validated anatomical models. **Decision (member, 2026-12-02): child cases keep the scaled Mixamo body** (about 0.68 for a 9-year-old, about 0.88 for a 13-year-old, scaled about the feet). This is a choice on the model only: the child is not a validated paediatric body, and the UI must say so. The procedural body stays the fallback when a file is missing. |
 
 ## 5. Recommended free CC0 fallbacks (not downloaded)
 
