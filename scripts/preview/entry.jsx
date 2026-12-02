@@ -1,0 +1,86 @@
+// Single-file preview entry. Renders the existing home, section and case pages
+// in the browser, with a hash router and an in-page API (the same route handlers
+// the Next app uses). No network: any other request is refused.
+import { useEffect, useMemo, useState, Suspense } from 'react'
+import { createRoot } from 'react-dom/client'
+import '../../app/globals.css'
+import HomePage from '../../app/page.jsx'
+import SectionPage from '../../app/section/[sectionId]/page.jsx'
+import GameClient from '../../components/GameClient.jsx'
+import * as casesRoute from '../../app/api/cases/route.js'
+import * as caseRoute from '../../app/api/case/[id]/route.js'
+import * as answerRoute from '../../app/api/case/[id]/answer/route.js'
+
+const API_CASE = /^\/api\/case\/([^/]+)$/
+const API_ANSWER = /^\/api\/case\/([^/]+)\/answer$/
+
+window.fetch = async (input, init = {}) => {
+  const url = new URL(typeof input === 'string' ? input : input.url, 'http://preview.local/')
+  if (url.pathname === '/api/cases') return casesRoute.GET()
+  const a = url.pathname.match(API_ANSWER)
+  if (a && (init.method || 'GET').toUpperCase() === 'POST') {
+    const req = new Request('http://preview.local' + url.pathname, { method: 'POST', headers: init.headers, body: init.body })
+    return answerRoute.POST(req, { params: Promise.resolve({ id: decodeURIComponent(a[1]) }) })
+  }
+  const c = url.pathname.match(API_CASE)
+  if (c) return caseRoute.GET(null, { params: Promise.resolve({ id: decodeURIComponent(c[1]) }) })
+  // Model and texture files are not in this preview. Refuse without a request.
+  throw new TypeError('Not available in the preview: ' + url.pathname)
+}
+
+function useHashPath() {
+  const read = () => decodeURIComponent(window.location.hash.replace(/^#/, '')) || '/'
+  const [path, setPath] = useState(read)
+  useEffect(() => {
+    const on = () => { setPath(read()); window.scrollTo(0, 0) }
+    window.addEventListener('hashchange', on)
+    return () => window.removeEventListener('hashchange', on)
+  }, [])
+  return path
+}
+
+function SectionRoute({ sectionId }) {
+  const params = useMemo(() => Promise.resolve({ sectionId }), [sectionId])
+  return <SectionPage params={params} />
+}
+
+function Preview() {
+  const path = useHashPath()
+  let page
+  const sec = path.match(/^\/section\/([^/]+)$/)
+  const cas = path.match(/^\/case\/([^/]+)$/)
+  if (path === '/' || path === '') page = <HomePage />
+  else if (sec) page = <SectionRoute key={sec[1]} sectionId={sec[1]} />
+  else if (cas) page = <GameClient key={cas[1]} caseId={cas[1]} />
+  else page = (
+    <div className="page">
+      <p>This page is not part of the preview.</p>
+      <a href="/">Back to the case list</a>
+    </div>
+  )
+  return (
+    <>
+      <div className="preview-banner" role="note">
+        Private preview of the current build. The 3D body files are not included here, so cases show the flat view. Educational simulation only, not clinical decision support.
+      </div>
+      <Suspense fallback={<div className="page"><p className="small">Loading...</p></div>}>{page}</Suspense>
+    </>
+  )
+}
+
+// Links inside the preview stay inside it.
+document.addEventListener('click', e => {
+  const a = e.target && e.target.closest ? e.target.closest('a[href]') : null
+  if (!a) return
+  const href = a.getAttribute('href')
+  if (href && href.startsWith('/') && !href.startsWith('//')) {
+    e.preventDefault()
+    window.location.hash = href
+  }
+})
+
+const style = document.createElement('style')
+style.textContent = '.preview-banner{background:#3a2a05;color:#ffe9b0;font-size:13px;padding:8px 14px;line-height:1.45;border-bottom:1px solid #6b4d0c}'
+document.head.appendChild(style)
+
+createRoot(document.getElementById('root')).render(<Preview />)

@@ -8,3 +8,5 @@ out/
 
 # Unlicensed binary assets (3D models and textures). Not committed; see ASSET-LICENSES.md.
 /public/
+
+# Preview build output lives outside the repo (/workspace/agent/medquest-az-work/preview).
