@@ -1,0 +1,108 @@
+// Helpers for the optional Mixamo character on the causal body view. This file loads nothing:
+// it frames, splits, tints and breathes a character that the caller has already loaded.
+// The procedural body in buildBody.js stays the fallback.
+import * as THREE from 'three'
+import { skinColorFor } from './buildBody.js'
+
+// Same frame as buildFigure(): feet at y = -1.9, crown near +1.9, centred on the origin.
+export const CHARACTER_HEIGHT = 3.8
+export const CHARACTER_FEET_Y = -1.9
+
+// Skin meshes are the ones named like "<prefix>_Body". Their material is cloned so the skin
+// can take a sign tint without changing the clothes, which share the original material.
+const SKIN_MESH = /Body\d*$/i
+const SPINE_BONE = /Spine[12]$/
+const BREATH_AXIS = new THREE.Vector3(1, 0, 0)
+const BREATH_ANGLE = 0.02
+
+// Scales the object so its height is CHARACTER_HEIGHT, puts the feet on CHARACTER_FEET_Y and
+// centres it on x and z. Returns the same object.
+export function frameCharacter(object3d, height = CHARACTER_HEIGHT) {
+  object3d.updateMatrixWorld(true)
+  const size = new THREE.Box3().setFromObject(object3d).getSize(new THREE.Vector3())
+  if (!(size.y > 0)) return object3d
+  object3d.scale.multiplyScalar(height / size.y)
+  object3d.updateMatrixWorld(true)
+  const box = new THREE.Box3().setFromObject(object3d)
+  const c = box.getCenter(new THREE.Vector3())
+  object3d.position.x -= c.x
+  object3d.position.z -= c.z
+  object3d.position.y += CHARACTER_FEET_Y - box.min.y
+  object3d.updateMatrixWorld(true)
+  return object3d
+}
+
+// Puts the arms down from the Mixamo T-pose. Mixamo FBX files can carry several copies of the rig
+// (the GLB keeps them as "mixamorig5LeftArm_3" and so on), so every copy is posed. Each upper arm
+// turns in world space until its forearm points down and slightly out. Returns the object.
+const boneKey = o => o.name.replace(/^mixamorig\d*/, '').replace(/_\d+$/, '')
+export function armsDown(object3d) {
+  object3d.updateMatrixWorld(true)
+  const bones = []
+  object3d.traverse(o => { if (o.isBone) bones.push(o) })
+  for (const [upper, lower] of [['LeftArm', 'LeftForeArm'], ['RightArm', 'RightForeArm']]) {
+    for (const arm of bones.filter(b => boneKey(b) === upper && b.parent)) {
+      let fore = null
+      arm.traverse(o => { if (!fore && o !== arm && o.isBone && boneKey(o) === lower) fore = o })
+      if (!fore) continue
+      arm.updateMatrixWorld(true)
+      const v = fore.getWorldPosition(new THREE.Vector3()).sub(arm.getWorldPosition(new THREE.Vector3())).normalize()
+      const side = v.x >= 0 ? 1 : -1
+      const target = new THREE.Vector3(side * 0.22, -1, 0).normalize()
+      const worldQ = arm.getWorldQuaternion(new THREE.Quaternion())
+      const newWorldQ = new THREE.Quaternion().setFromUnitVectors(v, target).multiply(worldQ)
+      const parentQ = arm.parent.getWorldQuaternion(new THREE.Quaternion())
+      arm.quaternion.copy(parentQ.invert().multiply(newWorldQ))
+      arm.updateMatrixWorld(true)
+    }
+  }
+  return object3d
+}
+
+// Puts the arms down, clones the skin material on skin meshes and records the spine bones for
+// breathing. Returns the object.
+export function prepareCharacter(object3d) {
+  armsDown(object3d)
+  const skinMaterials = []
+  const spineBones = []
+  object3d.traverse(o => {
+    if (o.isMesh && SKIN_MESH.test(o.name || '')) {
+      const cloned = [].concat(o.material).map(m => {
+        const c = m.clone()
+        c.name = (m.name || 'skin') + '_skin'
+        skinMaterials.push(c)
+        return c
+      })
+      o.material = Array.isArray(o.material) ? cloned : cloned[0]
+    }
+    if (o.isBone && SPINE_BONE.test(o.name || '')) {
+      spineBones.push({ bone: o, base: o.quaternion.clone() })
+    }
+  })
+  object3d.userData.skinMaterials = skinMaterials
+  object3d.userData.spineBones = spineBones
+  return object3d
+}
+
+// Tints the cloned skin materials with the sign cues. The texture already carries the skin
+// tone, so the tint is the ratio between the cue colour and the plain skin colour.
+export function tintSkin(object3d, cues = []) {
+  const materials = object3d && object3d.userData && object3d.userData.skinMaterials
+  if (!materials || !materials.length) return
+  const base = skinColorFor([])
+  const cue = skinColorFor(cues)
+  const ratio = new THREE.Color(cue.r / base.r, cue.g / base.g, cue.b / base.b)
+  for (const m of materials) m.color.copy(ratio)
+}
+
+// Small chest movement on the spine bones: a fraction of a degree forward and back, on the
+// same period as the procedural body. t is seconds; periodS is the breathing period.
+export function breatheCharacter(object3d, t, periodS) {
+  const bones = object3d && object3d.userData && object3d.userData.spineBones
+  if (!bones || !bones.length) return
+  const s = periodS ? Math.sin((2 * Math.PI * t) / periodS) : 0
+  for (const { bone, base } of bones) {
+    const tilt = new THREE.Quaternion().setFromAxisAngle(BREATH_AXIS, BREATH_ANGLE * s)
+    bone.quaternion.copy(base).multiply(tilt)
+  }
+}

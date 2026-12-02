@@ -17,7 +17,11 @@ import * as answerRoute from '../../app/api/case/[id]/answer/route.js'
 const API_CASE = /^\/api\/case\/([^/]+)$/
 const API_ANSWER = /^\/api\/case\/([^/]+)\/answer$/
 
+const nativeFetch = window.fetch.bind(window)
 window.fetch = async (input, init = {}) => {
+  // Blob URLs are made in this page (for example the optional character's textures). They make no request.
+  const raw = typeof input === 'string' ? input : input.url
+  if (typeof raw === 'string' && raw.startsWith('blob:')) return nativeFetch(input, init)
   const url = new URL(typeof input === 'string' ? input : input.url, 'http://preview.local/')
   if (url.pathname === '/api/cases') return casesRoute.GET()
   const a = url.pathname.match(API_ANSWER)
@@ -63,7 +67,7 @@ function Preview() {
   return (
     <>
       <div className="preview-banner" role="note">
-        Private preview of the current build. The 3D body is drawn from shapes in code and falls back to the flat figure if 3D is unavailable. The classic 3D exam room is not in this preview. Educational simulation only, not clinical decision support.
+        {__PREVIEW_BODY_NOTE__}
       </div>
       {(path === '/' || path === '') && (
         <div className="page">

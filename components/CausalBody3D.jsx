@@ -10,6 +10,7 @@ import * as THREE from 'three'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { figureMarkerPosition } from '../src/engine/body.js'
 import { buildFigure, disposeFigure, swapCharacter, applyBlink } from './body/buildBody.js'
+import { breatheCharacter } from './body/characterPose.js'
 
 const MARK = '#ffc24b'
 
@@ -68,6 +69,8 @@ function Figure({ markers, breathingPeriod, sex, child, cues, reduceMotion, char
     } else {
       built.chest.scale.set(1, 1, 1)
     }
+    // A loaded character breathes through its spine bones instead of the procedural chest.
+    if (character) breatheCharacter(character, t, breathingPeriod)
     // Idle motion: slow head turn, a small weight shift through the trunk, arms that drift a little
     // and regular blinks.
     built.head.rotation.y = 0.05 * Math.sin(t * 0.5)

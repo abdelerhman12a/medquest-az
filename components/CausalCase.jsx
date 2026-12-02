@@ -8,6 +8,8 @@ import { createRun, step, rewind, activeSteps, actionById, compareWithPreferred,
 import { bodySignState, revealHidden } from '../src/engine/signs.js'
 import { markerPlacements, breathingPeriodSeconds, webglAvailable, figureVariantFromText, bodyCues } from '../src/engine/body.js'
 import CausalBody3D from './CausalBody3D.jsx'
+import { useCharacter } from './body/loadCharacter.js'
+import { tintSkin } from './body/characterPose.js'
 
 const PHASES = [
   { id: 'history', label: 'History' },
@@ -49,6 +51,11 @@ function BodyView({ markers, breathingPeriod, variant, cues, reduceMotion }) {
     setWebgl(ok)
     if (ok) setView('3d')
   }, [])
+  // The optional Mixamo character loads here (the caller), never inside CausalBody3D. Null keeps the procedural body.
+  // Adults only: a child keeps the procedural body. The sex picks the male or female character.
+  const character = useCharacter(webgl && !(variant && variant.child), variant ? variant.sex : 'male')
+  const cueKey = cues.join(',')
+  useEffect(() => { if (character) tintSkin(character, cues) }, [character, cueKey]) // eslint-disable-line react-hooks/exhaustive-deps
   const flat = <BodyFigure markers={markers} />
   return (
     <div>
@@ -57,7 +64,7 @@ function BodyView({ markers, breathingPeriod, variant, cues, reduceMotion }) {
         <button className="opt small-opt" aria-pressed={view === 'flat'} onClick={() => setView('flat')}>Flat figure</button>
       </div>
       {view === '3d' && webgl
-        ? <CausalBody3D markers={markers} breathingPeriod={breathingPeriod} variant={variant} cues={cues} reduceMotion={reduceMotion} fallback={flat} />
+        ? <CausalBody3D markers={markers} breathingPeriod={breathingPeriod} variant={variant} cues={cues} reduceMotion={reduceMotion} character={character} fallback={flat} />
         : <div className="causal-figure-wrap">{flat}</div>}
     </div>
   )
