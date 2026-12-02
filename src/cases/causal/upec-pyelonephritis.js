@@ -70,7 +70,7 @@ export const upecPyelonephritis = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 56-60 (E. coli characters, UTI, lab diagnosis, treatment).",
         "locator": "presentation, inspection finding 1: Shivering with rigors",
-        "grade": "textbook_pointer",
+        "grade": "not_sourced",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.idsociety.org/practice-guideline/complicated-urinary-tract-infections/"
       }
@@ -88,7 +88,7 @@ export const upecPyelonephritis = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 56-60 (E. coli characters, UTI, lab diagnosis, treatment).",
         "locator": "presentation, inspection finding 2: Guarding her right flank with her hand",
-        "grade": "textbook_pointer",
+        "grade": "not_sourced",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.idsociety.org/practice-guideline/complicated-urinary-tract-infections/"
       }
@@ -106,7 +106,7 @@ export const upecPyelonephritis = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 56-60 (E. coli characters, UTI, lab diagnosis, treatment).",
         "locator": "presentation, inspection finding 3: Flushed and feverish",
-        "grade": "textbook_pointer",
+        "grade": "not_sourced",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.idsociety.org/practice-guideline/complicated-urinary-tract-infections/"
       }
@@ -117,12 +117,12 @@ export const upecPyelonephritis = parseCase({
       "id": "assessment-a",
       "phase": "exam",
       "label": "High fever with rigors plus flank pain and costovertebral angle tenderness.",
-      "result": "Systemic signs (fever, rigors) with CVA tenderness localize the infection to the kidney - this changes management.",
+      "result": "Fever and rigors with CVA tenderness point to the kidney rather than the bladder. This localization is clinical reasoning outside this textbook; clinician to confirm.",
       "minutes": 5,
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "The source of E. coli causing UTI is the patient's own colonic flora colonizing the urogenital area (p. 58).",
+      "debrief": "Textbook (p. 58): E. coli causing UTI usually comes from the patient's own colonic flora colonizing the urogenital area. The rest of this bedside reasoning is outside the textbook.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 56-60 (E. coli characters, UTI, lab diagnosis, treatment).",
         "locator": "stage \"assessment\", option a",
@@ -140,7 +140,7 @@ export const upecPyelonephritis = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "The source of E. coli causing UTI is the patient's own colonic flora colonizing the urogenital area (p. 58).",
+      "debrief": "Textbook (p. 58): E. coli causing UTI usually comes from the patient's own colonic flora colonizing the urogenital area. The rest of this bedside reasoning is outside the textbook.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 56-60 (E. coli characters, UTI, lab diagnosis, treatment).",
         "locator": "stage \"assessment\", option b",
@@ -158,7 +158,7 @@ export const upecPyelonephritis = parseCase({
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "The source of E. coli causing UTI is the patient's own colonic flora colonizing the urogenital area (p. 58).",
+      "debrief": "Textbook (p. 58): E. coli causing UTI usually comes from the patient's own colonic flora colonizing the urogenital area. The rest of this bedside reasoning is outside the textbook.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 56-60 (E. coli characters, UTI, lab diagnosis, treatment).",
         "locator": "stage \"assessment\", option c",
@@ -189,7 +189,7 @@ export const upecPyelonephritis = parseCase({
       "id": "investigations-b",
       "phase": "test",
       "label": "Blood culture alone, no urine testing.",
-      "result": "Urine is the specimen for UTI; blood culture is for invasive disease.",
+      "result": "The textbook lists urine as the specimen for E. coli urinary infection (p. 60). A blood culture is a separate test and does not replace the urine culture.",
       "minutes": 20,
       "effects": [],
       "complications": [],
@@ -207,7 +207,7 @@ export const upecPyelonephritis = parseCase({
       "id": "investigations-c",
       "phase": "test",
       "label": "Gram stain of the urine as the final answer.",
-      "result": "Gram-stained smears are mainly useful in specimens normally devoid of flora such as CSF - culture is the key for urine.",
+      "result": "Gram-stained smears are useful only in specimens normally devoid of flora, such as CSF (p. 60). Urine is cultured instead.",
       "minutes": 20,
       "effects": [],
       "complications": [],
@@ -225,12 +225,12 @@ export const upecPyelonephritis = parseCase({
       "id": "diagnosis-a",
       "phase": "test",
       "label": "Escherichia coli - a lactose fermenter with the classic IMViC ++-- pattern.",
-      "result": "Rose-pink (lactose-fermenting) colonies plus IMViC ++-- identifies E. coli; its fimbrial adhesins, K capsule and hemolysins drive pyelonephritis.",
+      "result": "Rose-pink (lactose-fermenting) colonies plus IMViC ++-- identify E. coli (p. 57). The textbook links its fimbrial adhesins, K antigen and haemolysins to pyelonephritis and kidney damage (p. 58).",
       "minutes": 20,
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "UPEC virulence: fimbrial adhesins bind urinary epithelium, K antigen blocks phagocytosis, hemolysins damage the kidney (p. 58).",
+      "debrief": "Textbook: E. coli is a lactose fermenter with rose-pink colonies and IMViC ++-- (p. 57). Its uropathogenic factors are fimbrial adhesins that bind urinary epithelium, K antigen that interferes with phagocytosis, and haemolysins linked to kidney damage (p. 58). Pseudomonas and Salmonella are pale lactose non-fermenters (pp. 63, 87-88).",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 56-60 (E. coli characters, UTI, lab diagnosis, treatment).",
         "locator": "stage \"diagnosis\", option a",
@@ -243,12 +243,12 @@ export const upecPyelonephritis = parseCase({
       "id": "diagnosis-b",
       "phase": "test",
       "label": "Pseudomonas aeruginosa.",
-      "result": "Pseudomonas is a non-fermenter (pale colonies) and oxidase-positive - a different profile.",
+      "result": "Pseudomonas is a non-fermenter with pale colonies on MacConkey and is oxidase-positive (pp. 87-88) - a different profile.",
       "minutes": 20,
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "UPEC virulence: fimbrial adhesins bind urinary epithelium, K antigen blocks phagocytosis, hemolysins damage the kidney (p. 58).",
+      "debrief": "Textbook: E. coli is a lactose fermenter with rose-pink colonies and IMViC ++-- (p. 57). Its uropathogenic factors are fimbrial adhesins that bind urinary epithelium, K antigen that interferes with phagocytosis, and haemolysins linked to kidney damage (p. 58). Pseudomonas and Salmonella are pale lactose non-fermenters (pp. 63, 87-88).",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 56-60 (E. coli characters, UTI, lab diagnosis, treatment).",
         "locator": "stage \"diagnosis\", option b",
@@ -261,12 +261,12 @@ export const upecPyelonephritis = parseCase({
       "id": "diagnosis-c",
       "phase": "test",
       "label": "Salmonella Typhi.",
-      "result": "Salmonella is a lactose NON-fermenter producing pale colonies on MacConkey.",
+      "result": "Salmonella is a lactose NON-fermenter producing pale colonies on MacConkey (p. 63).",
       "minutes": 20,
       "effects": [],
       "complications": [],
       "commits": false,
-      "debrief": "UPEC virulence: fimbrial adhesins bind urinary epithelium, K antigen blocks phagocytosis, hemolysins damage the kidney (p. 58).",
+      "debrief": "Textbook: E. coli is a lactose fermenter with rose-pink colonies and IMViC ++-- (p. 57). Its uropathogenic factors are fimbrial adhesins that bind urinary epithelium, K antigen that interferes with phagocytosis, and haemolysins linked to kidney damage (p. 58). Pseudomonas and Salmonella are pale lactose non-fermenters (pp. 63, 87-88).",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 56-60 (E. coli characters, UTI, lab diagnosis, treatment).",
         "locator": "stage \"diagnosis\", option c",
@@ -279,7 +279,7 @@ export const upecPyelonephritis = parseCase({
       "id": "treatment-a",
       "phase": "treatment",
       "label": "Take a urine pregnancy test (beta-hCG), urinalysis, pre-treatment urine culture and blood cultures, then start empiric therapy immediately - never wait 24-48h for susceptibility results. Use the IDSA 2025 four-step approach (severity, resistance/ESBL risk, patient factors, local antibiogram): e.g. IV ceftriaxone, stepping down early to an AST-active oral agent, typically 5-7 days total for fluoroquinolone-treated cUTI.",
-      "result": "Correct: febrile pyelonephritis is a complicated UTI under IDSA 2025. Empiric therapy starts right after specimens are taken and is tailored by AST. Never use nitrofurantoin or oral fosfomycin for pyelonephritis - neither reaches renal tissue or blood adequately.",
+      "result": "Correct in the IDSA 2025 approach, which is outside this textbook: febrile pyelonephritis is a complicated UTI, empiric therapy starts after specimens are taken and is tailored by susceptibility, and nitrofurantoin or oral fosfomycin are not used. The textbook says E. coli antibiotic therapy should be guided by in vitro susceptibility testing because ESBL strains are widespread (p. 60). Clinician to confirm.",
       "minutes": 60,
       "effects": [],
       "complications": [
@@ -323,7 +323,7 @@ export const upecPyelonephritis = parseCase({
       "id": "treatment-b",
       "phase": "treatment",
       "label": "Any antibiotic blindly - all E. coli are uniformly sensitive.",
-      "result": "Resistance, including ESBL-producing strains, is widespread - blind therapy fails and breeds more resistance.",
+      "result": "Textbook (p. 60): resistant strains, especially ESBL producers, are widespread, so therapy should be guided by susceptibility testing rather than assumed sensitivity.",
       "minutes": 60,
       "effects": [],
       "complications": [],
@@ -341,7 +341,7 @@ export const upecPyelonephritis = parseCase({
       "id": "treatment-c",
       "phase": "treatment",
       "label": "Nitrofurantoin or oral fosfomycin and rest, no other antibiotics.",
-      "result": "Dangerous error: nitrofurantoin and oral fosfomycin do not reach adequate renal parenchymal or blood concentrations and must never be used for pyelonephritis / complicated UTI.",
+      "result": "Dangerous error for pyelonephritis: nitrofurantoin and oral fosfomycin do not reach adequate renal or blood concentrations (IDSA 2025, outside this textbook; clinician to confirm).",
       "minutes": 60,
       "effects": [],
       "complications": [],
@@ -364,11 +364,11 @@ export const upecPyelonephritis = parseCase({
   ],
   "outcomes": {
     "good": "On immediate empiric therapy, later tailored by susceptibility, her fever settles over the next days and she completes an early oral step-down course. No routine follow-up test-of-cure culture is needed while she is clinically improving and non-pregnant.",
-    "poor": "Untreated, the infection progressed to septicemia with endotoxic shock - a recognized complication of E. coli infections."
+    "poor": "Untreated, the infection progressed to septicemia with endotoxic shock - the textbook lists these as possible complications of E. coli infections (p. 58)."
   },
   "pearls": [
-    "Fever + rigors + CVA tenderness = pyelonephritis, not cystitis (p. 58).",
+    "Textbook (p. 58): uropathogenic E. coli with K antigen and haemolysins can cause pyelonephritis. Fever, rigors and CVA tenderness pointing to the kidney are clinical reasoning outside this textbook.",
     "E. coli: rose-pink lactose-fermenting colonies, IMViC ++-- (pp. 57-58).",
-    "Start empiric therapy immediately after cultures and tailor by susceptibility - ESBL strains are widespread; never nitrofurantoin or fosfomycin for pyelonephritis."
+    "Textbook (p. 60): ESBL strains are widespread, so therapy should be guided by susceptibility testing. Immediate empiric therapy and avoiding nitrofurantoin or fosfomycin for pyelonephritis are IDSA guidance outside this textbook."
   ]
 })
