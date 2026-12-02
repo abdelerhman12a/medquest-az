@@ -24,6 +24,26 @@ export const ehecHus = parseCase({
     recovered: { hr: 104, bpSys: 100, bpDia: 65, rr: 20, temp: 37.2, spo2: 99 },
     critical: { hr: 150, bpSys: 74, bpDia: 46, rr: 32, temp: 37.8, spo2: 97 },
   },
+  signs: [
+    {
+      id: 'pale-tired', label: 'Pale and tired', region: 'general',
+      visibleWhen: { variable: 'illness', atLeast: 0.4, paramStatus: 'illustrative_needs_review' },
+      text: 'Pale, tired child on examination.',
+      provenance: prov(SRC_TEXT, 'pp. 56-60 (case presentation)'),
+    },
+    {
+      id: 'holding-abdomen', label: 'Holding the abdomen', region: 'abdomen',
+      visibleWhen: { variable: 'illness', atLeast: 0.4, paramStatus: 'illustrative_needs_review' },
+      text: 'Holds both hands over the abdomen.',
+      provenance: prov(SRC_TEXT, 'pp. 56-60 (case presentation)'),
+    },
+    {
+      id: 'dry-mucosa', label: 'Dry mucous membranes', region: 'face',
+      visibleWhen: { variable: 'illness', atLeast: 0.4, paramStatus: 'illustrative_needs_review' },
+      text: 'Dry mucous membranes on examination.',
+      provenance: prov(SRC_TEXT, 'pp. 56-60 (case presentation)'),
+    },
+  ],
   actions: [
     {
       id: 'history-exposure', phase: 'history', label: 'Take the food and stool history',

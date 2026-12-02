@@ -43,7 +43,8 @@ button { font: inherit; cursor: pointer; }
 .hud { position: absolute; left: 12px; top: 12px; z-index: 5; display: flex; flex-direction: column; gap: 8px; }
 .hud .phase { background: rgba(7,13,31,.85); border: 1px solid var(--line); padding: 8px 12px; border-radius: 10px; font-size: 12px; }
 .hud .phase b { color: var(--accent); letter-spacing: .1em; }
-.hint { position: absolute; right: 12px; bottom: 12px; z-index: 5; color: var(--dim); font-size: 11.5px; background: rgba(7,13,31,.8); padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); }
+/* The hint is in normal flow below the 3D box at every width, so it never covers the scene or the caption. */
+.hint { position: static; display: block; margin-top: 8px; color: var(--dim); font-size: 11.5px; line-height: 1.4; }
 .vitals { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .vital { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; position: relative; }
 .vital .name { font-size: 10.5px; color: var(--dim); text-transform: uppercase; letter-spacing: .06em; }
@@ -105,3 +106,25 @@ button { font: inherit; cursor: pointer; }
 .consequence .ctrend { text-align: center; }
 .consequence .ctrendname { font-size: 11px; color: #b9c6e8; margin-top: 2px; }
 .consequence .clabel { font-size: 11px; color: #8fa0c8; font-style: italic; margin-top: 6px; }
+
+/* Causal-format player (stage 3) */
+.causal-title { font-size: 24px; margin: 8px 0 8px; }
+.causal-banner { background: #3a2a05; color: #ffe9b0; border: 1px solid #6b4d0c; border-radius: 10px; padding: 8px 12px; font-size: 13px; line-height: 1.45; margin-bottom: 10px; }
+.causal-grid { display: grid; gap: 16px; grid-template-columns: 1fr; margin-top: 14px; }
+@media (min-width: 980px) { .causal-grid { grid-template-columns: 1fr 1.1fr; align-items: start; } }
+.causal-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px; min-width: 0; }
+.causal-panel h2 { font-size: 16px; margin-bottom: 10px; }
+.causal-figure-wrap { max-width: 220px; margin: 0 auto 12px; }
+.causal-figure { width: 100%; height: auto; display: block; background: #050a18; border-radius: 12px; border: 1px solid var(--line); }
+.causal-signs { padding-left: 18px; line-height: 1.6; font-size: 14px; margin-bottom: 10px; }
+.causal-phase { margin-bottom: 8px; }
+.causal-result { background: var(--panel2); border-radius: 12px; padding: 10px 12px; margin: 10px 0; font-size: 14px; line-height: 1.5; }
+.causal-path { padding-left: 18px; font-size: 13px; line-height: 1.8; }
+.small-btn { padding: 3px 8px; font-size: 12px; }
+.causal-debrief { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 12px; }
+.causal-debrief h2 { margin-bottom: 8px; }
+.verdict { font-size: 14px; line-height: 1.55; margin-bottom: 8px; }
+.verdict.good { color: var(--good); }
+.verdict.poor { color: var(--danger); }
+.verdict.not_simulated, .verdict.unfinished { color: var(--warn); }
+.causal ol, .causal ul { margin-bottom: 8px; }

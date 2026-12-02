@@ -19,6 +19,14 @@ export const forearmAbscess = parseCase({
     { id: 'abscess', label: 'Abscess burden', initial: 0.6, hidden: false },
   ],
   vitals: { initial: {}, recovered: {}, critical: {} },
+  signs: [
+    {
+      id: 'forearm-swelling', label: 'Swollen, red forearm', region: 'arm',
+      visibleWhen: { variable: 'abscess', atLeast: 0.3, paramStatus: 'illustrative_needs_review' },
+      text: 'Red, warm, swollen area on the forearm (draft).',
+      provenance: prov('forearm-swelling'),
+    },
+  ],
   actions: [
     {
       id: 'ask-history', phase: 'history', label: 'Take the history',

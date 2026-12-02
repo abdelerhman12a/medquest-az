@@ -7,6 +7,7 @@ import '../../app/globals.css'
 import HomePage from '../../app/page.jsx'
 import SectionPage from '../../app/section/[sectionId]/page.jsx'
 import GameClient from '../../components/GameClient.jsx'
+import { CausalCase, CausalIndex } from '../../components/CausalCase.jsx'
 import * as casesRoute from '../../app/api/cases/route.js'
 import * as caseRoute from '../../app/api/case/[id]/route.js'
 import * as answerRoute from '../../app/api/case/[id]/answer/route.js'
@@ -49,7 +50,10 @@ function Preview() {
   let page
   const sec = path.match(/^\/section\/([^/]+)$/)
   const cas = path.match(/^\/case\/([^/]+)$/)
+  const causal = path.match(/^\/causal\/([^/]+)$/)
   if (path === '/' || path === '') page = <HomePage />
+  else if (path === '/causal') page = <CausalIndex />
+  else if (causal) page = <CausalCase key={causal[1]} caseId={causal[1]} />
   else if (sec) page = <SectionRoute key={sec[1]} sectionId={sec[1]} />
   else if (cas) page = <GameClient key={cas[1]} caseId={cas[1]} />
   else page = (
