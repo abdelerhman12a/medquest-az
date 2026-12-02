@@ -86,7 +86,9 @@ test('the procedural body and CausalBody3D never load the character file', () =>
 
 test('the case view wires the loader, the tint and the breathing in the right places', () => {
   const cases = repoFile('components/CausalCase.jsx')
-  assert.match(cases, /useCharacter\(webgl, variant \? variant\.sex : 'male'\)/)
+  assert.match(cases, /useCharacter\(webgl, sexShown\)/)
+  assert.match(cases, /\(variant \? variant\.sex : 'male'\)/, 'the shown sex starts from the case')
+  assert.match(cases, /Character: <strong>\{characterName\}<\/strong>/, 'the character name is shown when a character loaded')
   assert.doesNotMatch(cases, /variant\.child\)/, 'children are not kept on the procedural body')
   assert.match(cases, /tintSkin\(character, cues\)/)
   assert.match(cases, /character=\{character\}/)
