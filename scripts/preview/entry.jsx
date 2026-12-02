@@ -9,6 +9,7 @@ import HomePage from '../../app/page.jsx'
 import SectionPage from '../../app/section/[sectionId]/page.jsx'
 import GameClient from '../../components/GameClient.jsx'
 import { CausalCase, CausalIndex } from '../../components/CausalCase.jsx'
+import EducationalNotice from '../../components/EducationalNotice.jsx'
 import { CAUSAL_BY_ID } from '../../src/cases/causal/index.js'
 import * as casesRoute from '../../app/api/cases/route.js'
 import * as caseRoute from '../../app/api/case/[id]/route.js'
@@ -77,6 +78,7 @@ function Preview() {
         </div>
       )}
       <Suspense fallback={<div className="page"><p className="small">Loading...</p></div>}>{page}</Suspense>
+      <EducationalNotice />
     </>
   )
 }
