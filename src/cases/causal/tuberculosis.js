@@ -1,0 +1,342 @@
+// Classic case "Three Months of Cough" ported to the causal format in stage 5. Source and locator
+// come from lib/cases.js. Effect sizes are illustrative_needs_review. Clinician review pending.
+import { parseCase } from '../../engine/schema.js'
+
+export const tuberculosis = parseCase({
+  "id": "tuberculosis",
+  "title": "Three Months of Cough",
+  "vignette": "A 45-year-old man presents with 3 months of persistent cough now producing blood-streaked sputum, drenching night sweats, evening fever and marked weight loss. He shares a small room with four family members.",
+  "organism": "Mycobacterium tuberculosis",
+  "reviewStatus": "needs_clinician_review",
+  "variables": [
+    {
+      "id": "illness",
+      "label": "Illness severity (drives vitals)",
+      "initial": 0.5,
+      "hidden": false
+    }
+  ],
+  "vitals": {
+    "initial": {
+      "hr": 100,
+      "bpSys": 110,
+      "bpDia": 70,
+      "rr": 22,
+      "temp": 38.4,
+      "spo2": 94
+    },
+    "recovered": {
+      "hr": 76,
+      "bpSys": 118,
+      "bpDia": 76,
+      "rr": 15,
+      "temp": 36.9,
+      "spo2": 98
+    },
+    "critical": {
+      "hr": 118,
+      "bpSys": 96,
+      "bpDia": 60,
+      "rr": 28,
+      "temp": 39.4,
+      "spo2": 89
+    }
+  },
+  "signs": [
+    {
+      "id": "tuberculosis-sign-1",
+      "label": "Marked weight loss",
+      "region": "general",
+      "visibleWhen": {
+        "variable": "illness",
+        "atLeast": 0.4,
+        "paramStatus": "illustrative_needs_review"
+      },
+      "text": "Marked weight loss, with thin arms and narrow shoulders.",
+      "provenance": {
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 101-109 (Mycobacterium, TB pathogenesis, lab diagnosis, treatment).",
+        "locator": "presentation, inspection finding 1: Marked weight loss - thin arms and narrow shoulders",
+        "grade": "guideline",
+        "reviewStatus": "needs_clinician_review",
+        "url": "https://www.who.int/publications/i/item/9789240089488"
+      }
+    },
+    {
+      "id": "tuberculosis-sign-2",
+      "label": "Pale skin with forehead sweat",
+      "region": "face",
+      "visibleWhen": {
+        "variable": "illness",
+        "atLeast": 0.4,
+        "paramStatus": "illustrative_needs_review"
+      },
+      "text": "Pale skin with sweat on the forehead.",
+      "provenance": {
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 101-109 (Mycobacterium, TB pathogenesis, lab diagnosis, treatment).",
+        "locator": "presentation, inspection finding 2: Pale skin with sweat on the forehead",
+        "grade": "guideline",
+        "reviewStatus": "needs_clinician_review",
+        "url": "https://www.who.int/publications/i/item/9789240089488"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "assessment-a",
+      "phase": "exam",
+      "label": "Pulmonary tuberculosis - transmitted by airborne droplet nuclei from a patient with open pulmonary TB.",
+      "result": "Aerosol (airborne) infection from open pulmonary TB is the main route; his crowded room puts all four family members at risk.",
+      "minutes": 5,
+      "effects": [],
+      "complications": [],
+      "commits": false,
+      "debrief": "Symptoms of TB disease: malaise, fatigue, night sweats, fever, persistent cough and possibly bloody sputum; reactivation favors the lung apex (p. 104).",
+      "provenance": {
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 101-109 (Mycobacterium, TB pathogenesis, lab diagnosis, treatment).",
+        "locator": "stage \"assessment\", option a",
+        "grade": "guideline",
+        "reviewStatus": "needs_clinician_review",
+        "url": "https://www.who.int/publications/i/item/9789240089488"
+      }
+    },
+    {
+      "id": "assessment-b",
+      "phase": "exam",
+      "label": "Simple chronic bronchitis - no infection risk to anyone.",
+      "result": "Hemoptysis, night sweats and weight loss are not simple bronchitis, and TB is infectious.",
+      "minutes": 5,
+      "effects": [],
+      "complications": [],
+      "commits": false,
+      "debrief": "Symptoms of TB disease: malaise, fatigue, night sweats, fever, persistent cough and possibly bloody sputum; reactivation favors the lung apex (p. 104).",
+      "provenance": {
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 101-109 (Mycobacterium, TB pathogenesis, lab diagnosis, treatment).",
+        "locator": "stage \"assessment\", option b",
+        "grade": "guideline",
+        "reviewStatus": "needs_clinician_review",
+        "url": "https://www.who.int/publications/i/item/9789240089488"
+      }
+    },
+    {
+      "id": "assessment-c",
+      "phase": "exam",
+      "label": "Lung cancer - order palliative care only.",
+      "result": "Cancer is a differential, but the infectious picture must be worked up first - and it is treatable.",
+      "minutes": 5,
+      "effects": [],
+      "complications": [],
+      "commits": false,
+      "debrief": "Symptoms of TB disease: malaise, fatigue, night sweats, fever, persistent cough and possibly bloody sputum; reactivation favors the lung apex (p. 104).",
+      "provenance": {
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 101-109 (Mycobacterium, TB pathogenesis, lab diagnosis, treatment).",
+        "locator": "stage \"assessment\", option c",
+        "grade": "guideline",
+        "reviewStatus": "needs_clinician_review",
+        "url": "https://www.who.int/publications/i/item/9789240089488"
+      }
+    },
+    {
+      "id": "investigations-a",
+      "phase": "test",
+      "label": "Ziehl-Neelsen staining of a sputum smear: acid-fast bacilli appear pink in a blue background; auramine-rhodamine makes them fluoresce orange-yellow.",
+      "result": "Their lipid-rich wall resists Gram stains but retains acid-fast dyes. GeneXpert MTB/RIF can detect TB DNA and rifampicin resistance the same day.",
+      "minutes": 20,
+      "effects": [],
+      "complications": [],
+      "commits": false,
+      "debrief": "Sputum is liquefied (NALC), decontaminated (4% NaOH) and concentrated before smear and culture; fluid systems (MGIT, BACTEC) detect growth in 4-14 days (pp. 105-106).",
+      "provenance": {
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 101-109 (Mycobacterium, TB pathogenesis, lab diagnosis, treatment).",
+        "locator": "stage \"investigations\", option a",
+        "grade": "guideline",
+        "reviewStatus": "needs_clinician_review",
+        "url": "https://www.who.int/publications/i/item/9789240089488"
+      }
+    },
+    {
+      "id": "investigations-b",
+      "phase": "test",
+      "label": "Gram stain showing Gram-positive cocci in clusters.",
+      "result": "Mycobacteria do not take up Gram stain usefully - acid-fast staining is the method.",
+      "minutes": 20,
+      "effects": [],
+      "complications": [],
+      "commits": false,
+      "debrief": "Sputum is liquefied (NALC), decontaminated (4% NaOH) and concentrated before smear and culture; fluid systems (MGIT, BACTEC) detect growth in 4-14 days (pp. 105-106).",
+      "provenance": {
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 101-109 (Mycobacterium, TB pathogenesis, lab diagnosis, treatment).",
+        "locator": "stage \"investigations\", option b",
+        "grade": "guideline",
+        "reviewStatus": "needs_clinician_review",
+        "url": "https://www.who.int/publications/i/item/9789240089488"
+      }
+    },
+    {
+      "id": "investigations-c",
+      "phase": "test",
+      "label": "Overnight culture on blood agar.",
+      "result": "M. tuberculosis grows slowly (2-8 weeks) on Lowenstein-Jensen or Middlebrook media, not overnight on blood agar.",
+      "minutes": 20,
+      "effects": [],
+      "complications": [],
+      "commits": false,
+      "debrief": "Sputum is liquefied (NALC), decontaminated (4% NaOH) and concentrated before smear and culture; fluid systems (MGIT, BACTEC) detect growth in 4-14 days (pp. 105-106).",
+      "provenance": {
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 101-109 (Mycobacterium, TB pathogenesis, lab diagnosis, treatment).",
+        "locator": "stage \"investigations\", option c",
+        "grade": "guideline",
+        "reviewStatus": "needs_clinician_review",
+        "url": "https://www.who.int/publications/i/item/9789240089488"
+      }
+    },
+    {
+      "id": "diagnosis-a",
+      "phase": "test",
+      "label": "Measure the diameter of INDURATION (not erythema); a positive test indicates previous infection but cannot by itself distinguish latent infection from active disease.",
+      "result": "TST detects delayed hypersensitivity from prior exposure; thresholds vary by risk (≥5 mm in HIV/recent contacts, ≥10 mm in healthcare workers/diabetes, ≥15 mm in healthy people). Sputum smear and culture define the case.",
+      "minutes": 20,
+      "effects": [],
+      "complications": [],
+      "commits": false,
+      "debrief": "Latent infection vs disease: both are tuberculin-positive, but only disease has symptoms and positive sputum smears/cultures - and only open disease is infectious (p. 104).",
+      "provenance": {
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 101-109 (Mycobacterium, TB pathogenesis, lab diagnosis, treatment).",
+        "locator": "stage \"diagnosis\", option a",
+        "grade": "guideline",
+        "reviewStatus": "needs_clinician_review",
+        "url": "https://www.who.int/publications/i/item/9789240089488"
+      }
+    },
+    {
+      "id": "diagnosis-b",
+      "phase": "test",
+      "label": "Measure the redness at 20 minutes; any red area means active TB.",
+      "result": "The result is read at 48-72 h by palpating induration, and positivity does not equal active disease.",
+      "minutes": 20,
+      "effects": [],
+      "complications": [],
+      "commits": false,
+      "debrief": "Latent infection vs disease: both are tuberculin-positive, but only disease has symptoms and positive sputum smears/cultures - and only open disease is infectious (p. 104).",
+      "provenance": {
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 101-109 (Mycobacterium, TB pathogenesis, lab diagnosis, treatment).",
+        "locator": "stage \"diagnosis\", option b",
+        "grade": "guideline",
+        "reviewStatus": "needs_clinician_review",
+        "url": "https://www.who.int/publications/i/item/9789240089488"
+      }
+    },
+    {
+      "id": "diagnosis-c",
+      "phase": "test",
+      "label": "A negative test in a sick patient rules out TB completely.",
+      "result": "False negatives occur with anergy (severe TB, HIV) and in the first 4-6 weeks after infection.",
+      "minutes": 20,
+      "effects": [],
+      "complications": [],
+      "commits": false,
+      "debrief": "Latent infection vs disease: both are tuberculin-positive, but only disease has symptoms and positive sputum smears/cultures - and only open disease is infectious (p. 104).",
+      "provenance": {
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 101-109 (Mycobacterium, TB pathogenesis, lab diagnosis, treatment).",
+        "locator": "stage \"diagnosis\", option c",
+        "grade": "guideline",
+        "reviewStatus": "needs_clinician_review",
+        "url": "https://www.who.int/publications/i/item/9789240089488"
+      }
+    },
+    {
+      "id": "treatment-a",
+      "phase": "treatment",
+      "label": "Daily combination therapy: either the standard 6-month 2HRZE/4HR regimen (2 months isoniazid, rifampin, pyrazinamide, ethambutol, then 4 months isoniazid + rifampin) or, if eligible (age 12+, >=40 kg, drug-susceptible), the 4-month 2HPZM/2HPM rifapentine-moxifloxacin regimen - with directly observed support.",
+      "result": "Correct: daily dosing, never streptomycin as a first-line drug. Airborne isolation is lifted only after clinical response on effective therapy (usually at least 2 weeks) AND three consecutive negative AFB smears 8-24h apart. His four household contacts need screening for TB infection and preventive treatment once active disease is excluded.",
+      "minutes": 60,
+      "effects": [],
+      "complications": [
+        {
+          "id": "treatment-a-response",
+          "label": "Starts to respond",
+          "probability": {
+            "value": null,
+            "status": "not_sourced",
+            "note": "No clinician-reviewed number. The size of the effect is illustrative only."
+          },
+          "delayMin": 60,
+          "effects": [
+            {
+              "variable": "illness",
+              "delta": -0.15,
+              "paramStatus": "illustrative_needs_review"
+            }
+          ],
+          "text": "The patient starts to respond to this treatment. The size of the change is illustrative, not a measured rate.",
+          "provenance": {
+            "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 101-109 (Mycobacterium, TB pathogenesis, lab diagnosis, treatment).",
+            "locator": "stage \"treatment\", option a",
+            "grade": "guideline",
+            "reviewStatus": "needs_clinician_review",
+            "url": "https://www.who.int/publications/i/item/9789240089488"
+          }
+        }
+      ],
+      "commits": true,
+      "debrief": "First-line drugs are isoniazid, rifampin, pyrazinamide and ethambutol - streptomycin is NOT first-line. Diagnosis starts with a molecular WHO-recommended rapid test (Xpert MTB/RIF Ultra) plus culture/DST and HIV testing; TST/IGRA are for screening contacts for latent infection, never to rule out active TB. Textbook cross-reference (pp. 108-109).",
+      "provenance": {
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 101-109 (Mycobacterium, TB pathogenesis, lab diagnosis, treatment).",
+        "locator": "stage \"treatment\", option a",
+        "grade": "guideline",
+        "reviewStatus": "needs_clinician_review",
+        "url": "https://www.who.int/publications/i/item/9789240089488"
+      }
+    },
+    {
+      "id": "treatment-b",
+      "phase": "treatment",
+      "label": "A single antibiotic for 7 days.",
+      "result": "Monotherapy for days breeds drug-resistant mutants - TB needs months of combination therapy.",
+      "minutes": 60,
+      "effects": [],
+      "complications": [],
+      "commits": true,
+      "debrief": "First-line drugs are isoniazid, rifampin, pyrazinamide and ethambutol - streptomycin is NOT first-line. Diagnosis starts with a molecular WHO-recommended rapid test (Xpert MTB/RIF Ultra) plus culture/DST and HIV testing; TST/IGRA are for screening contacts for latent infection, never to rule out active TB. Textbook cross-reference (pp. 108-109).",
+      "provenance": {
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 101-109 (Mycobacterium, TB pathogenesis, lab diagnosis, treatment).",
+        "locator": "stage \"treatment\", option b",
+        "grade": "guideline",
+        "reviewStatus": "needs_clinician_review",
+        "url": "https://www.who.int/publications/i/item/9789240089488"
+      }
+    },
+    {
+      "id": "treatment-c",
+      "phase": "treatment",
+      "label": "No treatment while he feels stable.",
+      "result": "Open pulmonary TB is infectious and progressive; delaying treatment harms him and his household.",
+      "minutes": 60,
+      "effects": [],
+      "complications": [],
+      "commits": true,
+      "debrief": "First-line drugs are isoniazid, rifampin, pyrazinamide and ethambutol - streptomycin is NOT first-line. Diagnosis starts with a molecular WHO-recommended rapid test (Xpert MTB/RIF Ultra) plus culture/DST and HIV testing; TST/IGRA are for screening contacts for latent infection, never to rule out active TB. Textbook cross-reference (pp. 108-109).",
+      "provenance": {
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 101-109 (Mycobacterium, TB pathogenesis, lab diagnosis, treatment).",
+        "locator": "stage \"treatment\", option c",
+        "grade": "guideline",
+        "reviewStatus": "needs_clinician_review",
+        "url": "https://www.who.int/publications/i/item/9789240089488"
+      }
+    }
+  ],
+  "preferredPath": [
+    "assessment-a",
+    "investigations-a",
+    "diagnosis-a",
+    "treatment-a"
+  ],
+  "outcomes": {
+    "good": "On daily 4-drug therapy, he improves and airborne isolation is lifted only after clinical response and three consecutive negative AFB smears. His household contacts are screened for TB infection and offered preventive treatment once active disease is excluded.",
+    "poor": "Untreated open TB progressed to bilateral lung destruction and spread to the meninges - while infecting his whole household."
+  },
+  "pearls": [
+    "Night sweats + evening fever + bloody sputum + weight loss = pulmonary TB workup (p. 104).",
+    "AFB: pink in blue on Ziehl-Neelsen; GeneXpert gives same-day DNA + rifampicin resistance (p. 105).",
+    "Daily 2HRZE/4HR for 6 months (or eligible 4-month 2HPZM/2HPM); de-isolate only after response plus 3 negative AFB smears 8-24h apart."
+  ]
+})

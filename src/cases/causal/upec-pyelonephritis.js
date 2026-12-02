@@ -1,0 +1,360 @@
+// Classic case "Fever, Rigors and Flank Pain" ported to the causal format in stage 5. Source and locator
+// come from lib/cases.js. Effect sizes are illustrative_needs_review. Clinician review pending.
+import { parseCase } from '../../engine/schema.js'
+
+export const upecPyelonephritis = parseCase({
+  "id": "upec-pyelonephritis",
+  "title": "Fever, Rigors and Flank Pain",
+  "vignette": "A 22-year-old woman presents with 2 days of severe burning urination, urinary frequency and urgency, now with high fever, rigors and marked right costovertebral angle tenderness.",
+  "organism": "Uropathogenic Escherichia coli (UPEC)",
+  "reviewStatus": "needs_clinician_review",
+  "variables": [
+    {
+      "id": "illness",
+      "label": "Illness severity (drives vitals)",
+      "initial": 0.5,
+      "hidden": false
+    }
+  ],
+  "vitals": {
+    "initial": {
+      "hr": 114,
+      "bpSys": 110,
+      "bpDia": 70,
+      "rr": 20,
+      "temp": 39.2,
+      "spo2": 98
+    },
+    "recovered": {
+      "hr": 78,
+      "bpSys": 118,
+      "bpDia": 76,
+      "rr": 16,
+      "temp": 37.1,
+      "spo2": 99
+    },
+    "critical": {
+      "hr": 132,
+      "bpSys": 88,
+      "bpDia": 54,
+      "rr": 28,
+      "temp": 40.1,
+      "spo2": 93
+    }
+  },
+  "signs": [
+    {
+      "id": "upec-pyelonephritis-sign-1",
+      "label": "Shivering with rigors",
+      "region": "general",
+      "visibleWhen": {
+        "variable": "illness",
+        "atLeast": 0.4,
+        "paramStatus": "illustrative_needs_review"
+      },
+      "text": "Shivering with rigors.",
+      "provenance": {
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 56-60 (E. coli characters, UTI, lab diagnosis, treatment).",
+        "locator": "presentation, inspection finding 1: Shivering with rigors",
+        "grade": "guideline",
+        "reviewStatus": "needs_clinician_review",
+        "url": "https://www.idsociety.org/practice-guideline/complicated-urinary-tract-infections/"
+      }
+    },
+    {
+      "id": "upec-pyelonephritis-sign-2",
+      "label": "Guarding the right flank",
+      "region": "flank",
+      "visibleWhen": {
+        "variable": "illness",
+        "atLeast": 0.4,
+        "paramStatus": "illustrative_needs_review"
+      },
+      "text": "Guarding her right flank with her hand.",
+      "provenance": {
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 56-60 (E. coli characters, UTI, lab diagnosis, treatment).",
+        "locator": "presentation, inspection finding 2: Guarding her right flank with her hand",
+        "grade": "guideline",
+        "reviewStatus": "needs_clinician_review",
+        "url": "https://www.idsociety.org/practice-guideline/complicated-urinary-tract-infections/"
+      }
+    },
+    {
+      "id": "upec-pyelonephritis-sign-3",
+      "label": "Flushed and feverish",
+      "region": "face",
+      "visibleWhen": {
+        "variable": "illness",
+        "atLeast": 0.4,
+        "paramStatus": "illustrative_needs_review"
+      },
+      "text": "Flushed and feverish.",
+      "provenance": {
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 56-60 (E. coli characters, UTI, lab diagnosis, treatment).",
+        "locator": "presentation, inspection finding 3: Flushed and feverish",
+        "grade": "guideline",
+        "reviewStatus": "needs_clinician_review",
+        "url": "https://www.idsociety.org/practice-guideline/complicated-urinary-tract-infections/"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "assessment-a",
+      "phase": "exam",
+      "label": "High fever with rigors plus flank pain and costovertebral angle tenderness.",
+      "result": "Systemic signs (fever, rigors) with CVA tenderness localize the infection to the kidney - this changes management.",
+      "minutes": 5,
+      "effects": [],
+      "complications": [],
+      "commits": false,
+      "debrief": "The source of E. coli causing UTI is the patient's own colonic flora colonizing the urogenital area (p. 58).",
+      "provenance": {
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 56-60 (E. coli characters, UTI, lab diagnosis, treatment).",
+        "locator": "stage \"assessment\", option a",
+        "grade": "guideline",
+        "reviewStatus": "needs_clinician_review",
+        "url": "https://www.idsociety.org/practice-guideline/complicated-urinary-tract-infections/"
+      }
+    },
+    {
+      "id": "assessment-b",
+      "phase": "exam",
+      "label": "The burning sensation during urination.",
+      "result": "Dysuria occurs in cystitis too; it does not localize to the kidney.",
+      "minutes": 5,
+      "effects": [],
+      "complications": [],
+      "commits": false,
+      "debrief": "The source of E. coli causing UTI is the patient's own colonic flora colonizing the urogenital area (p. 58).",
+      "provenance": {
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 56-60 (E. coli characters, UTI, lab diagnosis, treatment).",
+        "locator": "stage \"assessment\", option b",
+        "grade": "guideline",
+        "reviewStatus": "needs_clinician_review",
+        "url": "https://www.idsociety.org/practice-guideline/complicated-urinary-tract-infections/"
+      }
+    },
+    {
+      "id": "assessment-c",
+      "phase": "exam",
+      "label": "The patient's age and gender.",
+      "result": "Young women are at risk for UTI generally, but localization comes from the clinical signs.",
+      "minutes": 5,
+      "effects": [],
+      "complications": [],
+      "commits": false,
+      "debrief": "The source of E. coli causing UTI is the patient's own colonic flora colonizing the urogenital area (p. 58).",
+      "provenance": {
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 56-60 (E. coli characters, UTI, lab diagnosis, treatment).",
+        "locator": "stage \"assessment\", option c",
+        "grade": "guideline",
+        "reviewStatus": "needs_clinician_review",
+        "url": "https://www.idsociety.org/practice-guideline/complicated-urinary-tract-infections/"
+      }
+    },
+    {
+      "id": "investigations-a",
+      "phase": "test",
+      "label": "Urine culture on MacConkey and blood agar, with colony morphology, Gram stain, biochemical reactions and susceptibility testing.",
+      "result": "Culture identifies the growth after 24 h by morphology, Gram stain and biochemical reactions - and susceptibility testing is essential because resistant (including ESBL) strains are widespread.",
+      "minutes": 20,
+      "effects": [],
+      "complications": [],
+      "commits": false,
+      "debrief": "Lab diagnosis: specimen urine; culture on MacConkey and blood agar at 37°C; identification after 24 h (p. 60).",
+      "provenance": {
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 56-60 (E. coli characters, UTI, lab diagnosis, treatment).",
+        "locator": "stage \"investigations\", option a",
+        "grade": "guideline",
+        "reviewStatus": "needs_clinician_review",
+        "url": "https://www.idsociety.org/practice-guideline/complicated-urinary-tract-infections/"
+      }
+    },
+    {
+      "id": "investigations-b",
+      "phase": "test",
+      "label": "Blood culture alone, no urine testing.",
+      "result": "Urine is the specimen for UTI; blood culture is for invasive disease.",
+      "minutes": 20,
+      "effects": [],
+      "complications": [],
+      "commits": false,
+      "debrief": "Lab diagnosis: specimen urine; culture on MacConkey and blood agar at 37°C; identification after 24 h (p. 60).",
+      "provenance": {
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 56-60 (E. coli characters, UTI, lab diagnosis, treatment).",
+        "locator": "stage \"investigations\", option b",
+        "grade": "guideline",
+        "reviewStatus": "needs_clinician_review",
+        "url": "https://www.idsociety.org/practice-guideline/complicated-urinary-tract-infections/"
+      }
+    },
+    {
+      "id": "investigations-c",
+      "phase": "test",
+      "label": "Gram stain of the urine as the final answer.",
+      "result": "Gram-stained smears are mainly useful in specimens normally devoid of flora such as CSF - culture is the key for urine.",
+      "minutes": 20,
+      "effects": [],
+      "complications": [],
+      "commits": false,
+      "debrief": "Lab diagnosis: specimen urine; culture on MacConkey and blood agar at 37°C; identification after 24 h (p. 60).",
+      "provenance": {
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 56-60 (E. coli characters, UTI, lab diagnosis, treatment).",
+        "locator": "stage \"investigations\", option c",
+        "grade": "guideline",
+        "reviewStatus": "needs_clinician_review",
+        "url": "https://www.idsociety.org/practice-guideline/complicated-urinary-tract-infections/"
+      }
+    },
+    {
+      "id": "diagnosis-a",
+      "phase": "test",
+      "label": "Escherichia coli - a lactose fermenter with the classic IMViC ++-- pattern.",
+      "result": "Rose-pink (lactose-fermenting) colonies plus IMViC ++-- identifies E. coli; its fimbrial adhesins, K capsule and hemolysins drive pyelonephritis.",
+      "minutes": 20,
+      "effects": [],
+      "complications": [],
+      "commits": false,
+      "debrief": "UPEC virulence: fimbrial adhesins bind urinary epithelium, K antigen blocks phagocytosis, hemolysins damage the kidney (p. 58).",
+      "provenance": {
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 56-60 (E. coli characters, UTI, lab diagnosis, treatment).",
+        "locator": "stage \"diagnosis\", option a",
+        "grade": "guideline",
+        "reviewStatus": "needs_clinician_review",
+        "url": "https://www.idsociety.org/practice-guideline/complicated-urinary-tract-infections/"
+      }
+    },
+    {
+      "id": "diagnosis-b",
+      "phase": "test",
+      "label": "Pseudomonas aeruginosa.",
+      "result": "Pseudomonas is a non-fermenter (pale colonies) and oxidase-positive - a different profile.",
+      "minutes": 20,
+      "effects": [],
+      "complications": [],
+      "commits": false,
+      "debrief": "UPEC virulence: fimbrial adhesins bind urinary epithelium, K antigen blocks phagocytosis, hemolysins damage the kidney (p. 58).",
+      "provenance": {
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 56-60 (E. coli characters, UTI, lab diagnosis, treatment).",
+        "locator": "stage \"diagnosis\", option b",
+        "grade": "guideline",
+        "reviewStatus": "needs_clinician_review",
+        "url": "https://www.idsociety.org/practice-guideline/complicated-urinary-tract-infections/"
+      }
+    },
+    {
+      "id": "diagnosis-c",
+      "phase": "test",
+      "label": "Salmonella Typhi.",
+      "result": "Salmonella is a lactose NON-fermenter producing pale colonies on MacConkey.",
+      "minutes": 20,
+      "effects": [],
+      "complications": [],
+      "commits": false,
+      "debrief": "UPEC virulence: fimbrial adhesins bind urinary epithelium, K antigen blocks phagocytosis, hemolysins damage the kidney (p. 58).",
+      "provenance": {
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 56-60 (E. coli characters, UTI, lab diagnosis, treatment).",
+        "locator": "stage \"diagnosis\", option c",
+        "grade": "guideline",
+        "reviewStatus": "needs_clinician_review",
+        "url": "https://www.idsociety.org/practice-guideline/complicated-urinary-tract-infections/"
+      }
+    },
+    {
+      "id": "treatment-a",
+      "phase": "treatment",
+      "label": "Take a urine pregnancy test (beta-hCG), urinalysis, pre-treatment urine culture and blood cultures, then start empiric therapy immediately - never wait 24-48h for susceptibility results. Use the IDSA 2025 four-step approach (severity, resistance/ESBL risk, patient factors, local antibiogram): e.g. IV ceftriaxone, stepping down early to an AST-active oral agent, typically 5-7 days total for fluoroquinolone-treated cUTI.",
+      "result": "Correct: febrile pyelonephritis is a complicated UTI under IDSA 2025. Empiric therapy starts right after specimens are taken and is tailored by AST. Never use nitrofurantoin or oral fosfomycin for pyelonephritis - neither reaches renal tissue or blood adequately.",
+      "minutes": 60,
+      "effects": [],
+      "complications": [
+        {
+          "id": "treatment-a-response",
+          "label": "Starts to respond",
+          "probability": {
+            "value": null,
+            "status": "not_sourced",
+            "note": "No clinician-reviewed number. The size of the effect is illustrative only."
+          },
+          "delayMin": 60,
+          "effects": [
+            {
+              "variable": "illness",
+              "delta": -0.15,
+              "paramStatus": "illustrative_needs_review"
+            }
+          ],
+          "text": "The patient starts to respond to this treatment. The size of the change is illustrative, not a measured rate.",
+          "provenance": {
+            "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 56-60 (E. coli characters, UTI, lab diagnosis, treatment).",
+            "locator": "stage \"treatment\", option a",
+            "grade": "guideline",
+            "reviewStatus": "needs_clinician_review",
+            "url": "https://www.idsociety.org/practice-guideline/complicated-urinary-tract-infections/"
+          }
+        }
+      ],
+      "commits": true,
+      "debrief": "IDSA 2025 cUTI: start empiric therapy immediately after cultures, guided by severity, ESBL risk, patient factors and the local antibiogram, then tailor by susceptibility and switch IV-to-oral early. Textbook cross-reference (p. 60) on ESBL prevalence.",
+      "provenance": {
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 56-60 (E. coli characters, UTI, lab diagnosis, treatment).",
+        "locator": "stage \"treatment\", option a",
+        "grade": "guideline",
+        "reviewStatus": "needs_clinician_review",
+        "url": "https://www.idsociety.org/practice-guideline/complicated-urinary-tract-infections/"
+      }
+    },
+    {
+      "id": "treatment-b",
+      "phase": "treatment",
+      "label": "Any antibiotic blindly - all E. coli are uniformly sensitive.",
+      "result": "Resistance, including ESBL-producing strains, is widespread - blind therapy fails and breeds more resistance.",
+      "minutes": 60,
+      "effects": [],
+      "complications": [],
+      "commits": true,
+      "debrief": "IDSA 2025 cUTI: start empiric therapy immediately after cultures, guided by severity, ESBL risk, patient factors and the local antibiogram, then tailor by susceptibility and switch IV-to-oral early. Textbook cross-reference (p. 60) on ESBL prevalence.",
+      "provenance": {
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 56-60 (E. coli characters, UTI, lab diagnosis, treatment).",
+        "locator": "stage \"treatment\", option b",
+        "grade": "guideline",
+        "reviewStatus": "needs_clinician_review",
+        "url": "https://www.idsociety.org/practice-guideline/complicated-urinary-tract-infections/"
+      }
+    },
+    {
+      "id": "treatment-c",
+      "phase": "treatment",
+      "label": "Nitrofurantoin or oral fosfomycin and rest, no other antibiotics.",
+      "result": "Dangerous error: nitrofurantoin and oral fosfomycin do not reach adequate renal parenchymal or blood concentrations and must never be used for pyelonephritis / complicated UTI.",
+      "minutes": 60,
+      "effects": [],
+      "complications": [],
+      "commits": true,
+      "debrief": "IDSA 2025 cUTI: start empiric therapy immediately after cultures, guided by severity, ESBL risk, patient factors and the local antibiogram, then tailor by susceptibility and switch IV-to-oral early. Textbook cross-reference (p. 60) on ESBL prevalence.",
+      "provenance": {
+        "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 56-60 (E. coli characters, UTI, lab diagnosis, treatment).",
+        "locator": "stage \"treatment\", option c",
+        "grade": "guideline",
+        "reviewStatus": "needs_clinician_review",
+        "url": "https://www.idsociety.org/practice-guideline/complicated-urinary-tract-infections/"
+      }
+    }
+  ],
+  "preferredPath": [
+    "assessment-a",
+    "investigations-a",
+    "diagnosis-a",
+    "treatment-a"
+  ],
+  "outcomes": {
+    "good": "On immediate empiric therapy, later tailored by susceptibility, her fever settles over the next days and she completes an early oral step-down course. No routine follow-up test-of-cure culture is needed while she is clinically improving and non-pregnant.",
+    "poor": "Untreated, the infection progressed to septicemia with endotoxic shock - a recognized complication of E. coli infections."
+  },
+  "pearls": [
+    "Fever + rigors + CVA tenderness = pyelonephritis, not cystitis (p. 58).",
+    "E. coli: rose-pink lactose-fermenting colonies, IMViC ++-- (pp. 57-58).",
+    "Start empiric therapy immediately after cultures and tailor by susceptibility - ESBL strains are widespread; never nitrofurantoin or fosfomycin for pyelonephritis."
+  ]
+})

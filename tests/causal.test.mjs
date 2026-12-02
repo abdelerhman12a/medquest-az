@@ -21,8 +21,8 @@ test('PRNG is deterministic and stays in [0, 1)', () => {
   assert.notEqual(unitDraw(1, 0), unitDraw(2, 0))
 })
 
-test('both causal cases pass the Zod schema at load', () => {
-  assert.equal(CAUSAL_CASES.length, 2)
+test('every causal case passes the Zod schema at load', () => {
+  assert.equal(CAUSAL_CASES.length, 12)
   for (const c of CAUSAL_CASES) assert.doesNotThrow(() => CaseFile.parse(c))
   assert.equal(CAUSAL_BY_ID['ehec-hus'].title, 'Bloody Diarrhea After a Barbecue')
 })
