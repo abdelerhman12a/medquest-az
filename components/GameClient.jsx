@@ -132,8 +132,8 @@ export default function GameClient({ caseId }) {
           <div className="hud">
             <div className="phase"><b>{session.state === 'playing' ? `PHASE ${viewStage + 1}/${data.case.stages.length}` : session.state.toUpperCase()}</b><br />{stage?.label || 'Case complete'}</div>
           </div>
-          <div className="hint">Drag to orbit • Scroll to zoom</div>
         </div>
+        <div className="hint">Drag to orbit • Scroll to zoom</div>
         {session.state === 'playing' && stage?.hotspot && (
           <button type="button" className="focuschip" style={{ fontFamily: 'inherit', textAlign: 'left' }}
             onClick={() => setCaption(captionFor(c, stage.hotspot))}>
