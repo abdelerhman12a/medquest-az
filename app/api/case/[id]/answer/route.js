@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { getCase } from '../../../../../lib/cases'
-import { answer } from '../../../../../lib/engine'
+import { answer, lossOutcome } from '../../../../../lib/engine'
 
 export async function POST(req, { params }) {
   const { id } = await params
@@ -17,7 +17,7 @@ export async function POST(req, { params }) {
     payload.summary = { pearls: c.pearls, outcome: c.outcome, source: c.source, organism: c.organism, family: c.family }
   }
   if (result.session.state === 'lost') {
-    payload.summary = { pearls: c.pearls, outcome: c.outcomeLost, source: c.source, organism: c.organism, family: c.family }
+    payload.summary = { pearls: c.pearls, outcome: lossOutcome(c, result.session), source: c.source, organism: c.organism, family: c.family }
   }
   return NextResponse.json(payload)
 }

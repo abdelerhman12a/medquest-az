@@ -1,0 +1,24 @@
+{
+  "spo2_visible": true,
+  "spo2_value_line": "",
+  "gating_attempts": 1,
+  "continue_after_correct": true,
+  "continue_seen_before_correct": false,
+  "loss_or_feedback_sample": "",
+  "stage_heading_before": "Stage 1 - Patient Assessment",
+  "stage_heading_after": "Stage 2 - Investigations",
+  "stage_advanced": true,
+  "desktop_errors": [],
+  "mobile_scroll_width": 390,
+  "mobile_errors": [],
+  "blocked_fallback_text": true,
+  "blocked_page_alive": true,
+  "blocked_errors": [
+    "console.error: Failed to load resource: net::ERR_FAILED",
+    "pageerror: Could not load /candidate7/grab-lite.glb: Failed to fetch",
+    "console.error: Error: Could not load /candidate7/grab-lite.glb: Failed to fetch"
+  ],
+  "nowebgl_canvas_count": 1,
+  "nowebgl_page_alive": true,
+  "nowebgl_errors": []
+}

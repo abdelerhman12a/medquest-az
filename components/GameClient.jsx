@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react'
 import dynamic from 'next/dynamic'
 import VitalsMonitor from './VitalsMonitor'
 import ConsequencePanel from './ConsequencePanel'
+import SceneBoundary from './SceneBoundary'
 import CasePatientFigure from './CasePatientFigure'
 import { heightForAgeYears } from '../lib/heightForAge'
 import { saveResult } from '../lib/progress'
@@ -116,16 +117,18 @@ export default function GameClient({ caseId }) {
       <div className="gamewrap" style={{ marginTop: 14 }}>
         <div className="viewportcol">
         <div className="viewport3d">
-          <ExamRoom condition={condition}
-            caseId={c.id}
-            title={c.title}
-            source={c.source}
-            presentation={c.presentation || null}
-            rr={session.vitals?.rr}
-            hotspot={session.state === 'playing' ? (stage?.hotspot || null) : null}
-            hotspotLabel={stage?.hotspot ? HOTSPOT_LABELS[stage.hotspot] : ''}
-            onHotspot={() => setCaption(stage?.hotspot ? captionFor(c, stage.hotspot) : null)}
-            consequence={scene3d} />
+          <SceneBoundary fallback={<div role="status" style={{ minHeight: 320, boxSizing: 'border-box', padding: '120px 16px 16px', fontSize: 14, lineHeight: 1.5, color: '#cfd9ea', textTransform: 'none', letterSpacing: 'normal' }}>The 3D view could not load on this device. The flat patient view below shows the same findings, and every choice still works.</div>}>
+            <ExamRoom condition={condition}
+              caseId={c.id}
+              title={c.title}
+              source={c.source}
+              presentation={c.presentation || null}
+              rr={session.vitals?.rr}
+              hotspot={session.state === 'playing' ? (stage?.hotspot || null) : null}
+              hotspotLabel={stage?.hotspot ? HOTSPOT_LABELS[stage.hotspot] : ''}
+              onHotspot={() => setCaption(stage?.hotspot ? captionFor(c, stage.hotspot) : null)}
+              consequence={scene3d} />
+          </SceneBoundary>
           <div className="hud">
             <div className="phase"><b>{session.state === 'playing' ? `PHASE ${viewStage + 1}/${data.case.stages.length}` : session.state.toUpperCase()}</b><br />{stage?.label || 'Case complete'}</div>
           </div>

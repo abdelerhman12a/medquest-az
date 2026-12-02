@@ -1,0 +1,4 @@
+Wrong-answer check, stage 1 (EHEC case, first stage, last option chosen), run in headless Chromium against next start.
+
+Result: 3 options; feedback heading "Not the best decision - valuable time lost"; Continue to next stage button shown: false.
+Screenshot: wrong-answer.png
