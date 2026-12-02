@@ -12,6 +12,7 @@ export const CHARACTER_FEET_Y = -1.9
 // can take a sign tint without changing the clothes, which share the original material.
 const SKIN_MESH = /Body\d*$/i
 const SPINE_BONE = /Spine[12]$/
+const HEAD_BONE = /Head$/
 const BREATH_AXIS = new THREE.Vector3(1, 0, 0)
 const BREATH_ANGLE = 0.02
 
@@ -65,6 +66,7 @@ export function prepareCharacter(object3d) {
   armsDown(object3d)
   const skinMaterials = []
   const spineBones = []
+  const headBones = []
   object3d.traverse(o => {
     if (o.isMesh && SKIN_MESH.test(o.name || '')) {
       const cloned = [].concat(o.material).map(m => {
@@ -80,9 +82,13 @@ export function prepareCharacter(object3d) {
     if (o.isBone && SPINE_BONE.test(o.name || '')) {
       spineBones.push({ bone: o, base: o.quaternion.clone() })
     }
+    if (o.isBone && HEAD_BONE.test(o.name || '')) {
+      headBones.push({ bone: o, base: o.quaternion.clone() })
+    }
   })
   object3d.userData.skinMaterials = skinMaterials
   object3d.userData.spineBones = spineBones
+  object3d.userData.headBones = headBones
   return object3d
 }
 

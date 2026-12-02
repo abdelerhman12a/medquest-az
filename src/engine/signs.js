@@ -27,12 +27,16 @@ export function bodySignState(run) {
     if (!byRegion[s.region]) byRegion[s.region] = []
     byRegion[s.region].push(s.id)
   }
+  // The illness value drives how strong the visible signs look. It is passed on only when the case
+  // shows it to the learner (a hidden variable never leaves this module).
+  const illnessVar = run.caseFile.variables.find(v => v.id === 'illness')
   return {
     clock: st.clock,
     visible,
     notShownCount: all.length - visible.length,
     byRegion,
     vitals: vitalsFor(run.caseFile, st.vars.illness),
+    illness: illnessVar && !illnessVar.hidden ? st.vars.illness : undefined,
   }
 }
 

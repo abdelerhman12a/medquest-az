@@ -161,26 +161,130 @@ export function characterMarkerPosition(x, y, heightScale = 1) {
 // extra data. Only signs that are visible now count. Returns a sorted list of cue names.
 export const BODY_CUES = Object.freeze([
   'pallor', 'flush', 'sweat', 'cyanosis', 'jaundice', 'roseSpots', 'purpura', 'sunkenEyes', 'neckNodes', 'bullNeck',
+  'mottle', 'burn', 'discharge', 'redPatch', 'tent', 'grin', 'arch', 'shiver', 'slump', 'guard',
 ])
 
-const CUE_WORDS = [
-  ['pallor', /\b(pale|pallor|ashen)\b/],
-  ['flush', /\bflush/],
-  ['sweat', /\bsweat/],
-  ['cyanosis', /\b(dusky|mottled|cyanos|cyanot)/],
-  ['jaundice', /\b(jaundic|yellow|icteric)/],
-  ['roseSpots', /\brose[ -]?(coloured|colored)?[ -]?spots?\b/],
-  ['purpura', /\bpurp/],
-  ['sunkenEyes', /\bsunken eyes?\b/],
-  ['neckNodes', /\b(lymph|lumps?|nodes?)\b/],
-  ['bullNeck', /\b(bull neck|swollen neck)\b/],
-]
+// Each rule says when a visible sign asks for a visual cue. Rules read the sign wording (label and
+// text) and, where it matters, the sign's region. A sign with no rule is listed as not drawn.
+const wordsOf = s => `${s.label || ''} ${s.text || ''}`.toLowerCase()
+const CUE_RULES = {
+  pallor: s => /\b(pale|pallor|ashen)\b/.test(wordsOf(s)),
+  flush: s => /\bflush/.test(wordsOf(s)),
+  sweat: s => /\bsweat/.test(wordsOf(s)),
+  cyanosis: s => /\b(dusky|mottled|cyanos|cyanot)/.test(wordsOf(s)),
+  jaundice: s => /\b(jaundic|yellow|icteric)/.test(wordsOf(s)),
+  roseSpots: s => /\brose[ -]?(coloured|colored)?[ -]?spots?\b/.test(wordsOf(s)),
+  purpura: s => /\bpurp/.test(wordsOf(s)),
+  sunkenEyes: s => /\bsunken eyes?\b/.test(wordsOf(s)),
+  neckNodes: s => /\b(lymph|lumps?|nodes?)\b/.test(wordsOf(s)),
+  bullNeck: s => /\b(bull neck|swollen neck)\b/.test(wordsOf(s)),
+  mottle: s => /\bmottled\b/.test(wordsOf(s)),
+  burn: s => /\bburns?\b/.test(wordsOf(s)),
+  discharge: s => /\bdischarg/.test(wordsOf(s)) && s.region === 'arm',
+  redPatch: s => /\bswol|\bswell/.test(wordsOf(s)) && (s.region === 'arm' || s.region === 'leg'),
+  tent: s => /\btent(ed|s)?\b/.test(wordsOf(s)),
+  grin: s => /\b(grin|jaw locked|clench)/.test(wordsOf(s)),
+  arch: s => /\barch/.test(wordsOf(s)) && s.region === 'back',
+  shiver: s => /\b(shiver|rigor)/.test(wordsOf(s)),
+  slump: s => /\b(drows|lethar|unrous|stupor)/.test(wordsOf(s)),
+  guard: s => /\b(holding|guard)/.test(wordsOf(s)) && (s.region === 'abdomen' || s.region === 'flank'),
+}
+
+// Short plain-words name of each cue, for the on-screen legend.
+export const EFFECT_TEXT = Object.freeze({
+  pallor: 'skin paler',
+  flush: 'warm flush on the cheeks',
+  sweat: 'beads of sweat on the forehead and face',
+  cyanosis: 'bluish tint on the skin and lips',
+  jaundice: 'yellow tint on the skin and whites of the eyes',
+  roseSpots: 'pink spots on the trunk',
+  purpura: 'purple spots on the legs and ankles',
+  sunkenEyes: 'dark hollows under the eyes',
+  neckNodes: 'bumps on the sides of the neck',
+  bullNeck: 'thickened neck',
+  mottle: 'blotchy, marbled patches on the skin',
+  burn: 'dark burn patch on the forearm',
+  discharge: 'blue-green discharge from the burn',
+  redPatch: 'red, hot swelling on the arm',
+  tent: 'pinched skin stays up on the forearm',
+  grin: 'tight, fixed grin',
+  arch: 'back arched backwards',
+  shiver: 'body shaking',
+  slump: 'head drooping forward',
+  guard: 'body bent forward, guarding the belly or side',
+})
+
+// Cues that are painted as decals on any body (procedural or character).
+// Cues the procedural body already draws with its own shapes; for that body the decal is skipped.
+export const PROCEDURAL_BUILT_IN = Object.freeze(['roseSpots', 'purpura', 'sweat', 'sunkenEyes', 'neckNodes', 'bullNeck'])
+
+export function signCues(sign) {
+  return BODY_CUES.filter(c => CUE_RULES[c](sign))
+}
 
 export function bodyCues(visibleSigns = []) {
   const found = new Set()
-  for (const s of visibleSigns) {
-    const text = `${s.label || ''} ${s.text || ''}`.toLowerCase()
-    for (const [cue, pattern] of CUE_WORDS) if (pattern.test(text)) found.add(cue)
-  }
+  for (const s of visibleSigns) for (const c of signCues(s)) found.add(c)
   return BODY_CUES.filter(c => found.has(c))
+}
+
+// Severity from the case illness value (0 to 1). The case starts near 0.5 and moves with treatment, so
+// a fixed mapping shows a milder or worse picture as the run goes on. Quantised to quarters, so the
+// body is repainted only when the picture really changes.
+export function severityLevel(illness) {
+  if (!Number.isFinite(illness)) return 0.5
+  const v = Math.min(1, Math.max(0, (illness - 0.3) / 0.6))
+  return Math.round(v * 4) / 4
+}
+
+// Flat-figure points (200 x 420 space) and size in world units for each decal cue. Points are spread
+// over the body; the scene raycasts from the front to find the skin under each point.
+const DECAL_POINTS = Object.freeze({
+  roseSpots: { size: 0.05, points: [[88, 150], [106, 160], [120, 176], [92, 196], [104, 212], [82, 184], [112, 140]] },
+  purpura: { size: 0.06, points: [[84, 300], [94, 326], [80, 352], [116, 300], [106, 334], [120, 356], [88, 382], [112, 384]] },
+  sweat: { size: 0.07, points: [[92, 30], [108, 28], [100, 38]] },
+  sunkenEyes: { size: 0.12, points: [[94, 47], [106, 47]] },
+  neckNodes: { size: 0.08, points: [[88, 90], [112, 90]] },
+  bullNeck: { size: 0.2, points: [[86, 96], [114, 96]] },
+  mottle: { size: 0.3, points: [[70, 120], [128, 128], [62, 160], [138, 176], [92, 112], [110, 196]] },
+  burn: { size: 0.32, points: [[44, 236]] },
+  discharge: { size: 0.14, points: [[40, 262], [50, 272], [34, 252]] },
+  redPatch: { size: 0.3, points: [[46, 236]] },
+  tent: { size: 0.14, points: [[50, 262]] },
+  grin: { size: 0.14, points: [[100, 60]] },
+})
+
+// The decals to paint for the cues, scaled by severity: more spots as the picture gets worse.
+export function decalPlan(cues = [], severity = 0.5) {
+  const sev = Math.min(1, Math.max(0, severity))
+  const out = []
+  for (const cue of cues) {
+    const d = DECAL_POINTS[cue]
+    if (!d) continue
+    const n = Math.max(1, Math.round(d.points.length * (0.5 + 0.5 * sev)))
+    out.push({ kind: cue, size: d.size, opacity: Math.round((0.55 + 0.45 * sev) * 100) / 100, points: d.points.slice(0, n) })
+  }
+  return out
+}
+
+// Posture changes, in radians: a lean forward when guarding (positive), an arched back (backward bend
+// of the spine, positive value means a bend back), a drooping head (forward nod) and a small shaking
+// amplitude (body units). Zero when the cue is absent.
+export function posturePlan(cues = [], severity = 0.5) {
+  const sev = Math.min(1, Math.max(0, severity))
+  return {
+    lean: cues.includes('guard') ? 0.14 + 0.06 * sev : 0,
+    arch: cues.includes('arch') ? 0.2 + 0.12 * sev : 0,
+    slump: cues.includes('slump') ? 0.3 : 0,
+    shiver: cues.includes('shiver') ? 0.006 + 0.004 * sev : 0,
+  }
+}
+
+// One row per visible sign, in marker order: whether the body shows it, and how.
+export function signLegend(visibleSigns = [], markers = []) {
+  const byId = new Map(visibleSigns.map(s => [s.id, s]))
+  return markers.map(m => {
+    const effects = signCues(byId.get(m.id) || {})
+    return { number: m.number, id: m.id, label: m.label, drawn: effects.length > 0, effects: effects.map(c => EFFECT_TEXT[c]) }
+  })
 }

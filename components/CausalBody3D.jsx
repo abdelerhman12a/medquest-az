@@ -10,9 +10,12 @@
 import { Component, useEffect, useMemo } from 'react'
 import * as THREE from 'three'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { figureMarkerPosition, characterMarkerPosition, characterHeightScale } from '../src/engine/body.js'
+import {
+  figureMarkerPosition, characterMarkerPosition, characterHeightScale, decalPlan, posturePlan, PROCEDURAL_BUILT_IN,
+} from '../src/engine/body.js'
 import { buildFigure, disposeFigure, swapCharacter, applyBlink } from './body/buildBody.js'
 import { breatheCharacter, CHARACTER_HEIGHT, CHARACTER_FEET_Y } from './body/characterPose.js'
+import { buildDecals, applyCharacterPosture, shiverOffset, trunkAngle } from './body/visualEffects.js'
 
 const MARK = '#ffc24b'
 
@@ -48,6 +51,11 @@ function fullFrame(child) {
   return { targetY: 0, distance: child ? 5.3 : 8.2 }
 }
 
+// Camera for a character when a leg sign is showing: the whole figure, feet to crown.
+function fullCharacterFrame() {
+  return { targetY: 0, distance: 2.2 * CHARACTER_HEIGHT }
+}
+
 // Sets the camera aim and distance. Runs when the framing changes (the character arrives).
 function CameraFrame({ targetY, distance }) {
   const { camera } = useThree()
@@ -58,7 +66,7 @@ function CameraFrame({ targetY, distance }) {
   return null
 }
 
-function Figure({ markers, breathingPeriod, sex, child, cues, reduceMotion, character, heightScale }) {
+function Figure({ markers, breathingPeriod, sex, child, cues, reduceMotion, character, heightScale, severity }) {
   const cueKey = cues.join(',')
   const built = useMemo(() => {
     const shadowTexture = makeShadowTexture()
@@ -66,6 +74,11 @@ function Figure({ markers, breathingPeriod, sex, child, cues, reduceMotion, char
     return { ...buildFigure({ sex, child }, { shadowTexture, cues: list }), shadowTexture }
     // cueKey stands for cues: the figure is rebuilt only when the visible cues change.
   }, [sex, child, cueKey]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Decals for the visible signs. The procedural body already draws some of them with its own
+  // shapes, so those are skipped there; a character has none of those shapes and gets every decal.
+  const decalKey = JSON.stringify(decalPlan(cues.filter(c => character || !PROCEDURAL_BUILT_IN.includes(c)), severity))
+  const pose = useMemo(() => posturePlan(cues, severity), [cueKey, severity]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => () => {
     disposeFigure(built)
@@ -85,6 +98,16 @@ function Figure({ markers, breathingPeriod, sex, child, cues, reduceMotion, char
     return () => { restore(); holder.remove(character) }
   }, [built, character, heightScale])
 
+  // Paints the decals on the visible skin (or clothing) at the sign points. They sit in the figure
+  // root, so they move with it, and they are rebuilt only when the plan changes.
+  useEffect(() => {
+    const plan = JSON.parse(decalKey)
+    const pointAt = (x, y) => (character ? characterMarkerPosition(x, y, heightScale) : figureMarkerPosition(x, y, { sex, child }))
+    const parts = buildDecals(character || built.body, plan, pointAt)
+    built.root.add(parts.group)
+    return () => parts.dispose()
+  }, [built, character, heightScale, decalKey, sex, child])
+
   const placed = useMemo(
     () => markers.map(m => ({
       id: m.id,
@@ -93,26 +116,39 @@ function Figure({ markers, breathingPeriod, sex, child, cues, reduceMotion, char
     [markers, sex, child, character, heightScale],
   )
 
+  // Posture (arch, slump, shiver) is set every frame, also with reduced motion, so it never piles up.
   useFrame(state => {
-    if (reduceMotion) return
     const t = state.clock.getElapsedTime()
-    if (breathingPeriod) {
+    const period = reduceMotion ? null : breathingPeriod
+    if (period) {
       // Breathing lifts the chest and shoulders slightly; the head and legs stay still.
-      const s = Math.sin((2 * Math.PI * t) / breathingPeriod)
+      const s = Math.sin((2 * Math.PI * t) / period)
       built.chest.scale.set(1 + 0.012 * s, 1 + 0.025 * s, 1 + 0.018 * s)
     } else {
       built.chest.scale.set(1, 1, 1)
     }
-    // A loaded character breathes through its spine bones instead of the procedural chest.
-    if (character) breatheCharacter(character, t, breathingPeriod)
-    // Idle motion: slow head turn, a small weight shift through the trunk, arms that drift a little
-    // and regular blinks.
-    built.head.rotation.y = 0.05 * Math.sin(t * 0.5)
-    built.head.rotation.x = 0.02 * Math.sin(t * 0.37)
-    built.body.rotation.z = 0.008 * Math.sin(t * 0.23)
-    built.armL.rotation.x = 0.02 * Math.sin(t * 0.6)
-    built.armR.rotation.x = -0.02 * Math.sin(t * 0.6)
-    applyBlink(built, t)
+    // A loaded character breathes through its spine bones instead of the procedural chest. The
+    // arch and the head slump are added on top of that, bone by bone.
+    if (character) {
+      breatheCharacter(character, t, breathingPeriod)
+      applyCharacterPosture(character, pose)
+    }
+    built.upper.rotation.x = trunkAngle(pose)
+    built.root.position.x = reduceMotion ? 0 : shiverOffset(pose, t)
+    if (reduceMotion) {
+      built.head.rotation.set(0, 0, 0)
+      built.body.rotation.z = 0
+    } else {
+      // Idle motion: slow head turn, a small weight shift through the trunk, arms that drift a little
+      // and regular blinks.
+      built.head.rotation.y = 0.05 * Math.sin(t * 0.5)
+      built.head.rotation.x = 0.02 * Math.sin(t * 0.37)
+      built.body.rotation.z = 0.008 * Math.sin(t * 0.23)
+      built.armL.rotation.x = 0.02 * Math.sin(t * 0.6)
+      built.armR.rotation.x = -0.02 * Math.sin(t * 0.6)
+      applyBlink(built, t)
+    }
+    built.head.rotation.x += pose.slump
   })
 
   return (
@@ -129,9 +165,10 @@ function Figure({ markers, breathingPeriod, sex, child, cues, reduceMotion, char
   )
 }
 
-export function BodyCanvas({ markers, breathingPeriod, sex, child, cues = [], reduceMotion, character, heightScale = 1 }) {
-  // With a character the camera frames the face and upper body; without one, the whole body.
-  const frame = character ? upperFrame(heightScale) : fullFrame(child)
+export function BodyCanvas({ markers, breathingPeriod, sex, child, cues = [], reduceMotion, character, heightScale = 1, fullBody = false, severity = 0.5 }) {
+  // With a character the camera frames the face and upper body, or the whole body when a leg sign
+  // shows; without one, the whole body.
+  const frame = character ? (fullBody ? fullCharacterFrame() : upperFrame(heightScale)) : fullFrame(child)
   return (
     <Canvas
       shadows
@@ -176,6 +213,7 @@ export function BodyCanvas({ markers, breathingPeriod, sex, child, cues = [], re
         reduceMotion={reduceMotion}
         character={character}
         heightScale={heightScale}
+        severity={severity}
       />
     </Canvas>
   )
@@ -201,7 +239,7 @@ export class BodyErrorBoundary extends Component {
 
 // `character` is an optional three.js object the caller has already loaded (see swapCharacter).
 // This component loads nothing itself.
-export default function CausalBody3D({ markers, breathingPeriod, fallback, variant = {}, cues = [], reduceMotion = false, character = null }) {
+export default function CausalBody3D({ markers, breathingPeriod, fallback, variant = {}, cues = [], reduceMotion = false, character = null, fullBody = false, severity = 0.5 }) {
   const sex = variant.sex === 'female' ? 'female' : 'male'
   const child = Boolean(variant.child)
   const heightScale = Number.isFinite(variant.heightScale) ? variant.heightScale : characterHeightScale(variant, null)
@@ -217,6 +255,8 @@ export default function CausalBody3D({ markers, breathingPeriod, fallback, varia
           reduceMotion={reduceMotion}
           character={character}
           heightScale={heightScale}
+          fullBody={fullBody}
+          severity={severity}
         />
       </BodyErrorBoundary>
     </div>

@@ -6,7 +6,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { CAUSAL_CASES, CAUSAL_BY_ID } from '../src/cases/causal/index.js'
 import { createRun, step, rewind, activeSteps, actionById, compareWithPreferred, stateOf } from '../src/engine/run.js'
 import { bodySignState, revealHidden } from '../src/engine/signs.js'
-import { markerPlacements, breathingPeriodSeconds, webglAvailable, figureVariantFromText, figureAgeFromText, characterHeightScale, bodyCues } from '../src/engine/body.js'
+import { markerPlacements, breathingPeriodSeconds, webglAvailable, figureVariantFromText, figureAgeFromText, characterHeightScale, bodyCues, severityLevel, signLegend } from '../src/engine/body.js'
 import CausalBody3D from './CausalBody3D.jsx'
 import { useCharacter } from './body/loadCharacter.js'
 import { tintSkin } from './body/characterPose.js'
@@ -43,7 +43,7 @@ function BodyFigure({ markers }) {
 
 // Shows the 3D body when WebGL works, and the flat figure otherwise or on request.
 // The flat figure is always one tap away, and it is the fallback if 3D fails.
-function BodyView({ markers, breathingPeriod, variant, cues, reduceMotion }) {
+function BodyView({ markers, breathingPeriod, variant, cues, reduceMotion, severity, fullBody }) {
   const [view, setView] = useState('flat')
   const [webgl, setWebgl] = useState(false)
   useEffect(() => {
@@ -64,7 +64,7 @@ function BodyView({ markers, breathingPeriod, variant, cues, reduceMotion }) {
         <button className="opt small-opt" aria-pressed={view === 'flat'} onClick={() => setView('flat')}>Flat figure</button>
       </div>
       {view === '3d' && webgl
-        ? <CausalBody3D markers={markers} breathingPeriod={breathingPeriod} variant={variant} cues={cues} reduceMotion={reduceMotion} character={character} fallback={flat} />
+        ? <CausalBody3D markers={markers} breathingPeriod={breathingPeriod} variant={variant} cues={cues} reduceMotion={reduceMotion} character={character} fullBody={fullBody} severity={severity} fallback={flat} />
         : <div className="causal-figure-wrap">{flat}</div>}
     </div>
   )
@@ -97,6 +97,12 @@ export function CausalCase({ caseId, seed = 1 }) {
   const markers = useMemo(() => (body ? markerPlacements(body.visible) : []), [body])
   // Visual cues for the 3D body (pale, sweaty, spots...) come from the visible sign wording.
   const cues = useMemo(() => (body ? bodyCues(body.visible) : []), [body])
+  // How strong the visible signs look follows the run's illness value (0.5 when the case hides it).
+  const severity = useMemo(() => severityLevel(body ? body.illness : undefined), [body])
+  // Leg signs need the whole figure in view; otherwise the camera stays on the upper body.
+  const fullBody = Boolean(body && body.visible.some(s => s.region === 'leg'))
+  // Legend: each mark's sign name next to the effect it has on the body.
+  const legend = useMemo(() => (body ? signLegend(body.visible, markers) : []), [body, markers])
   // Reduced motion: no breathing animation in the 3D body (the rate is still shown as a number).
   const reduceMotion = typeof window !== 'undefined' && Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const breathingPeriod = !reduceMotion && body && body.vitals ? breathingPeriodSeconds(body.vitals.rr) : null
@@ -143,11 +149,24 @@ export function CausalCase({ caseId, seed = 1 }) {
       <div className="causal-grid">
         <section className="causal-panel" aria-labelledby="signs-h">
           <h2 id="signs-h">What you can see</h2>
-          <BodyView markers={markers} breathingPeriod={breathingPeriod} variant={variant} cues={cues} reduceMotion={reduceMotion} />
+          <BodyView markers={markers} breathingPeriod={breathingPeriod} variant={variant} cues={cues} reduceMotion={reduceMotion} severity={severity} fullBody={fullBody} />
           {body.visible.length === 0 && <p className="small">Nothing abnormal is visible yet.</p>}
           <ol className="causal-signs">
             {markers.map(m => <li key={m.id} value={m.number}><b>{m.label}.</b> {m.text}</li>)}
           </ol>
+          {legend.length > 0 && (
+            <div className="causal-legend-wrap">
+              <h3 className="small">How the body shows each sign</h3>
+              <ul className="causal-legend" aria-label="Legend: what each sign looks like on the body">
+                {legend.map(row => (
+                  <li key={row.id}>
+                    <b>{row.number}. {row.label}:</b>{' '}
+                    {row.drawn ? row.effects.join('; ') : 'listed only, not drawn on the body'}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           {body.notShownCount > 0 && <p className="small">{body.notShownCount} more finding(s) not shown yet. Examine or test to learn more.</p>}
           <h3 className="small">Vitals</h3>
           <VitalsRow vitals={body.vitals} />
