@@ -69,8 +69,8 @@ export const strepPharyngitis = parseCase({
       "text": "Child with flushed cheeks.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-15 (S. pyogenes infections, diagnosis, post-streptococcal diseases).",
-        "locator": "presentation, inspection finding 1: Child with flushed cheeks",
-        "grade": "not_sourced",
+        "locator": "presentation, inspection finding 1: Child with flushed cheeks - the textbook gives scarlet fever as an erythematous skin rash from erythrogenic toxin (p. 12); the flushed-cheek detail itself is not described in the book",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review"
       }
     },
