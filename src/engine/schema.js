@@ -63,6 +63,23 @@ export const Action = z.object({
   provenance: Provenance,
 }).strict()
 
+// A sign is a visible or examinable finding. It is shown only when its variable
+// reaches the threshold. Thresholds are presentation choices (paramStatus marks them),
+// not clinical numbers. This list is the single source for the body figure and the text.
+export const SIGN_REGION = z.enum(['face', 'neck', 'chest', 'abdomen', 'flank', 'arm', 'leg', 'back', 'skin', 'general'])
+export const Sign = z.object({
+  id: z.string().regex(/^[a-z][a-z0-9-]*$/),
+  label: z.string().min(1),
+  region: SIGN_REGION,
+  visibleWhen: z.object({
+    variable: z.string().min(1),
+    atLeast: z.number().min(0).max(1),
+    paramStatus: PARAM_STATUS,
+  }).strict(),
+  text: z.string().min(1),
+  provenance: Provenance,
+}).strict()
+
 // Each anchor set may be empty for a draft case: then no vitals are shown.
 export const VitalAnchors = z.object({
   recovered: z.record(z.string(), z.number()),
@@ -78,6 +95,7 @@ export const CaseFile = z.object({
   reviewStatus: REVIEW_STATUS,
   variables: z.array(Variable).min(1),
   vitals: VitalAnchors,
+  signs: z.array(Sign).default([]),
   actions: z.array(Action).min(1),
   preferredPath: z.array(z.string()).min(1),
   outcomes: z.object({ good: z.string().min(1), poor: z.string().min(1) }).strict(),
@@ -85,6 +103,12 @@ export const CaseFile = z.object({
 }).strict().superRefine((c, ctx) => {
   const varIds = new Set(c.variables.map(v => v.id))
   if (!varIds.has('illness')) ctx.addIssue({ code: 'custom', message: 'the case needs an "illness" variable that drives vitals' })
+  const signIds = new Set()
+  for (const s of c.signs) {
+    if (signIds.has(s.id)) ctx.addIssue({ code: 'custom', message: `duplicate sign ${s.id}` })
+    signIds.add(s.id)
+    if (!varIds.has(s.visibleWhen.variable)) ctx.addIssue({ code: 'custom', message: `sign ${s.id}: unknown variable ${s.visibleWhen.variable}` })
+  }
   const actionIds = new Set()
   const compIds = new Set()
   for (const a of c.actions) {
