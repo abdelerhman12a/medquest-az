@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
 import * as THREE from 'three'
 import { CHARACTER_HEIGHT, CHARACTER_FEET_Y, frameCharacter, prepareCharacter, armsDown, tintSkin, breatheCharacter } from '../components/body/characterPose.js'
+import { figureAgeFromText, characterHeightScale, characterMarkerPosition } from '../src/engine/body.js'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const repoFile = (p) => readFileSync(join(here, '..', p), 'utf8')
@@ -84,13 +85,14 @@ test('the procedural body and CausalBody3D never load the character file', () =>
 
 test('the case view wires the loader, the tint and the breathing in the right places', () => {
   const cases = repoFile('components/CausalCase.jsx')
-  assert.match(cases, /useCharacter\(webgl && !\(variant && variant\.child\), variant \? variant\.sex : 'male'\)/)
+  assert.match(cases, /useCharacter\(webgl, variant \? variant\.sex : 'male'\)/)
+  assert.doesNotMatch(cases, /variant\.child\)/, 'children are not kept on the procedural body')
   assert.match(cases, /tintSkin\(character, cues\)/)
   assert.match(cases, /character=\{character\}/)
   assert.match(repoFile('components/CausalBody3D.jsx'), /breatheCharacter\(character, t, breathingPeriod\)/)
 })
 
-test('the body loads a male or a female character, and never a child', () => {
+test('the body loads a male or a female character, children included', () => {
   const src = repoFile('components/body/characterSource.js')
   assert.match(src, /male: \{ url: '\/mixamo\/male\.glb'/)
   assert.match(src, /female: \{ url: '\/mixamo\/female\.glb'/)
@@ -135,4 +137,44 @@ test('the arms hang down from the T-pose, on every rig copy', () => {
       assert.ok(d.y < -0.9, side[0] + ' forearm points down, got ' + d.y)
     }
   }
+})
+
+test('children load the same character as adults, scaled by age', () => {
+  const cases = repoFile('components/CausalCase.jsx')
+  assert.match(cases, /heightScale: characterHeightScale\(base, figureAgeFromText\(caseFile\.vignette\)\)/)
+  const body = repoFile('components/CausalBody3D.jsx')
+  assert.match(body, /holder\.scale\.setScalar\(heightScale\)/)
+  assert.match(body, /swapCharacter\(built, holder\)/)
+})
+
+test('age in the vignette sets the height: a 9-year-old is about 0.68, adults are 1', () => {
+  assert.equal(figureAgeFromText('A 9-year-old boy has a sore throat.'), 9)
+  assert.equal(figureAgeFromText('Sore throat in a 15 year old girl'), 15)
+  assert.equal(figureAgeFromText('A 45-year-old man'), 45)
+  assert.equal(figureAgeFromText('No age given here'), null)
+  assert.ok(Math.abs(characterHeightScale({ child: true }, 9) - 0.68) < 0.01, '9-year-old')
+  assert.ok(Math.abs(characterHeightScale({ child: false }, 15) - 0.905) < 0.02, '15-year-old is a teen')
+  assert.equal(characterHeightScale({ child: false }, 45), 1, 'adult')
+  assert.equal(characterHeightScale({ child: true }, null), 0.68, 'child without an age')
+  assert.equal(characterHeightScale({ child: false }, null), 1, 'adult without an age')
+})
+
+test('a marker on a scaled character sits inside the scaled body, above the feet', () => {
+  const adult = characterMarkerPosition(100, 42, 1)
+  const child = characterMarkerPosition(100, 42, 0.68)
+  assert.ok(child.y > -1.9, 'above the feet line')
+  assert.ok(child.y < adult.y, 'lower on a child than on an adult')
+  assert.ok(Math.abs(child.z) < Math.abs(adult.z) + 1e-9, 'front depth scales with the body')
+})
+
+test('the sign markers are small so they do not cover the face', () => {
+  const body = repoFile('components/CausalBody3D.jsx')
+  assert.match(body, /sphereGeometry args=\{\[0\.03, /)
+  assert.doesNotMatch(body, /sphereGeometry args=\{\[0\.055/)
+})
+
+test('the camera frames the face and upper body when a character is shown', () => {
+  const body = repoFile('components/CausalBody3D.jsx')
+  assert.match(body, /targetY: CHARACTER_FEET_Y \+ 0\.78 \* H/)
+  assert.match(body, /distance: 1\.0 \* CHARACTER_HEIGHT/, 'same distance for children, so they look smaller')
 })

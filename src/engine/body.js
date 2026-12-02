@@ -83,6 +83,32 @@ export function figureVariantFromText(text) {
   return { sex: femaleCues > maleCues ? 'female' : 'male', child: Boolean(child) }
 }
 
+// Age in years from the vignette ("9-year-old", "6-month-old"), or null when the text gives none.
+export function figureAgeFromText(text) {
+  const t = String(text || '').toLowerCase()
+  const age = t.match(/(\d+)[\s-]*(year|yr|month)s?[\s-]*old/)
+  if (!age) return null
+  const n = Number(age[1])
+  return age[2] === 'month' ? n / 12 : n
+}
+
+// Height of the optional Mixamo character as a share of an adult, from the age in years (piecewise
+// linear). A 9-year-old is about 0.68, a 15-year-old about 0.9, an adult 1. A child with no age
+// given is 0.68. An adult, or a teen with no child flag, is 1 unless an age says otherwise.
+const CHARACTER_HEIGHT_BY_AGE = Object.freeze([[0, 0.42], [2, 0.5], [6, 0.6], [9, 0.68], [12, 0.8], [13, 0.88], [17, 0.93], [18, 1]])
+export function characterHeightScale(variant = {}, ageYears = null) {
+  if (!Number.isFinite(ageYears)) return variant.child ? 0.68 : 1
+  if (ageYears >= 18) return 1
+  const pts = CHARACTER_HEIGHT_BY_AGE
+  if (ageYears <= pts[0][0]) return pts[0][1]
+  for (let i = 1; i < pts.length; i++) {
+    const [a0, s0] = pts[i - 1]
+    const [a1, s1] = pts[i]
+    if (ageYears <= a1) return s0 + ((s1 - s0) * (ageYears - a0)) / (a1 - a0)
+  }
+  return 1
+}
+
 export function figureProportions(variant = {}) {
   const female = variant.sex === 'female'
   const child = Boolean(variant.child)
@@ -117,6 +143,16 @@ export function figureMarkerPosition(x, y, variant = {}) {
   const xBody = inHead ? adult.x * P.headScale : adult.x
   const frontZ = (inHead ? 0.2 * P.headScale : 0.2) * P.scale + 0.06
   return { x: xBody * P.scale, y: yBody * P.scale - P.centerY, z: frontZ }
+}
+
+// Where a flat-figure marker sits on the optional Mixamo character. The character is the adult
+// frame (feet at ADULT_BODY.feetY) scaled about the feet by heightScale, so a child's markers shrink
+// with the body. The marker floats in front of the chest and face.
+export function characterMarkerPosition(x, y, heightScale = 1) {
+  const adult = figurePointTo3D(x, y)
+  const s = heightScale
+  const feet = ADULT_BODY.feetY
+  return { x: adult.x * s, y: feet + (adult.y - feet) * s, z: 0.32 * s }
 }
 
 // Visible-sign cues for the 3D body. Each cue is a short visual change (paler skin, a flush,

@@ -1,16 +1,18 @@
 'use client'
 // Procedural body for the causal player. Built in code only (see ./body/buildBody.js): no model
-// files, no textures from disk, nothing from /public. Markers come from figureMarkerPosition(),
-// the same list the flat figure and the sign list use. Breathing speed comes from the case
+// files, no textures from disk, nothing from /public. When the caller passes a loaded character
+// (Remy or Shannon), it replaces the procedural body, scaled by age about its feet, and the camera
+// frames the face and upper body. Markers come from figureMarkerPosition() for the procedural body
+// and characterMarkerPosition() for a character; both follow the same flat-figure points. Breathing speed comes from the case
 // respiratory rate, and a gentle idle sway runs unless the member asked for reduced motion.
 // Sign cues (pale, flushed, sweaty, bluish, spots and so on) change the body; see bodyCues().
 // If WebGL fails, the error boundary shows the flat figure instead.
 import { Component, useEffect, useMemo } from 'react'
 import * as THREE from 'three'
-import { Canvas, useFrame } from '@react-three/fiber'
-import { figureMarkerPosition } from '../src/engine/body.js'
+import { Canvas, useFrame, useThree } from '@react-three/fiber'
+import { figureMarkerPosition, characterMarkerPosition, characterHeightScale } from '../src/engine/body.js'
 import { buildFigure, disposeFigure, swapCharacter, applyBlink } from './body/buildBody.js'
-import { breatheCharacter } from './body/characterPose.js'
+import { breatheCharacter, CHARACTER_HEIGHT, CHARACTER_FEET_Y } from './body/characterPose.js'
 
 const MARK = '#ffc24b'
 
@@ -33,7 +35,30 @@ function makeShadowTexture() {
   return tex
 }
 
-function Figure({ markers, breathingPeriod, sex, child, cues, reduceMotion, character }) {
+// Camera for the character: the face and upper body (waist up) fill the frame. The aim point sits
+// near the top of the (scaled) body. The distance is the adult distance for every character, so a
+// child (scaled down by age) looks smaller in the frame, as a child does next to an adult.
+function upperFrame(heightScale) {
+  const H = CHARACTER_HEIGHT * heightScale
+  return { targetY: CHARACTER_FEET_Y + 0.78 * H, distance: 1.0 * CHARACTER_HEIGHT }
+}
+
+// Camera for the procedural body: the whole figure in view, as before.
+function fullFrame(child) {
+  return { targetY: 0, distance: child ? 5.3 : 8.2 }
+}
+
+// Sets the camera aim and distance. Runs when the framing changes (the character arrives).
+function CameraFrame({ targetY, distance }) {
+  const { camera } = useThree()
+  useEffect(() => {
+    camera.position.set(0, targetY + 0.05, distance)
+    camera.lookAt(0, targetY, 0)
+  }, [camera, targetY, distance])
+  return null
+}
+
+function Figure({ markers, breathingPeriod, sex, child, cues, reduceMotion, character, heightScale }) {
   const cueKey = cues.join(',')
   const built = useMemo(() => {
     const shadowTexture = makeShadowTexture()
@@ -47,16 +72,25 @@ function Figure({ markers, breathingPeriod, sex, child, cues, reduceMotion, char
     if (built.shadowTexture) built.shadowTexture.dispose()
   }, [built])
 
-  // A character supplied by the caller replaces the procedural body; markers stay.
+  // A character supplied by the caller replaces the procedural body; markers stay. It is put in a
+  // holder scaled about the feet, so a child or teen keeps the feet on the floor.
   useEffect(() => {
     if (!character) return undefined
-    const restore = swapCharacter(built, character)
-    return restore
-  }, [built, character])
+    const holder = new THREE.Group()
+    holder.name = 'character-holder'
+    holder.scale.setScalar(heightScale)
+    holder.position.y = CHARACTER_FEET_Y * (1 - heightScale)
+    holder.add(character)
+    const restore = swapCharacter(built, holder)
+    return () => { restore(); holder.remove(character) }
+  }, [built, character, heightScale])
 
   const placed = useMemo(
-    () => markers.map(m => ({ id: m.id, p: figureMarkerPosition(m.x, m.y, { sex, child }) })),
-    [markers, sex, child],
+    () => markers.map(m => ({
+      id: m.id,
+      p: character ? characterMarkerPosition(m.x, m.y, heightScale) : figureMarkerPosition(m.x, m.y, { sex, child }),
+    })),
+    [markers, sex, child, character, heightScale],
   )
 
   useFrame(state => {
@@ -87,7 +121,7 @@ function Figure({ markers, breathingPeriod, sex, child, cues, reduceMotion, char
       {/* one marker per visible sign, placed in front of the body */}
       {placed.map(({ id, p }) => (
         <mesh key={id} position={[p.x, p.y, p.z]} name={`sign-${id}`} castShadow={false}>
-          <sphereGeometry args={[0.055, 16, 12]} />
+          <sphereGeometry args={[0.03, 14, 10]} />
           <meshStandardMaterial color={MARK} emissive={MARK} emissiveIntensity={0.6} />
         </mesh>
       ))}
@@ -95,13 +129,13 @@ function Figure({ markers, breathingPeriod, sex, child, cues, reduceMotion, char
   )
 }
 
-export function BodyCanvas({ markers, breathingPeriod, sex, child, cues = [], reduceMotion, character }) {
-  // A child is about 0.56 of adult height, so the camera comes closer to fill the same frame.
-  const distance = child ? 5.3 : 8.2
+export function BodyCanvas({ markers, breathingPeriod, sex, child, cues = [], reduceMotion, character, heightScale = 1 }) {
+  // With a character the camera frames the face and upper body; without one, the whole body.
+  const frame = character ? upperFrame(heightScale) : fullFrame(child)
   return (
     <Canvas
       shadows
-      camera={{ position: [0, 0.05, distance], fov: 30 }}
+      camera={{ position: [0, frame.targetY + 0.05, frame.distance], fov: 30 }}
       dpr={[1, 1.5]}
       gl={{ antialias: true, alpha: true, powerPreference: 'low-power' }}
       onCreated={({ gl }) => {
@@ -132,6 +166,7 @@ export function BodyCanvas({ markers, breathingPeriod, sex, child, cues = [], re
       />
       <directionalLight position={[-3, 1.5, 3]} intensity={0.55} color="#a8c8ff" />
       <directionalLight position={[0, 2.5, -4]} intensity={1.1} color="#7fe7ff" />
+      <CameraFrame targetY={frame.targetY} distance={frame.distance} />
       <Figure
         markers={markers}
         breathingPeriod={breathingPeriod}
@@ -140,6 +175,7 @@ export function BodyCanvas({ markers, breathingPeriod, sex, child, cues = [], re
         cues={cues}
         reduceMotion={reduceMotion}
         character={character}
+        heightScale={heightScale}
       />
     </Canvas>
   )
@@ -168,6 +204,7 @@ export class BodyErrorBoundary extends Component {
 export default function CausalBody3D({ markers, breathingPeriod, fallback, variant = {}, cues = [], reduceMotion = false, character = null }) {
   const sex = variant.sex === 'female' ? 'female' : 'male'
   const child = Boolean(variant.child)
+  const heightScale = Number.isFinite(variant.heightScale) ? variant.heightScale : characterHeightScale(variant, null)
   return (
     <div className="causal-body3d">
       <BodyErrorBoundary fallback={fallback}>
@@ -179,6 +216,7 @@ export default function CausalBody3D({ markers, breathingPeriod, fallback, varia
           cues={cues}
           reduceMotion={reduceMotion}
           character={character}
+          heightScale={heightScale}
         />
       </BodyErrorBoundary>
     </div>

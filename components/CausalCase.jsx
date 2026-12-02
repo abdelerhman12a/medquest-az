@@ -6,7 +6,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { CAUSAL_CASES, CAUSAL_BY_ID } from '../src/cases/causal/index.js'
 import { createRun, step, rewind, activeSteps, actionById, compareWithPreferred, stateOf } from '../src/engine/run.js'
 import { bodySignState, revealHidden } from '../src/engine/signs.js'
-import { markerPlacements, breathingPeriodSeconds, webglAvailable, figureVariantFromText, bodyCues } from '../src/engine/body.js'
+import { markerPlacements, breathingPeriodSeconds, webglAvailable, figureVariantFromText, figureAgeFromText, characterHeightScale, bodyCues } from '../src/engine/body.js'
 import CausalBody3D from './CausalBody3D.jsx'
 import { useCharacter } from './body/loadCharacter.js'
 import { tintSkin } from './body/characterPose.js'
@@ -52,8 +52,8 @@ function BodyView({ markers, breathingPeriod, variant, cues, reduceMotion }) {
     if (ok) setView('3d')
   }, [])
   // The optional Mixamo character loads here (the caller), never inside CausalBody3D. Null keeps the procedural body.
-  // Adults only: a child keeps the procedural body. The sex picks the male or female character.
-  const character = useCharacter(webgl && !(variant && variant.child), variant ? variant.sex : 'male')
+  // Children too: the character is scaled down by age (variant.heightScale). The sex picks Remy (male) or Shannon (female).
+  const character = useCharacter(webgl, variant ? variant.sex : 'male')
   const cueKey = cues.join(',')
   useEffect(() => { if (character) tintSkin(character, cues) }, [character, cueKey]) // eslint-disable-line react-hooks/exhaustive-deps
   const flat = <BodyFigure markers={markers} />
@@ -101,7 +101,11 @@ export function CausalCase({ caseId, seed = 1 }) {
   const reduceMotion = typeof window !== 'undefined' && Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const breathingPeriod = !reduceMotion && body && body.vitals ? breathingPeriodSeconds(body.vitals.rr) : null
   // Age and sex are not fields of the causal schema, so the figure reads them from the vignette.
-  const variant = useMemo(() => (caseFile ? figureVariantFromText(caseFile.vignette) : null), [caseFile])
+  const variant = useMemo(() => {
+    if (!caseFile) return null
+    const base = figureVariantFromText(caseFile.vignette)
+    return { ...base, heightScale: characterHeightScale(base, figureAgeFromText(caseFile.vignette)) }
+  }, [caseFile])
   const taken = useMemo(() => (run ? activeSteps(run) : []), [run])
   const verdict = useMemo(() => (run && finished ? compareWithPreferred(run) : null), [run, finished])
   const hidden = useMemo(() => (run && finished ? revealHidden(run) : null), [run, finished])
