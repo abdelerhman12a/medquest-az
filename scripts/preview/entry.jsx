@@ -57,12 +57,7 @@ function Preview() {
   else if (causal) page = <CausalCase key={causal[1]} caseId={causal[1]} />
   else if (sec) page = <SectionRoute key={sec[1]} sectionId={sec[1]} />
   else if (cas) page = <GameClient key={cas[1]} caseId={cas[1]} />
-  else page = (
-    <div className="page">
-      <p>This page is not part of the preview.</p>
-      <a href="/">Back to the case list</a>
-    </div>
-  )
+  else page = <HomePage />
   return (
     <>
       <div className="preview-banner" role="note">
