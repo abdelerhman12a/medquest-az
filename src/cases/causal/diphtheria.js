@@ -278,8 +278,8 @@ export const diphtheria = parseCase({
     {
       "id": "treatment-a",
       "phase": "treatment",
-      "label": "Give diphtheria antitoxin (DAT) immediately - 80,000 IU as a single dose for this child (bull neck, illness >=48 hours; DAT dose is NOT weight-based and is never repeated) - plus a 14-day macrolide (azithromycin 10-12 mg/kg daily, max 500 mg, or erythromycin), with anaphylaxis readiness (epinephrine, oxygen, airway kit), airway watch and ECG monitoring. Do not wait for laboratory confirmation and do not do routine DAT sensitivity testing.",
-      "result": "Correct: WHO Feb 2024 strongly recommends macrolides over penicillin and recommends AGAINST routine DAT sensitivity testing - prepare for anaphylaxis instead of delaying for a test dose. Take throat and nasal swabs (never cotton) before antibiotics without delaying them.",
+      "label": "Give diphtheria antitoxin (DAT) immediately, IV or IM, at the dose set by the clinician (the textbook gives no dose), with an antibiotic: penicillin or erythromycin. Get anaphylaxis readiness (epinephrine, corticosteroids and antihistamines), support the airway, and do not wait for laboratory confirmation.",
+      "result": "Correct: the textbook names antitoxin the cornerstone of treatment, given immediately without waiting for lab diagnosis, with penicillin or erythromycin and airway support (p. 36). It also lists a sensitivity test and anaphylaxis precautions before the dose (p. 36). The fixed dose, the choice of a macrolide over penicillin, the advice against routine sensitivity testing (WHO, Feb 2024) and ECG monitoring come from guidance outside this textbook; clinician to confirm.",
       "minutes": 60,
       "effects": [],
       "complications": [
@@ -310,7 +310,7 @@ export const diphtheria = parseCase({
         }
       ],
       "commits": true,
-      "debrief": "Death comes from airway obstruction, nerve paralysis (swallowing, speech) and myocarditis with heart failure - all toxin effects (p. 34).",
+      "debrief": "Death comes from airway obstruction, nerve paralysis (swallowing, speech) and myocarditis with heart failure - all toxin effects (p. 34). Antitoxin neutralizes the free toxin and is the cornerstone of treatment (p. 36).",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 32-36 (C. diphtheriae, diphtheria toxin, diagnosis and treatment).",
         "locator": "stage \"treatment\", option a",
@@ -415,7 +415,7 @@ export const diphtheria = parseCase({
     "treatment-a"
   ],
   "outcomes": {
-    "good": "Antitoxin (80,000 IU) given on clinical suspicion neutralized the circulating toxin. With a 14-day macrolide the membrane cleared over days, with serial ECG monitoring for myocarditis. Droplet precautions continued until antibiotics were complete and two consecutive cultures at least 24h apart were negative, contacts were traced and prophylaxed, and convalescent toxoid vaccination was given.",
+    "good": "Antitoxin (80,000 IU) given on clinical suspicion neutralized the circulating toxin. With penicillin or erythromycin (p. 36) the membrane cleared over days, with monitoring for myocarditis (p. 34). Contacts were traced and vaccination with toxoid was given (p. 33); isolation rules and contact prophylaxis timings come from guidance outside this textbook; clinician to confirm.",
     "poor": "Without antitoxin the toxin fixed to tissues: progressive myocarditis and neuropathy, and the extending pseudomembrane obstructed the airway."
   },
   "pearls": [
