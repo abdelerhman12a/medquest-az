@@ -2,11 +2,12 @@
 // Causal-format case player. Every visible finding comes from bodySignState(run);
 // the vitals, the body figure and the sign list all read the same state.
 // Hidden variables are shown only after the player finishes and asks for the debrief.
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { CAUSAL_CASES, CAUSAL_BY_ID } from '../src/cases/causal/index.js'
 import { createRun, step, rewind, activeSteps, actionById, compareWithPreferred, stateOf } from '../src/engine/run.js'
 import { bodySignState, revealHidden } from '../src/engine/signs.js'
-import { anchorFor } from '../src/engine/regions.js'
+import { markerPlacements, breathingPeriodSeconds, webglAvailable } from '../src/engine/body.js'
+import CausalBody3D from './CausalBody3D.jsx'
 
 const PHASES = [
   { id: 'history', label: 'History' },
@@ -18,25 +19,47 @@ const PHASES = [
 const VITAL_LABELS = { hr: ['Heart rate', 'bpm'], bpSys: ['Systolic BP', 'mmHg'], bpDia: ['Diastolic BP', 'mmHg'], rr: ['Resp. rate', '/min'], temp: ['Temperature', 'C'], spo2: ['SpO2', '%'] }
 
 // Flat body figure in the same 200 x 420 space as the region anchors. Primitives only.
-function BodyFigure({ visible }) {
+// Markers come from markerPlacements(), so every visible sign gets its own dot.
+function BodyFigure({ markers }) {
   return (
-    <svg viewBox="0 0 200 420" role="img" aria-label="Body figure showing where the visible signs are" className="causal-figure">
+    <svg viewBox="0 0 200 420" role="img" aria-label={markers.length ? `Body figure with ${markers.length} visible sign marker(s)` : 'Body figure, nothing abnormal visible yet'} className="causal-figure">
       <circle cx="100" cy="42" r="24" fill="#1b2c52" stroke="#3a5288" />
       <rect x="62" y="72" width="76" height="130" rx="18" fill="#1b2c52" stroke="#3a5288" />
       <rect x="24" y="76" width="30" height="130" rx="14" fill="#1b2c52" stroke="#3a5288" />
       <rect x="146" y="76" width="30" height="130" rx="14" fill="#1b2c52" stroke="#3a5288" />
       <rect x="66" y="200" width="30" height="200" rx="12" fill="#1b2c52" stroke="#3a5288" />
       <rect x="104" y="200" width="30" height="200" rx="12" fill="#1b2c52" stroke="#3a5288" />
-      {visible.map((s, i) => {
-        const p = anchorFor(s.region)
-        return (
-          <g key={s.id}>
-            <circle cx={p.x} cy={p.y} r="9" fill="#ffc24b" stroke="#06122b" strokeWidth="2" />
-            <text x={p.x} y={p.y + 4} textAnchor="middle" fontSize="12" fontWeight="700" fill="#06122b">{i + 1}</text>
-          </g>
-        )
-      })}
+      {markers.map(m => (
+        <g key={m.id}>
+          <circle cx={m.x} cy={m.y} r="9" fill="#ffc24b" stroke="#06122b" strokeWidth="2" />
+          <text x={m.x} y={m.y + 4} textAnchor="middle" fontSize="12" fontWeight="700" fill="#06122b">{m.number}</text>
+        </g>
+      ))}
     </svg>
+  )
+}
+
+// Shows the 3D body when WebGL works, and the flat figure otherwise or on request.
+// The flat figure is always one tap away, and it is the fallback if 3D fails.
+function BodyView({ markers, breathingPeriod }) {
+  const [view, setView] = useState('flat')
+  const [webgl, setWebgl] = useState(false)
+  useEffect(() => {
+    const ok = webglAvailable()
+    setWebgl(ok)
+    if (ok) setView('3d')
+  }, [])
+  const flat = <BodyFigure markers={markers} />
+  return (
+    <div>
+      <div className="causal-view-toggle" role="group" aria-label="Body view">
+        {webgl && <button className="opt small-opt" aria-pressed={view === '3d'} onClick={() => setView('3d')}>3D body</button>}
+        <button className="opt small-opt" aria-pressed={view === 'flat'} onClick={() => setView('flat')}>Flat figure</button>
+      </div>
+      {view === '3d' && webgl
+        ? <CausalBody3D markers={markers} breathingPeriod={breathingPeriod} fallback={flat} />
+        : <div className="causal-figure-wrap">{flat}</div>}
+    </div>
   )
 }
 
@@ -64,6 +87,8 @@ export function CausalCase({ caseId, seed = 1 }) {
   const [finished, setFinished] = useState(false)
 
   const body = useMemo(() => (run ? bodySignState(run) : null), [run])
+  const markers = useMemo(() => (body ? markerPlacements(body.visible) : []), [body])
+  const breathingPeriod = body && body.vitals ? breathingPeriodSeconds(body.vitals.rr) : null
   const taken = useMemo(() => (run ? activeSteps(run) : []), [run])
   const verdict = useMemo(() => (run && finished ? compareWithPreferred(run) : null), [run, finished])
   const hidden = useMemo(() => (run && finished ? revealHidden(run) : null), [run, finished])
@@ -101,12 +126,10 @@ export function CausalCase({ caseId, seed = 1 }) {
       <div className="causal-grid">
         <section className="causal-panel" aria-labelledby="signs-h">
           <h2 id="signs-h">What you can see</h2>
-          <div className="causal-figure-wrap">
-            <BodyFigure visible={body.visible} />
-          </div>
+          <BodyView markers={markers} breathingPeriod={breathingPeriod} />
           {body.visible.length === 0 && <p className="small">Nothing abnormal is visible yet.</p>}
           <ol className="causal-signs">
-            {body.visible.map(s => <li key={s.id}><b>{s.label}.</b> {s.text}</li>)}
+            {markers.map(m => <li key={m.id} value={m.number}><b>{m.label}.</b> {m.text}</li>)}
           </ol>
           {body.notShownCount > 0 && <p className="small">{body.notShownCount} more finding(s) not shown yet. Examine or test to learn more.</p>}
           <h3 className="small">Vitals</h3>
