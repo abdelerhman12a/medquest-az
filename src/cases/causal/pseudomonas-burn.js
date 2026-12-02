@@ -88,7 +88,7 @@ export const pseudomonasBurn = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 87-89 (P. aeruginosa characters, diseases, lab diagnosis, resistance).",
         "locator": "presentation, inspection finding 2: Flushed with spiking fever",
-        "grade": "textbook_pointer",
+        "grade": "not_sourced",
         "reviewStatus": "needs_clinician_review",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12550937/"
       }
@@ -260,8 +260,8 @@ export const pseudomonasBurn = parseCase({
     {
       "id": "treatment-a",
       "phase": "treatment",
-      "label": "Stabilize him and start empiric intravenous antipseudomonal therapy NOW, guided by the burn unit antibiogram (e.g. cefepime, piperacillin-tazobactam, ceftazidime or meropenem, plus vancomycin if MRSA risk is high), with urgent surgical excision/debridement of infected eschar - then de-escalate once susceptibility results return.",
-      "result": "Correct: in febrile, tachycardic burn-wound sepsis, waiting for susceptibility results can be lethal. Take blood cultures and a deep wound tissue biopsy (surface swabs over-detect colonization), start empiric therapy, excise infected eschar, and tailor by AST.",
+      "label": "Stabilize him and start intravenous antipseudomonal therapy, combined in serious infection (an anti-pseudomonal beta-lactam such as piperacillin plus an aminoglycoside such as gentamicin, p. 89), guided by susceptibility testing, which the textbook says is needed because P. aeruginosa resists many antibiotics (p. 89). Surgical excision of infected eschar is for the surgeon (the textbook does not cover burn surgery).",
+      "result": "Correct: the textbook says P. aeruginosa resists many antibiotics, so susceptibility testing is needed, and combined anti-pseudomonal treatment is usually indicated in serious infections (p. 89). The named drug list, the urgent start before results, blood cultures, tissue biopsy versus swabs, and eschar excision come from clinical guidance outside this textbook; clinician to confirm.",
       "minutes": 60,
       "effects": [],
       "complications": [
@@ -403,6 +403,6 @@ export const pseudomonasBurn = parseCase({
   "pearls": [
     "Green exopigment + grape-like odor + burn wound = Pseudomonas (p. 87).",
     "Non-fermenter: pale colonies on MacConkey, red/red TSI, oxidase positive (p. 87).",
-    "Never delay empiric IV antipseudomonal therapy awaiting susceptibility testing in burn-wound sepsis - start antibiogram-guided empiric therapy, excise infected eschar, then de-escalate by AST. Do not give prophylactic systemic antibiotics to uninfected burns."
+    "P. aeruginosa resists many antibiotics, so susceptibility testing is needed; combined anti-pseudomonal treatment is usually indicated in serious infections, e.g. a beta-lactam plus gentamicin (p. 89). Empiric timing, drug choice and the rule on prophylaxis for uninfected burns are outside this textbook; clinician to confirm."
   ]
 })
