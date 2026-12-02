@@ -8,6 +8,20 @@ export const tetanus = parseCase({
   "vignette": "A 35-year-old farmer stepped on a rusty nail in the field 8 days ago and never sought care. He now cannot open his mouth fully, his back arches in painful spasms when the curtain light touches his face, and his reflexes are strikingly exaggerated. Vaccination status unknown.",
   "organism": "Clostridium tetani",
   "reviewStatus": "needs_clinician_review",
+  "references": [
+    {
+      "org": "CDC",
+      "title": "Clinical Care of Tetanus",
+      "year": 2024,
+      "url": "https://www.cdc.gov/tetanus/hcp/clinical-guidance/index.html"
+    },
+    {
+      "org": "CDC",
+      "title": "Wound Management to Prevent Tetanus",
+      "year": 2025,
+      "url": "https://www.cdc.gov/tetanus/hcp/clinical-guidance/index.html"
+    }
+  ],
   "variables": [
     {
       "id": "illness",
@@ -56,7 +70,7 @@ export const tetanus = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 44-47 (C. tetani, tetanospasmin, clinical tetanus, treatment and prevention).",
         "locator": "presentation, inspection finding 1: Jaw clenched in a fixed, drawn-back grin",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.cdc.gov/tetanus/hcp/clinical-guidance/index.html"
       }
@@ -74,7 +88,7 @@ export const tetanus = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 44-47 (C. tetani, tetanospasmin, clinical tetanus, treatment and prevention).",
         "locator": "presentation, inspection finding 2: Back arches in painful spasms",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.cdc.gov/tetanus/hcp/clinical-guidance/index.html"
       }
@@ -92,7 +106,7 @@ export const tetanus = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 44-47 (C. tetani, tetanospasmin, clinical tetanus, treatment and prevention).",
         "locator": "presentation, inspection finding 3: Sweating during the spasms",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.cdc.gov/tetanus/hcp/clinical-guidance/index.html"
       }
@@ -112,7 +126,7 @@ export const tetanus = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 44-47 (C. tetani, tetanospasmin, clinical tetanus, treatment and prevention).",
         "locator": "stage \"assessment\", option a",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.cdc.gov/tetanus/hcp/clinical-guidance/index.html"
       }
@@ -130,7 +144,7 @@ export const tetanus = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 44-47 (C. tetani, tetanospasmin, clinical tetanus, treatment and prevention).",
         "locator": "stage \"assessment\", option b",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.cdc.gov/tetanus/hcp/clinical-guidance/index.html"
       }
@@ -148,7 +162,7 @@ export const tetanus = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 44-47 (C. tetani, tetanospasmin, clinical tetanus, treatment and prevention).",
         "locator": "stage \"assessment\", option c",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.cdc.gov/tetanus/hcp/clinical-guidance/index.html"
       }
@@ -166,7 +180,7 @@ export const tetanus = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 44-47 (C. tetani, tetanospasmin, clinical tetanus, treatment and prevention).",
         "locator": "stage \"investigations\", option a",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.cdc.gov/tetanus/hcp/clinical-guidance/index.html"
       }
@@ -184,7 +198,7 @@ export const tetanus = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 44-47 (C. tetani, tetanospasmin, clinical tetanus, treatment and prevention).",
         "locator": "stage \"investigations\", option b",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.cdc.gov/tetanus/hcp/clinical-guidance/index.html"
       }
@@ -202,7 +216,7 @@ export const tetanus = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 44-47 (C. tetani, tetanospasmin, clinical tetanus, treatment and prevention).",
         "locator": "stage \"investigations\", option c",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.cdc.gov/tetanus/hcp/clinical-guidance/index.html"
       }
@@ -220,7 +234,7 @@ export const tetanus = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 44-47 (C. tetani, tetanospasmin, clinical tetanus, treatment and prevention).",
         "locator": "stage \"diagnosis\", option a",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.cdc.gov/tetanus/hcp/clinical-guidance/index.html"
       }
@@ -238,7 +252,7 @@ export const tetanus = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 44-47 (C. tetani, tetanospasmin, clinical tetanus, treatment and prevention).",
         "locator": "stage \"diagnosis\", option b",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.cdc.gov/tetanus/hcp/clinical-guidance/index.html"
       }
@@ -256,7 +270,7 @@ export const tetanus = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 44-47 (C. tetani, tetanospasmin, clinical tetanus, treatment and prevention).",
         "locator": "stage \"diagnosis\", option c",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.cdc.gov/tetanus/hcp/clinical-guidance/index.html"
       }
@@ -289,7 +303,7 @@ export const tetanus = parseCase({
           "provenance": {
             "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 44-47 (C. tetani, tetanospasmin, clinical tetanus, treatment and prevention).",
             "locator": "stage \"treatment\", option a",
-            "grade": "guideline",
+            "grade": "textbook_pointer",
             "reviewStatus": "needs_clinician_review",
             "url": "https://www.cdc.gov/tetanus/hcp/clinical-guidance/index.html"
           }
@@ -300,7 +314,7 @@ export const tetanus = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 44-47 (C. tetani, tetanospasmin, clinical tetanus, treatment and prevention).",
         "locator": "stage \"treatment\", option a",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.cdc.gov/tetanus/hcp/clinical-guidance/index.html"
       }
@@ -333,7 +347,7 @@ export const tetanus = parseCase({
           "provenance": {
             "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 44-47 (C. tetani, tetanospasmin, clinical tetanus, treatment and prevention).",
             "locator": "stage \"treatment\", option b",
-            "grade": "guideline",
+            "grade": "textbook_pointer",
             "reviewStatus": "needs_clinician_review",
             "url": "https://www.cdc.gov/tetanus/hcp/clinical-guidance/index.html"
           }
@@ -344,7 +358,7 @@ export const tetanus = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 44-47 (C. tetani, tetanospasmin, clinical tetanus, treatment and prevention).",
         "locator": "stage \"treatment\", option b",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.cdc.gov/tetanus/hcp/clinical-guidance/index.html"
       }
@@ -377,7 +391,7 @@ export const tetanus = parseCase({
           "provenance": {
             "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 44-47 (C. tetani, tetanospasmin, clinical tetanus, treatment and prevention).",
             "locator": "stage \"treatment\", option c",
-            "grade": "guideline",
+            "grade": "textbook_pointer",
             "reviewStatus": "needs_clinician_review",
             "url": "https://www.cdc.gov/tetanus/hcp/clinical-guidance/index.html"
           }
@@ -388,7 +402,7 @@ export const tetanus = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 44-47 (C. tetani, tetanospasmin, clinical tetanus, treatment and prevention).",
         "locator": "stage \"treatment\", option c",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.cdc.gov/tetanus/hcp/clinical-guidance/index.html"
       }

@@ -8,6 +8,20 @@ export const upecPyelonephritis = parseCase({
   "vignette": "A 22-year-old woman presents with 2 days of severe burning urination, urinary frequency and urgency, now with high fever, rigors and marked right costovertebral angle tenderness.",
   "organism": "Uropathogenic Escherichia coli (UPEC)",
   "reviewStatus": "needs_clinician_review",
+  "references": [
+    {
+      "org": "IDSA",
+      "title": "Guidelines on Management and Treatment of Complicated Urinary Tract Infections",
+      "year": 2025,
+      "url": "https://www.idsociety.org/practice-guideline/complicated-urinary-tract-infections/"
+    },
+    {
+      "org": "IDSA",
+      "title": "Guidance on the Treatment of Antimicrobial-Resistant Gram-Negative Infections",
+      "year": 2024,
+      "url": "https://www.idsociety.org/practice-guideline/amr-guidance/"
+    }
+  ],
   "variables": [
     {
       "id": "illness",
@@ -56,7 +70,7 @@ export const upecPyelonephritis = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 56-60 (E. coli characters, UTI, lab diagnosis, treatment).",
         "locator": "presentation, inspection finding 1: Shivering with rigors",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.idsociety.org/practice-guideline/complicated-urinary-tract-infections/"
       }
@@ -74,7 +88,7 @@ export const upecPyelonephritis = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 56-60 (E. coli characters, UTI, lab diagnosis, treatment).",
         "locator": "presentation, inspection finding 2: Guarding her right flank with her hand",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.idsociety.org/practice-guideline/complicated-urinary-tract-infections/"
       }
@@ -92,7 +106,7 @@ export const upecPyelonephritis = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 56-60 (E. coli characters, UTI, lab diagnosis, treatment).",
         "locator": "presentation, inspection finding 3: Flushed and feverish",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.idsociety.org/practice-guideline/complicated-urinary-tract-infections/"
       }
@@ -112,7 +126,7 @@ export const upecPyelonephritis = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 56-60 (E. coli characters, UTI, lab diagnosis, treatment).",
         "locator": "stage \"assessment\", option a",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.idsociety.org/practice-guideline/complicated-urinary-tract-infections/"
       }
@@ -130,7 +144,7 @@ export const upecPyelonephritis = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 56-60 (E. coli characters, UTI, lab diagnosis, treatment).",
         "locator": "stage \"assessment\", option b",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.idsociety.org/practice-guideline/complicated-urinary-tract-infections/"
       }
@@ -148,7 +162,7 @@ export const upecPyelonephritis = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 56-60 (E. coli characters, UTI, lab diagnosis, treatment).",
         "locator": "stage \"assessment\", option c",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.idsociety.org/practice-guideline/complicated-urinary-tract-infections/"
       }
@@ -166,7 +180,7 @@ export const upecPyelonephritis = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 56-60 (E. coli characters, UTI, lab diagnosis, treatment).",
         "locator": "stage \"investigations\", option a",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.idsociety.org/practice-guideline/complicated-urinary-tract-infections/"
       }
@@ -184,7 +198,7 @@ export const upecPyelonephritis = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 56-60 (E. coli characters, UTI, lab diagnosis, treatment).",
         "locator": "stage \"investigations\", option b",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.idsociety.org/practice-guideline/complicated-urinary-tract-infections/"
       }
@@ -202,7 +216,7 @@ export const upecPyelonephritis = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 56-60 (E. coli characters, UTI, lab diagnosis, treatment).",
         "locator": "stage \"investigations\", option c",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.idsociety.org/practice-guideline/complicated-urinary-tract-infections/"
       }
@@ -220,7 +234,7 @@ export const upecPyelonephritis = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 56-60 (E. coli characters, UTI, lab diagnosis, treatment).",
         "locator": "stage \"diagnosis\", option a",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.idsociety.org/practice-guideline/complicated-urinary-tract-infections/"
       }
@@ -238,7 +252,7 @@ export const upecPyelonephritis = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 56-60 (E. coli characters, UTI, lab diagnosis, treatment).",
         "locator": "stage \"diagnosis\", option b",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.idsociety.org/practice-guideline/complicated-urinary-tract-infections/"
       }
@@ -256,7 +270,7 @@ export const upecPyelonephritis = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 56-60 (E. coli characters, UTI, lab diagnosis, treatment).",
         "locator": "stage \"diagnosis\", option c",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.idsociety.org/practice-guideline/complicated-urinary-tract-infections/"
       }
@@ -289,7 +303,7 @@ export const upecPyelonephritis = parseCase({
           "provenance": {
             "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 56-60 (E. coli characters, UTI, lab diagnosis, treatment).",
             "locator": "stage \"treatment\", option a",
-            "grade": "guideline",
+            "grade": "textbook_pointer",
             "reviewStatus": "needs_clinician_review",
             "url": "https://www.idsociety.org/practice-guideline/complicated-urinary-tract-infections/"
           }
@@ -300,7 +314,7 @@ export const upecPyelonephritis = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 56-60 (E. coli characters, UTI, lab diagnosis, treatment).",
         "locator": "stage \"treatment\", option a",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.idsociety.org/practice-guideline/complicated-urinary-tract-infections/"
       }
@@ -318,7 +332,7 @@ export const upecPyelonephritis = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 56-60 (E. coli characters, UTI, lab diagnosis, treatment).",
         "locator": "stage \"treatment\", option b",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.idsociety.org/practice-guideline/complicated-urinary-tract-infections/"
       }
@@ -336,7 +350,7 @@ export const upecPyelonephritis = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 56-60 (E. coli characters, UTI, lab diagnosis, treatment).",
         "locator": "stage \"treatment\", option c",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.idsociety.org/practice-guideline/complicated-urinary-tract-infections/"
       }

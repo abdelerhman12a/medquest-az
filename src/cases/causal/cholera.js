@@ -8,6 +8,20 @@ export const cholera = parseCase({
   "vignette": "In a crowded displacement camp after flooding, a man is carried in after hours of abrupt vomiting and massive watery diarrhea resembling rice water with flecks of mucus. His eyes are sunken, his skin tents, and you cannot feel his radial pulse.",
   "organism": "Vibrio cholerae O1",
   "reviewStatus": "needs_clinician_review",
+  "references": [
+    {
+      "org": "GTFCC / WHO",
+      "title": "Cholera Outbreak Response Field Manual",
+      "year": 2024,
+      "url": "https://www.who.int/news-room/fact-sheets/detail/cholera"
+    },
+    {
+      "org": "GTFCC",
+      "title": "Technical Note on the Use of Antibiotics for Cholera",
+      "year": 2022,
+      "url": "https://www.gtfcc.org/"
+    }
+  ],
   "variables": [
     {
       "id": "illness",
@@ -56,7 +70,7 @@ export const cholera = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 76-81 (Vibrios, V. cholerae, cholera toxin, diagnosis, treatment).",
         "locator": "presentation, inspection finding 1: Sunken eyes with dark shadows",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.who.int/news-room/fact-sheets/detail/cholera"
       }
@@ -74,7 +88,7 @@ export const cholera = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 76-81 (Vibrios, V. cholerae, cholera toxin, diagnosis, treatment).",
         "locator": "presentation, inspection finding 2: Pinched skin on the forearm stays tented (poor turgor)",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.who.int/news-room/fact-sheets/detail/cholera"
       }
@@ -92,7 +106,7 @@ export const cholera = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 76-81 (Vibrios, V. cholerae, cholera toxin, diagnosis, treatment).",
         "locator": "presentation, inspection finding 3: Pale, ashen skin",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.who.int/news-room/fact-sheets/detail/cholera"
       }
@@ -112,7 +126,7 @@ export const cholera = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 76-81 (Vibrios, V. cholerae, cholera toxin, diagnosis, treatment).",
         "locator": "stage \"assessment\", option a",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.who.int/news-room/fact-sheets/detail/cholera"
       }
@@ -130,7 +144,7 @@ export const cholera = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 76-81 (Vibrios, V. cholerae, cholera toxin, diagnosis, treatment).",
         "locator": "stage \"assessment\", option b",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.who.int/news-room/fact-sheets/detail/cholera"
       }
@@ -148,7 +162,7 @@ export const cholera = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 76-81 (Vibrios, V. cholerae, cholera toxin, diagnosis, treatment).",
         "locator": "stage \"assessment\", option c",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.who.int/news-room/fact-sheets/detail/cholera"
       }
@@ -166,7 +180,7 @@ export const cholera = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 76-81 (Vibrios, V. cholerae, cholera toxin, diagnosis, treatment).",
         "locator": "stage \"investigations\", option a",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.who.int/news-room/fact-sheets/detail/cholera"
       }
@@ -184,7 +198,7 @@ export const cholera = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 76-81 (Vibrios, V. cholerae, cholera toxin, diagnosis, treatment).",
         "locator": "stage \"investigations\", option b",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.who.int/news-room/fact-sheets/detail/cholera"
       }
@@ -202,7 +216,7 @@ export const cholera = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 76-81 (Vibrios, V. cholerae, cholera toxin, diagnosis, treatment).",
         "locator": "stage \"investigations\", option c",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.who.int/news-room/fact-sheets/detail/cholera"
       }
@@ -220,7 +234,7 @@ export const cholera = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 76-81 (Vibrios, V. cholerae, cholera toxin, diagnosis, treatment).",
         "locator": "stage \"diagnosis\", option a",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.who.int/news-room/fact-sheets/detail/cholera"
       }
@@ -238,7 +252,7 @@ export const cholera = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 76-81 (Vibrios, V. cholerae, cholera toxin, diagnosis, treatment).",
         "locator": "stage \"diagnosis\", option b",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.who.int/news-room/fact-sheets/detail/cholera"
       }
@@ -256,7 +270,7 @@ export const cholera = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 76-81 (Vibrios, V. cholerae, cholera toxin, diagnosis, treatment).",
         "locator": "stage \"diagnosis\", option c",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.who.int/news-room/fact-sheets/detail/cholera"
       }
@@ -289,7 +303,7 @@ export const cholera = parseCase({
           "provenance": {
             "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 76-81 (Vibrios, V. cholerae, cholera toxin, diagnosis, treatment).",
             "locator": "stage \"treatment\", option a",
-            "grade": "guideline",
+            "grade": "textbook_pointer",
             "reviewStatus": "needs_clinician_review",
             "url": "https://www.who.int/news-room/fact-sheets/detail/cholera"
           }
@@ -300,7 +314,7 @@ export const cholera = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 76-81 (Vibrios, V. cholerae, cholera toxin, diagnosis, treatment).",
         "locator": "stage \"treatment\", option a",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.who.int/news-room/fact-sheets/detail/cholera"
       }
@@ -333,7 +347,7 @@ export const cholera = parseCase({
           "provenance": {
             "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 76-81 (Vibrios, V. cholerae, cholera toxin, diagnosis, treatment).",
             "locator": "stage \"treatment\", option b",
-            "grade": "guideline",
+            "grade": "textbook_pointer",
             "reviewStatus": "needs_clinician_review",
             "url": "https://www.who.int/news-room/fact-sheets/detail/cholera"
           }
@@ -344,7 +358,7 @@ export const cholera = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 76-81 (Vibrios, V. cholerae, cholera toxin, diagnosis, treatment).",
         "locator": "stage \"treatment\", option b",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.who.int/news-room/fact-sheets/detail/cholera"
       }
@@ -377,7 +391,7 @@ export const cholera = parseCase({
           "provenance": {
             "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 76-81 (Vibrios, V. cholerae, cholera toxin, diagnosis, treatment).",
             "locator": "stage \"treatment\", option c",
-            "grade": "guideline",
+            "grade": "textbook_pointer",
             "reviewStatus": "needs_clinician_review",
             "url": "https://www.who.int/news-room/fact-sheets/detail/cholera"
           }
@@ -388,7 +402,7 @@ export const cholera = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 76-81 (Vibrios, V. cholerae, cholera toxin, diagnosis, treatment).",
         "locator": "stage \"treatment\", option c",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.who.int/news-room/fact-sheets/detail/cholera"
       }

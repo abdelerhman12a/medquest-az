@@ -8,6 +8,26 @@ export const meningococcemia = parseCase({
   "vignette": "An 18-year-old university student living in a crowded dormitory is rushed in with sudden severe headache, photophobia, projectile vomiting and high fever. His neck is rigid. While you examine him, a purpuric rash begins to appear on his legs.",
   "organism": "Neisseria meningitidis",
   "reviewStatus": "needs_clinician_review",
+  "references": [
+    {
+      "org": "WHO",
+      "title": "Guidelines on Meningitis Diagnosis, Treatment and Care",
+      "year": 2025,
+      "url": "https://www.who.int/publications/i/item/9789240108042"
+    },
+    {
+      "org": "NICE",
+      "title": "NG240 Meningitis (bacterial) and meningococcal disease",
+      "year": 2024,
+      "url": "https://www.nice.org.uk/guidance/ng240"
+    },
+    {
+      "org": "CDC",
+      "title": "Selection of Antibiotics as Prophylaxis for Close Contacts of Patients with Meningococcal Disease",
+      "year": 2024,
+      "url": "https://www.cdc.gov/mmwr/volumes/73/wr/mm7305a2.htm"
+    }
+  ],
   "variables": [
     {
       "id": "illness",
@@ -56,7 +76,7 @@ export const meningococcemia = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 26-30 (N. meningitidis, cerebrospinal meningitis, lab diagnosis, emergency treatment).",
         "locator": "presentation, inspection finding 1: Dusky, mottled skin",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.who.int/publications/i/item/9789240108042"
       }
@@ -74,7 +94,7 @@ export const meningococcemia = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 26-30 (N. meningitidis, cerebrospinal meningitis, lab diagnosis, emergency treatment).",
         "locator": "presentation, inspection finding 2: Dark purplish-red spots and patches (purpuric rash) spreading over the legs",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.who.int/publications/i/item/9789240108042"
       }
@@ -94,7 +114,7 @@ export const meningococcemia = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 26-30 (N. meningitidis, cerebrospinal meningitis, lab diagnosis, emergency treatment).",
         "locator": "stage \"assessment\", option a",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.who.int/publications/i/item/9789240108042"
       }
@@ -112,7 +132,7 @@ export const meningococcemia = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 26-30 (N. meningitidis, cerebrospinal meningitis, lab diagnosis, emergency treatment).",
         "locator": "stage \"assessment\", option b",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.who.int/publications/i/item/9789240108042"
       }
@@ -130,7 +150,7 @@ export const meningococcemia = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 26-30 (N. meningitidis, cerebrospinal meningitis, lab diagnosis, emergency treatment).",
         "locator": "stage \"assessment\", option c",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.who.int/publications/i/item/9789240108042"
       }
@@ -148,7 +168,7 @@ export const meningococcemia = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 26-30 (N. meningitidis, cerebrospinal meningitis, lab diagnosis, emergency treatment).",
         "locator": "stage \"investigations\", option a",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.who.int/publications/i/item/9789240108042"
       }
@@ -166,7 +186,7 @@ export const meningococcemia = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 26-30 (N. meningitidis, cerebrospinal meningitis, lab diagnosis, emergency treatment).",
         "locator": "stage \"investigations\", option b",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.who.int/publications/i/item/9789240108042"
       }
@@ -184,7 +204,7 @@ export const meningococcemia = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 26-30 (N. meningitidis, cerebrospinal meningitis, lab diagnosis, emergency treatment).",
         "locator": "stage \"investigations\", option c",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.who.int/publications/i/item/9789240108042"
       }
@@ -202,7 +222,7 @@ export const meningococcemia = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 26-30 (N. meningitidis, cerebrospinal meningitis, lab diagnosis, emergency treatment).",
         "locator": "stage \"diagnosis\", option a",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.who.int/publications/i/item/9789240108042"
       }
@@ -220,7 +240,7 @@ export const meningococcemia = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 26-30 (N. meningitidis, cerebrospinal meningitis, lab diagnosis, emergency treatment).",
         "locator": "stage \"diagnosis\", option b",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.who.int/publications/i/item/9789240108042"
       }
@@ -238,7 +258,7 @@ export const meningococcemia = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 26-30 (N. meningitidis, cerebrospinal meningitis, lab diagnosis, emergency treatment).",
         "locator": "stage \"diagnosis\", option c",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.who.int/publications/i/item/9789240108042"
       }
@@ -271,7 +291,7 @@ export const meningococcemia = parseCase({
           "provenance": {
             "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 26-30 (N. meningitidis, cerebrospinal meningitis, lab diagnosis, emergency treatment).",
             "locator": "stage \"treatment\", option a",
-            "grade": "guideline",
+            "grade": "textbook_pointer",
             "reviewStatus": "needs_clinician_review",
             "url": "https://www.who.int/publications/i/item/9789240108042"
           }
@@ -282,7 +302,7 @@ export const meningococcemia = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 26-30 (N. meningitidis, cerebrospinal meningitis, lab diagnosis, emergency treatment).",
         "locator": "stage \"treatment\", option a",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.who.int/publications/i/item/9789240108042"
       }
@@ -315,7 +335,7 @@ export const meningococcemia = parseCase({
           "provenance": {
             "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 26-30 (N. meningitidis, cerebrospinal meningitis, lab diagnosis, emergency treatment).",
             "locator": "stage \"treatment\", option b",
-            "grade": "guideline",
+            "grade": "textbook_pointer",
             "reviewStatus": "needs_clinician_review",
             "url": "https://www.who.int/publications/i/item/9789240108042"
           }
@@ -326,7 +346,7 @@ export const meningococcemia = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 26-30 (N. meningitidis, cerebrospinal meningitis, lab diagnosis, emergency treatment).",
         "locator": "stage \"treatment\", option b",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.who.int/publications/i/item/9789240108042"
       }
@@ -359,7 +379,7 @@ export const meningococcemia = parseCase({
           "provenance": {
             "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 26-30 (N. meningitidis, cerebrospinal meningitis, lab diagnosis, emergency treatment).",
             "locator": "stage \"treatment\", option c",
-            "grade": "guideline",
+            "grade": "textbook_pointer",
             "reviewStatus": "needs_clinician_review",
             "url": "https://www.who.int/publications/i/item/9789240108042"
           }
@@ -370,7 +390,7 @@ export const meningococcemia = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 26-30 (N. meningitidis, cerebrospinal meningitis, lab diagnosis, emergency treatment).",
         "locator": "stage \"treatment\", option c",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.who.int/publications/i/item/9789240108042"
       }

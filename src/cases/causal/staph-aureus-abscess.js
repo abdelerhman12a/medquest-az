@@ -8,6 +8,20 @@ export const staphAureusAbscess = parseCase({
   "vignette": "A 24-year-old man presents with a painful, red, fluctuant swelling on his forearm that has grown over 4 days, now with fever and chills. He is a known carrier with nasal colonization and had a similar abscess last year treated at another hospital with antibiotics that \"did not fully work\".",
   "organism": "Staphylococcus aureus",
   "reviewStatus": "needs_clinician_review",
+  "references": [
+    {
+      "org": "IDSA",
+      "title": "Practice Guidelines for Skin and Soft Tissue Infections",
+      "year": 2014,
+      "url": "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/"
+    },
+    {
+      "org": "NEJM",
+      "title": "Trimethoprim-Sulfamethoxazole versus Placebo for Uncomplicated Skin Abscess (Talan)",
+      "year": 2016,
+      "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa1507476"
+    }
+  ],
   "variables": [
     {
       "id": "illness",
@@ -56,7 +70,7 @@ export const staphAureusAbscess = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 3-6 (S. aureus diseases, diagnosis, MRSA).",
         "locator": "presentation, inspection finding 1: Red, hot, fluctuant swelling on the left forearm with a pointing pus head",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/"
       }
@@ -74,7 +88,7 @@ export const staphAureusAbscess = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 3-6 (S. aureus diseases, diagnosis, MRSA).",
         "locator": "presentation, inspection finding 2: Flushed, feverish face",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/"
       }
@@ -94,7 +108,7 @@ export const staphAureusAbscess = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 3-6 (S. aureus diseases, diagnosis, MRSA).",
         "locator": "stage \"assessment\", option a",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/"
       }
@@ -112,7 +126,7 @@ export const staphAureusAbscess = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 3-6 (S. aureus diseases, diagnosis, MRSA).",
         "locator": "stage \"assessment\", option b",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/"
       }
@@ -130,7 +144,7 @@ export const staphAureusAbscess = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 3-6 (S. aureus diseases, diagnosis, MRSA).",
         "locator": "stage \"assessment\", option c",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/"
       }
@@ -148,7 +162,7 @@ export const staphAureusAbscess = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 3-6 (S. aureus diseases, diagnosis, MRSA).",
         "locator": "stage \"investigations\", option a",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/"
       }
@@ -166,7 +180,7 @@ export const staphAureusAbscess = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 3-6 (S. aureus diseases, diagnosis, MRSA).",
         "locator": "stage \"investigations\", option b",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/"
       }
@@ -184,7 +198,7 @@ export const staphAureusAbscess = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 3-6 (S. aureus diseases, diagnosis, MRSA).",
         "locator": "stage \"investigations\", option c",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/"
       }
@@ -202,7 +216,7 @@ export const staphAureusAbscess = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 3-6 (S. aureus diseases, diagnosis, MRSA).",
         "locator": "stage \"diagnosis\", option a",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/"
       }
@@ -220,7 +234,7 @@ export const staphAureusAbscess = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 3-6 (S. aureus diseases, diagnosis, MRSA).",
         "locator": "stage \"diagnosis\", option b",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/"
       }
@@ -238,7 +252,7 @@ export const staphAureusAbscess = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 3-6 (S. aureus diseases, diagnosis, MRSA).",
         "locator": "stage \"diagnosis\", option c",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/"
       }
@@ -271,7 +285,7 @@ export const staphAureusAbscess = parseCase({
           "provenance": {
             "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 3-6 (S. aureus diseases, diagnosis, MRSA).",
             "locator": "stage \"treatment\", option a",
-            "grade": "guideline",
+            "grade": "textbook_pointer",
             "reviewStatus": "needs_clinician_review",
             "url": "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/"
           }
@@ -282,7 +296,7 @@ export const staphAureusAbscess = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 3-6 (S. aureus diseases, diagnosis, MRSA).",
         "locator": "stage \"treatment\", option a",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/"
       }
@@ -300,7 +314,7 @@ export const staphAureusAbscess = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 3-6 (S. aureus diseases, diagnosis, MRSA).",
         "locator": "stage \"treatment\", option b",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/"
       }
@@ -318,7 +332,7 @@ export const staphAureusAbscess = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 3-6 (S. aureus diseases, diagnosis, MRSA).",
         "locator": "stage \"treatment\", option c",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/"
       }

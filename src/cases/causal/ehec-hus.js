@@ -15,6 +15,20 @@ export const ehecHus = parseCase({
   vignette: 'A 4-year-old boy develops crampy abdominal pain and watery diarrhea 3 days after eating undercooked ground beef at a family barbecue. Over 48 hours the stools become grossly bloody. He has no high fever, is drinking poorly, and his mother notes he has passed little urine today.',
   organism: 'Enterohemorrhagic Escherichia coli (EHEC) O157:H7',
   reviewStatus: 'needs_clinician_review',
+  references: [
+    {
+      "org": "IDSA",
+      "title": "Infectious Diarrhea Guidelines",
+      "year": 2017,
+      "url": "https://www.idsociety.org/practice-guideline/infectious-diarrhea/"
+    },
+    {
+      "org": "CDC",
+      "title": "Shiga Toxin-Producing E. coli - Clinical Guidance",
+      "year": 2024,
+      "url": "https://www.cdc.gov/ecoli/hcp/guidance/"
+    }
+  ],
   variables: [
     { id: 'illness', label: 'Illness severity (drives vitals)', initial: 0.5, hidden: false },
     { id: 'kidneyRisk', label: 'Kidney injury risk', initial: 0, hidden: true },

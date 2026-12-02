@@ -8,6 +8,20 @@ export const typhoid = parseCase({
   "vignette": "A 19-year-old student returns from a village trip with 6 days of fever climbing higher each evening, headache, malaise, a tender abdomen and constipation. His pulse is slower than expected for the fever. The spleen is palpable, and faint rose-colored spots appear on his abdomen.",
   "organism": "Salmonella enterica serovar Typhi",
   "reviewStatus": "needs_clinician_review",
+  "references": [
+    {
+      "org": "WHO",
+      "title": "AWaRe Antibiotic Book",
+      "year": 2022,
+      "url": "https://www.who.int/publications/i/item/9789240062382"
+    },
+    {
+      "org": "CDC",
+      "title": "Typhoid and Paratyphoid Fever - Yellow Book / HAN 00439 (XDR Typhi)",
+      "year": 2024,
+      "url": "https://www.cdc.gov/typhoid-fever/index.html"
+    }
+  ],
   "variables": [
     {
       "id": "illness",
@@ -56,7 +70,7 @@ export const typhoid = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-67 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
         "locator": "presentation, inspection finding 1: Faint rose-colored spots (rose spots) on the trunk / abdomen - the classic site",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.who.int/publications/i/item/9789240062382"
       }
@@ -76,7 +90,7 @@ export const typhoid = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-67 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
         "locator": "stage \"assessment\", option a",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.who.int/publications/i/item/9789240062382"
       }
@@ -94,7 +108,7 @@ export const typhoid = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-67 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
         "locator": "stage \"assessment\", option b",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.who.int/publications/i/item/9789240062382"
       }
@@ -112,7 +126,7 @@ export const typhoid = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-67 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
         "locator": "stage \"assessment\", option c",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.who.int/publications/i/item/9789240062382"
       }
@@ -130,7 +144,7 @@ export const typhoid = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-67 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
         "locator": "stage \"investigations\", option a",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.who.int/publications/i/item/9789240062382"
       }
@@ -148,7 +162,7 @@ export const typhoid = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-67 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
         "locator": "stage \"investigations\", option b",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.who.int/publications/i/item/9789240062382"
       }
@@ -166,7 +180,7 @@ export const typhoid = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-67 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
         "locator": "stage \"investigations\", option c",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.who.int/publications/i/item/9789240062382"
       }
@@ -184,7 +198,7 @@ export const typhoid = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-67 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
         "locator": "stage \"diagnosis\", option a",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.who.int/publications/i/item/9789240062382"
       }
@@ -202,7 +216,7 @@ export const typhoid = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-67 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
         "locator": "stage \"diagnosis\", option b",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.who.int/publications/i/item/9789240062382"
       }
@@ -220,7 +234,7 @@ export const typhoid = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-67 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
         "locator": "stage \"diagnosis\", option c",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.who.int/publications/i/item/9789240062382"
       }
@@ -253,7 +267,7 @@ export const typhoid = parseCase({
           "provenance": {
             "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-67 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
             "locator": "stage \"treatment\", option a",
-            "grade": "guideline",
+            "grade": "textbook_pointer",
             "reviewStatus": "needs_clinician_review",
             "url": "https://www.who.int/publications/i/item/9789240062382"
           }
@@ -264,7 +278,7 @@ export const typhoid = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-67 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
         "locator": "stage \"treatment\", option a",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.who.int/publications/i/item/9789240062382"
       }
@@ -297,7 +311,7 @@ export const typhoid = parseCase({
           "provenance": {
             "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-67 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
             "locator": "stage \"treatment\", option b",
-            "grade": "guideline",
+            "grade": "textbook_pointer",
             "reviewStatus": "needs_clinician_review",
             "url": "https://www.who.int/publications/i/item/9789240062382"
           }
@@ -308,7 +322,7 @@ export const typhoid = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-67 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
         "locator": "stage \"treatment\", option b",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.who.int/publications/i/item/9789240062382"
       }
@@ -341,7 +355,7 @@ export const typhoid = parseCase({
           "provenance": {
             "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-67 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
             "locator": "stage \"treatment\", option c",
-            "grade": "guideline",
+            "grade": "textbook_pointer",
             "reviewStatus": "needs_clinician_review",
             "url": "https://www.who.int/publications/i/item/9789240062382"
           }
@@ -352,7 +366,7 @@ export const typhoid = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 62-67 (Salmonella, enteric fever, lab diagnosis by week, Widal test, treatment).",
         "locator": "stage \"treatment\", option c",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.who.int/publications/i/item/9789240062382"
       }
