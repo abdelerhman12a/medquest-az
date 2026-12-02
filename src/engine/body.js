@@ -135,24 +135,40 @@ export function figureProportions(variant = {}) {
 
 // Where a flat-figure marker sits on the procedural body for a given variant. The marker
 // follows the same anatomy: below the chin it scales with the body, above it with the head.
-export function figureMarkerPosition(x, y, variant = {}) {
+export function figureMarkerPosition(x, y, variant = {}, seated = false) {
   const adult = figurePointTo3D(x, y)
   const P = figureProportions(variant)
   const inHead = adult.y > ADULT_BODY.chinY
   const yBody = inHead ? ADULT_BODY.chinY + (adult.y - ADULT_BODY.chinY) * P.headScale : adult.y
   const xBody = inHead ? adult.x * P.headScale : adult.x
   const frontZ = (inHead ? 0.2 * P.headScale : 0.2) * P.scale + 0.06
-  return { x: xBody * P.scale, y: yBody * P.scale - P.centerY, z: frontZ }
+  const drop = seated ? proceduralSeatDrop(variant) : 0
+  return { x: xBody * P.scale, y: yBody * P.scale - P.centerY + drop, z: frontZ }
+}
+
+// Seated on the exam couch: the top of the couch and the height of the hip joint (scene units, feet at
+// ADULT_BODY.feetY). The figure is lowered so its hip joint sits at SEAT_HIP_Y, just above the couch.
+export const SEAT_TOP_Y = -0.6
+export const SEAT_HIP_Y = -0.46
+// Procedural hip joint, in the body's own frame (before the scale and the centring).
+const PROC_HIP_Y = 0.03
+
+// How far the procedural body moves down when seated (scene units). Child and adult differ, because the
+// child's hip is at another height before seating.
+export function proceduralSeatDrop(variant = {}) {
+  const P = figureProportions(variant)
+  const hipNow = PROC_HIP_Y * P.scale - P.centerY
+  return SEAT_HIP_Y - hipNow
 }
 
 // Where a flat-figure marker sits on the optional Mixamo character. The character is the adult
 // frame (feet at ADULT_BODY.feetY) scaled about the feet by heightScale, so a child's markers shrink
-// with the body. The marker floats in front of the chest and face.
-export function characterMarkerPosition(x, y, heightScale = 1) {
+// with the body. The marker floats in front of the chest and face. dy moves it down when seated.
+export function characterMarkerPosition(x, y, heightScale = 1, dy = 0, dz = 0) {
   const adult = figurePointTo3D(x, y)
   const s = heightScale
   const feet = ADULT_BODY.feetY
-  return { x: adult.x * s, y: feet + (adult.y - feet) * s, z: 0.32 * s }
+  return { x: adult.x * s, y: feet + (adult.y - feet) * s + dy, z: 0.32 * s + dz }
 }
 
 // Visible-sign cues for the 3D body. Each cue is a short visual change (paler skin, a flush,

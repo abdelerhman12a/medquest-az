@@ -43,7 +43,10 @@ function BodyFigure({ markers }) {
 
 // Shows the 3D body when WebGL works, and the flat figure otherwise or on request.
 // The flat figure is always one tap away, and it is the fallback if 3D fails.
-function BodyView({ markers, breathingPeriod, variant, cues, reduceMotion, severity, fullBody }) {
+// Signs in these regions put the 3D figure on the exam couch (seated). Leg signs keep it standing.
+const SEATED_REGIONS = ['chest', 'abdomen', 'neck']
+
+function BodyView({ markers, breathingPeriod, variant, cues, reduceMotion, severity, fullBody, seated }) {
   const [view, setView] = useState('flat')
   const [webgl, setWebgl] = useState(false)
   useEffect(() => {
@@ -52,11 +55,11 @@ function BodyView({ markers, breathingPeriod, variant, cues, reduceMotion, sever
     if (ok) setView('3d')
   }, [])
   // The optional Mixamo character loads here (the caller), never inside CausalBody3D. Null keeps the procedural body.
-  // Children too: the character is scaled down by age (variant.heightScale). The sex picks Remy (male) or Shannon (female).
-  // The member can switch to the other character. The name is shown only when a character file really loaded.
+  // Children too: the character is scaled down by age (variant.heightScale). Remy is the default for every case:
+  // on screen the female model (Shannon) still reads as male (audit/round-4.md), so the member switches to her by hand.
+  // The name is shown only when a character file really loaded.
   const [swapped, setSwapped] = useState(false)
-  const sexNow = (variant ? variant.sex : 'male') === 'female' ? 'female' : 'male'
-  const sexShown = swapped ? (sexNow === 'male' ? 'female' : 'male') : sexNow
+  const sexShown = swapped ? 'female' : 'male'
   const character = useCharacter(webgl, sexShown)
   const characterName = sexShown === 'female' ? 'Shannon' : 'Remy'
   const otherName = sexShown === 'female' ? 'Remy' : 'Shannon'
@@ -76,7 +79,7 @@ function BodyView({ markers, breathingPeriod, variant, cues, reduceMotion, sever
         </div>
       )}
       {view === '3d' && webgl
-        ? <CausalBody3D markers={markers} breathingPeriod={breathingPeriod} variant={variant} cues={cues} reduceMotion={reduceMotion} character={character} fullBody={fullBody} severity={severity} fallback={flat} />
+        ? <CausalBody3D markers={markers} breathingPeriod={breathingPeriod} variant={variant} cues={cues} reduceMotion={reduceMotion} character={character} fullBody={fullBody} seated={seated} severity={severity} fallback={flat} />
         : <div className="causal-figure-wrap">{flat}</div>}
     </div>
   )
@@ -113,6 +116,8 @@ export function CausalCase({ caseId, seed = 1 }) {
   const severity = useMemo(() => severityLevel(body ? body.illness : undefined), [body])
   // Leg signs need the whole figure in view; otherwise the camera stays on the upper body.
   const fullBody = Boolean(body && body.visible.some(s => s.region === 'leg'))
+  // Chest, belly and throat or neck signs: the figure sits on the exam couch, unless a leg sign needs it standing.
+  const seated = Boolean(body && !fullBody && body.visible.some(s => SEATED_REGIONS.includes(s.region)))
   // Legend: each mark's sign name next to the effect it has on the body.
   const legend = useMemo(() => (body ? signLegend(body.visible, markers) : []), [body, markers])
   // Reduced motion: no breathing animation in the 3D body (the rate is still shown as a number).
@@ -161,7 +166,7 @@ export function CausalCase({ caseId, seed = 1 }) {
       <div className="causal-grid">
         <section className="causal-panel" aria-labelledby="signs-h">
           <h2 id="signs-h">What you can see</h2>
-          <BodyView markers={markers} breathingPeriod={breathingPeriod} variant={variant} cues={cues} reduceMotion={reduceMotion} severity={severity} fullBody={fullBody} />
+          <BodyView markers={markers} breathingPeriod={breathingPeriod} variant={variant} cues={cues} reduceMotion={reduceMotion} severity={severity} fullBody={fullBody} seated={seated} />
           {body.visible.length === 0 && <p className="small">Nothing abnormal is visible yet.</p>}
           <ol className="causal-signs">
             {markers.map(m => <li key={m.id} value={m.number}><b>{m.label}.</b> {m.text}</li>)}

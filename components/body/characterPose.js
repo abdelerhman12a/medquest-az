@@ -3,6 +3,7 @@
 // The procedural body in buildBody.js stays the fallback.
 import * as THREE from 'three'
 import { skinColorFor } from './buildBody.js'
+import { SEAT_HIP_Y } from '../../src/engine/body.js'
 
 // Same frame as buildFigure(): feet at y = -1.9, crown near +1.9, centred on the origin.
 export const CHARACTER_HEIGHT = 3.8
@@ -13,6 +14,7 @@ export const CHARACTER_FEET_Y = -1.9
 const SKIN_MESH = /Body\d*$/i
 const SPINE_BONE = /Spine[12]$/
 const HEAD_BONE = /Head$/
+const LEG_BONE = /^(Left|Right)(UpLeg|Leg|Foot)$/
 const BREATH_AXIS = new THREE.Vector3(1, 0, 0)
 const BREATH_ANGLE = 0.02
 
@@ -90,6 +92,14 @@ export function prepareCharacter(object3d) {
   const armBones = []
   object3d.traverse(o => { if (o.isBone && /^(Left|Right)(Fore)?Arm$/.test(boneKey(o))) armBones.push({ bone: o, base: o.quaternion.clone() }) })
   object3d.userData.armBones = armBones
+  // The leg bones as they stand now. poseCharacterLegs() starts from these, so a seated pose never piles up.
+  const legBones = []
+  object3d.traverse(o => { if (o.isBone && LEG_BONE.test(boneKey(o))) legBones.push({ bone: o, base: o.quaternion.clone() }) })
+  object3d.userData.legBones = legBones
+  // Height of the hip joint above the feet line (scene units, character frame). Seating lowers the
+  // figure so this joint sits at the top of the exam couch.
+  const upLeg = legBones.find(b => boneKey(b.bone) === 'LeftUpLeg')
+  object3d.userData.hipHeight = upLeg ? upLeg.bone.getWorldPosition(new THREE.Vector3()).y : 0.06
   object3d.userData.skinMaterials = skinMaterials
   object3d.userData.spineBones = spineBones
   object3d.userData.headBones = headBones
@@ -121,4 +131,64 @@ export function breatheCharacter(object3d, t, periodS) {
     const tilt = new THREE.Quaternion().setFromAxisAngle(BREATH_AXIS, BREATH_ANGLE * s)
     bone.quaternion.copy(base).multiply(tilt)
   }
+}
+
+// Seated on the exam couch: each thigh turns forward (horizontal), each shin hangs straight down
+// and each foot points forward. Works in world space, like armsDown(), and starts from the bones'
+// standing pose (the stored base), so a change never piles up. Copies of the rig are all posed.
+// seated false puts the legs back. Returns the object.
+export function poseCharacterLegs(object3d, seated) {
+  const bones = object3d && object3d.userData && object3d.userData.legBones
+  if (!bones || !bones.length) return object3d
+  for (const { bone, base } of bones) bone.quaternion.copy(base)
+  object3d.updateMatrixWorld(true)
+  if (!seated) return object3d
+  const all = []
+  object3d.traverse(o => { if (o.isBone) all.push(o) })
+  const aim = (bone, child, target) => {
+    bone.updateMatrixWorld(true)
+    const v = child.getWorldPosition(new THREE.Vector3()).sub(bone.getWorldPosition(new THREE.Vector3())).normalize()
+    const worldQ = bone.getWorldQuaternion(new THREE.Quaternion())
+    const newWorldQ = new THREE.Quaternion().setFromUnitVectors(v, target.clone().normalize()).multiply(worldQ)
+    const parentQ = bone.parent.getWorldQuaternion(new THREE.Quaternion())
+    bone.quaternion.copy(parentQ.invert().multiply(newWorldQ))
+    bone.updateMatrixWorld(true)
+  }
+  for (const side of ['Left', 'Right']) {
+    for (const up of all.filter(b => boneKey(b) === side + 'UpLeg' && b.parent)) {
+      let knee = null
+      let foot = null
+      up.traverse(o => {
+        if (!o.isBone || o === up) return
+        if (!knee && boneKey(o) === side + 'Leg') knee = o
+        else if (!foot && boneKey(o) === side + 'Foot') foot = o
+      })
+      if (!knee || !foot) continue
+      // Thigh: forward, a little outward. The side comes from where the knee sits.
+      const outward = side === 'Left' ? 0.08 : -0.08
+      aim(up, knee, new THREE.Vector3(outward, 0, 1))
+      // Shin: straight down.
+      aim(knee, foot, new THREE.Vector3(0, -1, 0))
+      // Foot: toes forward and a little down.
+      const toe = foot.children.find(c => c.isBone) || null
+      if (toe) aim(foot, toe, new THREE.Vector3(0, -0.35, 1))
+    }
+  }
+  return object3d
+}
+
+// The height the figure is lowered by when seated on the couch, in the holder frame: the holder
+// is scaled by heightScale about the feet, so the hip joint moves to SEAT_HIP_Y.
+export function seatedHolderY(character, heightScale) {
+  const hip = (character && character.userData && character.userData.hipHeight) || 0.06
+  return SEAT_HIP_Y - heightScale * hip
+}
+
+// The Mixamo knee sits at this depth in the figure's own frame. The value is set by eye for the seated
+// pose; the procedural body uses its own SEATED_THIGH (0.86) in buildBody.js, since each rig has its own knee.
+// The holder is scaled about the origin, so a child's knee would sit back at KNEE_Z * heightScale and hide
+// behind the couch front. Moving the holder back by KNEE_Z * (1 - heightScale) keeps every knee at KNEE_Z.
+export const SEAT_KNEE_Z = 0.82
+export function seatedHolderZ(heightScale) {
+  return SEAT_KNEE_Z * (1 - heightScale)
 }

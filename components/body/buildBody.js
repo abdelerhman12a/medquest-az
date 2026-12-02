@@ -8,7 +8,7 @@
 // spots, sunken eyes, neck nodes, bull neck) through the `cues` option; see bodyCues() in
 // src/engine/body.js. swapCharacter() lets a character loaded by the caller replace the body.
 import * as THREE from 'three'
-import { figureProportions, ADULT_BODY } from '../../src/engine/body.js'
+import { figureProportions, ADULT_BODY, proceduralSeatDrop, SEAT_TOP_Y } from '../../src/engine/body.js'
 
 export const PALETTE = Object.freeze({
   skin: '#d6a27f',
@@ -232,6 +232,7 @@ function materials(P, cues, skinTex) {
     gown: std(PALETTE.gown, 0.85),
     trousers: std(PALETTE.trousers, 0.85),
     shoe: std(PALETTE.shoe, 0.45),
+    couch: std('#c9d3dc', 0.8),
     sclera: eyeSclera,
     iris,
     pupil: std(PALETTE.pupil, 0.2),
@@ -275,6 +276,37 @@ function gownFront(y, P) {
     if (y >= a.y && y <= b.y) return a.rz + ((y - a.y) / (b.y - a.y)) * (b.rz - a.rz) + 0.02
   }
   return rings[0].rz + 0.02
+}
+
+// Seated legs, in the body's frame before the drop: the hip joint, the thigh length and where the knee sits.
+const PROC_HIP_JOINT = 0.03
+const SEATED_THIGH = 0.86
+const SEATED_KNEE_Z = SEATED_THIGH
+
+function seatedShinRings(side) {
+  const cx = side * HIP_X
+  const cz = SEATED_KNEE_Z
+  return [
+    { y: PROC_HIP_JOINT, rx: 0.13, rz: 0.13, cx, cz },
+    { y: -0.2, rx: 0.125, rz: 0.125, cx, cz },
+    { y: -0.45, rx: 0.105, rz: 0.105, cx, cz },
+    { y: -0.62, rx: 0.1, rz: 0.1, cx, cz },
+    { y: -0.74, rx: 0.08, rz: 0.08, cx, cz },
+  ]
+}
+
+// The exam couch the seated figure sits on: a plain box from the floor line to SEAT_TOP_Y, behind the
+// hips to just in front of the knees.
+function couch(m, P) {
+  const top = SEAT_TOP_Y
+  const bottom = ADULT_BODY.feetY
+  const depth = 1.2
+  const frontZ = 0.72
+  const geo = new THREE.BoxGeometry(1.9, top - bottom, depth)
+  const c = mesh(geo, m.couch, 'couch')
+  c.position.set(0, (top + bottom) / 2, frontZ - depth / 2)
+  c.receiveShadow = true
+  return c
 }
 
 function legRings(side, P) {
@@ -469,23 +501,47 @@ export function buildFigure(variant = {}, extras = {}) {
   const root = new THREE.Group()
   root.name = 'figure'
 
+  // Seated: the body is lowered so the hip joint sits on the couch (see proceduralSeatDrop).
+  const seated = Boolean(extras.seated)
   const body = new THREE.Group()
   body.name = 'procedural-body'
   body.scale.setScalar(P.scale)
-  body.position.y = -P.centerY
+  body.position.y = -P.centerY + (seated ? proceduralSeatDrop(variant) : 0)
   root.add(body)
+  if (seated) root.add(couch(m, P))
 
   // Lower body: trousers from the hips down, shoes and ankles. Stays still.
   const pelvis = torsoRings(P).filter(r => r.y <= 0.06)
   body.add(mesh(ringLoft(pelvis), m.trousers, 'pelvis'))
   for (const side of [-1, 1]) {
     const name = side < 0 ? 'leg-l' : 'leg-r'
+    const tag = side < 0 ? 'l' : 'r'
+    if (seated) {
+      // Thigh forward along the couch, shin down over its front edge, shoe pointing forward.
+      const thighGeo = new THREE.CylinderGeometry(0.16, 0.165, SEATED_THIGH, 24)
+      thighGeo.rotateX(Math.PI / 2)
+      const thigh = mesh(thighGeo, m.trousers, `${name}-thigh`)
+      thigh.position.set(side * HIP_X, PROC_HIP_JOINT, SEATED_THIGH / 2)
+      body.add(thigh)
+      body.add(mesh(ringLoft(seatedShinRings(side)), m.trousers, name))
+      body.add(mesh(ringLoft([
+        { y: -0.74, rx: 0.075, rz: 0.078, cx: side * HIP_X, cz: SEATED_KNEE_Z },
+        { y: -0.84, rx: 0.066, rz: 0.07, cx: side * HIP_X, cz: SEATED_KNEE_Z },
+      ]), m.skin, `ankle-${tag}`))
+      body.add(ellipsoid(0.085, 0.065, 0.17, m.shoe, [side * HIP_X, -0.88, SEATED_KNEE_Z + 0.07], null, `shoe-${tag}`))
+      if (cues.includes('purpura')) {
+        for (const [dx, dy] of [[-0.03, -0.7], [0.02, -0.74], [-0.01, -0.78], [0.035, -0.8]]) {
+          body.add(ellipsoid(0.018, 0.018, 0.006, m.purple, [side * HIP_X + dx, dy, SEATED_KNEE_Z], null, 'purpura'))
+        }
+      }
+      continue
+    }
     body.add(mesh(ringLoft(legRings(side, P)), m.trousers, name))
     body.add(mesh(ringLoft([
       { y: -1.58, rx: 0.075, rz: 0.078, cx: side * HIP_X },
       { y: -1.8, rx: 0.066, rz: 0.07, cx: side * HIP_X },
-    ]), m.skin, `ankle-${side < 0 ? 'l' : 'r'}`))
-    body.add(ellipsoid(0.085, 0.065, 0.17, m.shoe, [side * HIP_X, -1.84, 0.06], null, `shoe-${side < 0 ? 'l' : 'r'}`))
+    ]), m.skin, `ankle-${tag}`))
+    body.add(ellipsoid(0.085, 0.065, 0.17, m.shoe, [side * HIP_X, -1.84, 0.06], null, `shoe-${tag}`))
     if (cues.includes('purpura')) {
       // Purple spots show on the ankles, where skin is visible below the trousers.
       for (const [dx, dy] of [[-0.03, -1.66], [0.02, -1.7], [-0.01, -1.74], [0.035, -1.76]]) {
