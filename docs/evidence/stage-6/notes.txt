@@ -1,0 +1,4 @@
+Stage 6: mobile layout at 390 x 844.
+Check: tests-stage-6.txt (62 tests, 0 failing), run on the stage commit.
+Screenshots: ehec-390x844-1.png and ehec-390x844-2.png. Headless browser only; no real phone run yet (docs/MOBILE-QA.md).
+Screenshots in this folder are taken from the current preview build (published/, built 2026-12-02), not from a build of this stage's commit. The test log tests-stage-N.txt was run on the stage commit itself with git archive, so it is the stage-specific check.

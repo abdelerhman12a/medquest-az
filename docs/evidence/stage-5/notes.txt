@@ -1,0 +1,4 @@
+Stage 5: tetanus case on desktop.
+Check: tests-stage-5.txt (64 tests, 0 failing), run on the stage commit.
+Screenshot: tetanus-desktop-1.png.
+Screenshots in this folder are taken from the current preview build (published/, built 2026-12-02), not from a build of this stage's commit. The test log tests-stage-N.txt was run on the stage commit itself with git archive, so it is the stage-specific check.

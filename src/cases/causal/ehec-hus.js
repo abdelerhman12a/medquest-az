@@ -11,6 +11,12 @@ const notSourced = note => ({ value: null, status: 'not_sourced', note })
 
 export const ehecHus = parseCase({
   id: 'ehec-hus',
+  numberTags: [
+    { path: 'vignette', status: 'illustrative_needs_review', note: 'Numbers in the vignette (ages, durations, counts) are illustrative, with no source in the case text. A clinician must check them.' },
+    { path: 'variables.*', status: 'illustrative_needs_review', note: 'Starting values of the hidden variables are illustrative. A clinician must check them.' },
+    { path: 'vitals', status: 'illustrative_needs_review', note: 'Vital-sign values are illustrative teaching values with no cited source. A clinician must check them.' },
+    { path: 'pearls', status: 'illustrative_needs_review', note: 'Numbers in teaching points are quoted from a cited text or are illustrative. A clinician must check each against the source page.' },
+  ],
   title: 'Bloody Diarrhea After a Barbecue',
   vignette: 'A 4-year-old boy develops crampy abdominal pain and watery diarrhea 3 days after eating undercooked ground beef at a family barbecue. Over 48 hours the stools become grossly bloody. He has no high fever, is drinking poorly, and his mother notes he has passed little urine today.',
   organism: 'Enterohemorrhagic Escherichia coli (EHEC) O157:H7',

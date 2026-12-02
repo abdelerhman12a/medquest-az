@@ -1,0 +1,4 @@
+Stage 4: character switch (Remy and Shannon).
+Check: tests-stage-4.txt (52 tests, 0 failing), run on the stage commit.
+Screenshots: remy-ehec.png and shannon-ehec.png. Shannon still reads male-ish on screen; see docs/CC0-FALLBACK-PLAN.md.
+Screenshots in this folder are taken from the current preview build (published/, built 2026-12-02), not from a build of this stage's commit. The test log tests-stage-N.txt was run on the stage commit itself with git archive, so it is the stage-specific check.

@@ -1,0 +1,351 @@
+(node:6556) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:6563) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6563) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/ev-stage-4/src/engine/body.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /tmp/ev-stage-4/package.json.
+# Subtest: every visible sign gets its own marker, even when several share a region (bug h)
+ok 1 - every visible sign gets its own marker, even when several share a region (bug h)
+  ---
+  duration_ms: 1.592839
+  type: 'test'
+  ...
+# Subtest: markers are numbered in list order and stay inside the figure
+ok 2 - markers are numbered in list order and stay inside the figure
+  ---
+  duration_ms: 3.152826
+  type: 'test'
+  ...
+# Subtest: no visible signs gives no markers
+ok 3 - no visible signs gives no markers
+  ---
+  duration_ms: 0.254819
+  type: 'test'
+  ...
+# Subtest: the EHEC case shows all three signs as markers at the starting illness level
+ok 4 - the EHEC case shows all three signs as markers at the starting illness level
+  ---
+  duration_ms: 0.757595
+  type: 'test'
+  ...
+# Subtest: figure points map to world units, centred and y up
+ok 5 - figure points map to world units, centred and y up
+  ---
+  duration_ms: 0.362041
+  type: 'test'
+  ...
+# Subtest: breathing period follows the respiratory rate and is absent without one
+ok 6 - breathing period follows the respiratory rate and is absent without one
+  ---
+  duration_ms: 0.217104
+  type: 'test'
+  ...
+# Subtest: WebGL check tries webgl2, webgl, then experimental-webgl
+ok 7 - WebGL check tries webgl2, webgl, then experimental-webgl
+  ---
+  duration_ms: 0.40955
+  type: 'test'
+  ...
+# Subtest: WebGL check is false when the canvas cannot be created or throws
+ok 8 - WebGL check is false when the canvas cannot be created or throws
+  ---
+  duration_ms: 0.224245
+  type: 'test'
+  ...
+# Subtest: the 3D body is procedural: no model, texture or /public file is loaded
+ok 9 - the 3D body is procedural: no model, texture or /public file is loaded
+  ---
+  duration_ms: 0.906011
+  type: 'test'
+  ...
+# Subtest: forearm abscess draft still produces a valid sign list
+ok 10 - forearm abscess draft still produces a valid sign list
+  ---
+  duration_ms: 0.609793
+  type: 'test'
+  ...
+# (node:6564) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6564) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/ev-stage-4/src/engine/prng.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /tmp/ev-stage-4/package.json.
+# Subtest: PRNG is deterministic and stays in [0, 1)
+ok 11 - PRNG is deterministic and stays in [0, 1)
+  ---
+  duration_ms: 1.118144
+  type: 'test'
+  ...
+# Subtest: both causal cases pass the Zod schema at load
+ok 12 - both causal cases pass the Zod schema at load
+  ---
+  duration_ms: 0.907345
+  type: 'test'
+  ...
+# Subtest: schema rejects unknown variables, duplicate actions and bad preferred paths
+ok 13 - schema rejects unknown variables, duplicate actions and bad preferred paths
+  ---
+  duration_ms: 2.950735
+  type: 'test'
+  ...
+# Subtest: an action may never change illness (vitals move only through complications)
+ok 14 - an action may never change illness (vitals move only through complications)
+  ---
+  duration_ms: 0.864542
+  type: 'test'
+  ...
+# Subtest: a null probability must be not_sourced, and a number must be sourced
+ok 15 - a null probability must be not_sourced, and a number must be sourced
+  ---
+  duration_ms: 3.520192
+  type: 'test'
+  ...
+# Subtest: correct (preferred) answers never change vitals
+ok 16 - correct (preferred) answers never change vitals
+  ---
+  duration_ms: 1.244168
+  type: 'test'
+  ...
+# Subtest: decision log is append-only and frozen
+ok 17 - decision log is append-only and frozen
+  ---
+  duration_ms: 0.177156
+  type: 'test'
+  ...
+# Subtest: rewind keeps history and replays the earlier state
+ok 18 - rewind keeps history and replays the earlier state
+  ---
+  duration_ms: 0.31854
+  type: 'test'
+  ...
+# Subtest: same seed gives the same state; a sourced probability is drawn from the seed
+ok 19 - same seed gives the same state; a sourced probability is drawn from the seed
+  ---
+  duration_ms: 1.046803
+  type: 'test'
+  ...
+# Subtest: a risky path raises the risk and says the outcome is not simulated
+ok 20 - a risky path raises the risk and says the outcome is not simulated
+  ---
+  duration_ms: 0.561827
+  type: 'test'
+  ...
+# Subtest: comparison returns one preferred path and a good outcome when it is followed
+ok 21 - comparison returns one preferred path and a good outcome when it is followed
+  ---
+  duration_ms: 0.216871
+  type: 'test'
+  ...
+# Subtest: classic cases are untouched: the 11 roster cases in lib/cases.js still load
+ok 22 - classic cases are untouched: the 11 roster cases in lib/cases.js still load
+  ---
+  duration_ms: 0.113018
+  type: 'test'
+  ...
+# (node:6570) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6570) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/ev-stage-4/lib/caseVisuals.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /tmp/ev-stage-4/package.json.
+# Subtest: every classic case with a body picture also has exam cues, and the reverse
+ok 23 - every classic case with a body picture also has exam cues, and the reverse
+  ---
+  duration_ms: 1.711525
+  type: 'test'
+  ...
+# Subtest: every exam cue uses a known evidence type and has text
+ok 24 - every exam cue uses a known evidence type and has text
+  ---
+  duration_ms: 0.418874
+  type: 'test'
+  ...
+# Subtest: every classic body picture names a focus region and a stated limit
+ok 25 - every classic body picture names a focus region and a stated limit
+  ---
+  duration_ms: 0.283187
+  type: 'test'
+  ...
+# (node:6587) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6587) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/ev-stage-4/lib/engine.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /tmp/ev-stage-4/package.json.
+# Subtest: (a) correct answers before treatment leave vitals unchanged, for every case
+ok 26 - (a) correct answers before treatment leave vitals unchanged, for every case
+  ---
+  duration_ms: 2.742693
+  type: 'test'
+  ...
+# Subtest: (a) a correct answer still advances the stage and a wrong one costs a heart
+ok 27 - (a) a correct answer still advances the stage and a wrong one costs a heart
+  ---
+  duration_ms: 0.329594
+  type: 'test'
+  ...
+# Subtest: (b) every case has an initial SpO2 value and the client projection keeps it
+ok 28 - (b) every case has an initial SpO2 value and the client projection keeps it
+  ---
+  duration_ms: 0.594265
+  type: 'test'
+  ...
+# Subtest: publicCase hides the correct flag on every option
+ok 29 - publicCase hides the correct flag on every option
+  ---
+  duration_ms: 0.362531
+  type: 'test'
+  ...
+# Subtest: (c) a loss in the first stage never mentions a drug
+ok 30 - (c) a loss in the first stage never mentions a drug
+  ---
+  duration_ms: 0.557187
+  type: 'test'
+  ...
+# Subtest: (c) EHEC loss names antibiotics only when antibiotics were chosen
+ok 31 - (c) EHEC loss names antibiotics only when antibiotics were chosen
+  ---
+  duration_ms: 0.474596
+  type: 'test'
+  ...
+# Subtest: (c) EHEC loss after loperamide only does not mention antibiotics
+ok 32 - (c) EHEC loss after loperamide only does not mention antibiotics
+  ---
+  duration_ms: 0.395813
+  type: 'test'
+  ...
+# Subtest: lossOutcome falls back to the base text for older saved sessions
+ok 33 - lossOutcome falls back to the base text for older saved sessions
+  ---
+  duration_ms: 0.179009
+  type: 'test'
+  ...
+# (node:6595) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: a hash that does not start with "/" routes to the home page
+ok 34 - a hash that does not start with "/" routes to the home page
+  ---
+  duration_ms: 0.756247
+  type: 'test'
+  ...
+# Subtest: a "/" hash keeps its route, decoded
+ok 35 - a "/" hash keeps its route, decoded
+  ---
+  duration_ms: 0.125375
+  type: 'test'
+  ...
+# Subtest: font floor flags sizes under 12px in CSS, inline style and SVG props
+ok 36 - font floor flags sizes under 12px in CSS, inline style and SVG props
+  ---
+  duration_ms: 0.891932
+  type: 'test'
+  ...
+# Subtest: published preview, when present, has the host tags and no sub-12px text
+ok 37 - published preview, when present, has the host tags and no sub-12px text
+  ---
+  duration_ms: 10.392964
+  type: 'test'
+  ...
+# (node:6596) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:6596) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/ev-stage-4/src/engine/schema.js is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /tmp/ev-stage-4/package.json.
+# Subtest: both causal cases still parse with the sign field
+ok 38 - both causal cases still parse with the sign field
+  ---
+  duration_ms: 0.911238
+  type: 'test'
+  ...
+# Subtest: a case with no signs field gets an empty sign list by default
+ok 39 - a case with no signs field gets an empty sign list by default
+  ---
+  duration_ms: 1.91668
+  type: 'test'
+  ...
+# Subtest: signs show only when the variable reaches its threshold
+ok 40 - signs show only when the variable reaches its threshold
+  ---
+  duration_ms: 0.639615
+  type: 'test'
+  ...
+# Subtest: bodySignState reports hidden counts and groups visible signs by region
+ok 41 - bodySignState reports hidden counts and groups visible signs by region
+  ---
+  duration_ms: 0.530715
+  type: 'test'
+  ...
+# Subtest: bodySignState never exposes hidden variables
+ok 42 - bodySignState never exposes hidden variables
+  ---
+  duration_ms: 0.281087
+  type: 'test'
+  ...
+# Subtest: forearm sign is visible at its starting abscess burden
+ok 43 - forearm sign is visible at its starting abscess burden
+  ---
+  duration_ms: 0.148336
+  type: 'test'
+  ...
+# Subtest: a sign tied to a variable that is not in the case fails the schema
+ok 44 - a sign tied to a variable that is not in the case fails the schema
+  ---
+  duration_ms: 1.385069
+  type: 'test'
+  ...
+# Subtest: a duplicate sign id fails the schema
+ok 45 - a duplicate sign id fails the schema
+  ---
+  duration_ms: 0.638332
+  type: 'test'
+  ...
+# Subtest: a sign in an unknown region fails the schema
+ok 46 - a sign in an unknown region fails the schema
+  ---
+  duration_ms: 0.976288
+  type: 'test'
+  ...
+# Subtest: a threshold outside 0..1 fails the schema
+ok 47 - a threshold outside 0..1 fails the schema
+  ---
+  duration_ms: 1.309216
+  type: 'test'
+  ...
+# Subtest: a sign without provenance fails the schema
+ok 48 - a sign without provenance fails the schema
+  ---
+  duration_ms: 0.886784
+  type: 'test'
+  ...
+# Subtest: every sign region has a place on the body figure
+ok 49 - every sign region has a place on the body figure
+  ---
+  duration_ms: 0.173913
+  type: 'test'
+  ...
+# Subtest: anchorFor rejects an unknown region
+ok 50 - anchorFor rejects an unknown region
+  ---
+  duration_ms: 0.100838
+  type: 'test'
+  ...
+# Subtest: a sign text is the same whether read from the body state or the sign list
+ok 51 - a sign text is the same whether read from the body state or the sign list
+  ---
+  duration_ms: 0.154118
+  type: 'test'
+  ...
+# Subtest: signs stay consistent after an action advances the run
+ok 52 - signs stay consistent after an action advances the run
+  ---
+  duration_ms: 0.265814
+  type: 'test'
+  ...
+1..52
+# tests 52
+# suites 0
+# pass 52
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 406.308214

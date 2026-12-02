@@ -4,6 +4,12 @@ import { parseCase } from '../../engine/schema.js'
 
 export const typhoid = parseCase({
   "id": "typhoid",
+  numberTags: [
+    { path: 'vignette', status: 'illustrative_needs_review', note: 'Numbers in the vignette (ages, durations, counts) are illustrative, with no source in the case text. A clinician must check them.' },
+    { path: 'variables.*', status: 'illustrative_needs_review', note: 'Starting values of the hidden variables are illustrative. A clinician must check them.' },
+    { path: 'vitals', status: 'illustrative_needs_review', note: 'Vital-sign values are illustrative teaching values with no cited source. A clinician must check them.' },
+    { path: 'pearls', status: 'illustrative_needs_review', note: 'Numbers in teaching points are quoted from a cited text or are illustrative. A clinician must check each against the source page.' },
+  ],
   "title": "A Week of Rising Fever",
   "vignette": "A 19-year-old student returns from a village trip with 6 days of fever climbing higher each evening, headache, malaise, a tender abdomen and constipation. His pulse is slower than expected for the fever. The spleen is palpable, and faint rose-colored spots appear on his abdomen.",
   "organism": "Salmonella enterica serovar Typhi",

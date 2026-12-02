@@ -4,6 +4,14 @@ import { parseCase } from '../../engine/schema.js'
 
 export const tuberculosis = parseCase({
   "id": "tuberculosis",
+  numberTags: [
+    { path: 'vignette', status: 'illustrative_needs_review', note: 'Numbers in the vignette (ages, durations, counts) are illustrative, with no source in the case text. A clinician must check them.' },
+    { path: 'variables.*', status: 'illustrative_needs_review', note: 'Starting values of the hidden variables are illustrative. A clinician must check them.' },
+    { path: 'vitals', status: 'illustrative_needs_review', note: 'Vital-sign values are illustrative teaching values with no cited source. A clinician must check them.' },
+    { path: 'signs.*', status: 'illustrative_needs_review', note: 'Numbers in signs are illustrative. A clinician must check them.' },
+    { path: 'outcomes', status: 'illustrative_needs_review', note: 'Numbers in the outcome text are illustrative. A clinician must check them against the cited source.' },
+    { path: 'pearls', status: 'illustrative_needs_review', note: 'Numbers in teaching points are quoted from a cited text or are illustrative. A clinician must check each against the source page.' },
+  ],
   "title": "Three Months of Cough",
   "vignette": "A 45-year-old man presents with 3 months of persistent cough now producing blood-streaked sputum, drenching night sweats, evening fever and marked weight loss. He shares a small room with four family members.",
   "organism": "Mycobacterium tuberculosis",

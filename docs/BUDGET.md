@@ -1,0 +1,42 @@
+# 3D Budget (round 3)
+
+Status: engineering targets chosen by the builder, measured on 2026-12-02. These are not a published
+standard and not a phone result. The real-device check (Android and iPhone, on mobile data) is still
+open and is logged in `docs/MOBILE-QA.md` when it is done.
+
+## Targets used
+
+| Item | Target | Why |
+|---|---|---|
+| Triangles per visible figure | at most 50,000 | Keeps one patient inside a phone GPU frame budget in a browser |
+| Texture size | at most 1024 px per side | Larger images cost memory on low-end phones |
+| Characters in memory | one at a time | `loadCharacter(sex)` loads only the chosen sex; the other is not fetched |
+| File size per character | at most about 2.5 MB | Keeps the first load acceptable on mobile data |
+| Draw calls | noted, no hard target | Checked on the phone run, not here |
+
+## Measured
+
+Measured with `audit/scripts/glb-budget.mjs` (GLB files) and `audit/scripts/procedural-budget.mjs`
+(the procedural body that the public build ships). Both are one-off measurement scripts outside the repo.
+
+| Asset | Triangles | Vertices | Meshes or primitives | Textures | File size | Result |
+|---|---|---|---|---|---|---|
+| Mixamo male (`public/mixamo/male.glb`, private preview only) | 35,194 | 21,459 | 7 primitives, 7 skins | 12 JPEG, 512 x 512 | 2.01 MB | Under all targets |
+| Mixamo female (`public/mixamo/female.glb`, private preview only) | 48,140 | 29,384 | 7 primitives, 7 skins | 4 JPEG, 512 x 512 | 1.96 MB | Under 50,000, close to the limit |
+| Procedural body, adult (public build) | 36,886 | 22,445 | 101 meshes, 84 geometries | skin canvas texture 256 x 256 | not a file | Under all targets |
+| Procedural body, child (age 4 scale) | 36,886 | 22,445 | 101 meshes, 84 geometries | same | not a file | Same geometry; scaled in code |
+
+## What this means
+
+- The public GitHub Pages build uses the procedural body only. Its triangle count is under the target.
+- The Mixamo characters are in the private preview only. The female is the closest to the limit
+  (48,140 of 50,000). If a future female base goes over, the fix is a decimated mesh, not a new target.
+- Draw calls: the procedural body has 101 meshes. This is the main open risk for low-end phones. It is
+  not measured on a phone yet. A merge of static parts (skin, clothing, hair) is the first thing to try
+  if the phone run is slow. No merge has been done, so no claim is made about it.
+
+## Not done
+
+- No optimisation was needed for the triangle target. No mesh or texture was changed.
+- No phone measurement. The throttled headless run in `docs/MOBILE-QA.md` is the only timing data.
+- Real-device fps, memory and battery are still open. See the round-3 audit for the exact steps.

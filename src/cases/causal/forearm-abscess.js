@@ -13,6 +13,14 @@ const notSourced = note => ({ value: null, status: 'not_sourced', note })
 
 export const forearmAbscess = parseCase({
   id: 'forearm-abscess',
+  numberTags: [
+    { path: 'vignette', status: 'illustrative_needs_review', note: 'Numbers in the vignette (ages, durations, counts) are illustrative, with no source in the case text. A clinician must check them.' },
+    { path: 'variables.*', status: 'illustrative_needs_review', note: 'Starting values of the hidden variables are illustrative. A clinician must check them.' },
+    { path: 'signs.*', status: 'illustrative_needs_review', note: 'Numbers in signs are illustrative. A clinician must check them.' },
+    { path: 'actions.*', status: 'illustrative_needs_review', note: 'Numbers in action results and timings are illustrative where the action has no cited source. A clinician must check them.' },
+    { path: 'outcomes', status: 'illustrative_needs_review', note: 'Numbers in the outcome text are illustrative. A clinician must check them against the cited source.' },
+    { path: 'pearls', status: 'illustrative_needs_review', note: 'Numbers in teaching points are quoted from a cited text or are illustrative. A clinician must check each against the source page.' },
+  ],
   title: 'Painful Swelling After a Scratch (draft)',
   vignette: 'A healthy adult notices a painful, red, swollen area on the forearm that began after a scratch 4 days ago. It has grown, and they report feeling feverish.',
   organism: 'Staphylococcus aureus (most likely; confirm by culture)',

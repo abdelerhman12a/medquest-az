@@ -1,0 +1,4 @@
+Stage 3: flat figure and EHEC view.
+Check: tests-stage-3.txt (35 tests, 0 failing), run on the stage commit.
+Screenshots: ehec-flat-1.png and ehec-flat-2.png (flat figure view, desktop).
+Screenshots in this folder are taken from the current preview build (published/, built 2026-12-02), not from a build of this stage's commit. The test log tests-stage-N.txt was run on the stage commit itself with git archive, so it is the stage-specific check.

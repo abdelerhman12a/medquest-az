@@ -4,6 +4,13 @@ import { parseCase } from '../../engine/schema.js'
 
 export const diphtheria = parseCase({
   "id": "diphtheria",
+  numberTags: [
+    { path: 'vignette', status: 'illustrative_needs_review', note: 'Numbers in the vignette (ages, durations, counts) are illustrative, with no source in the case text. A clinician must check them.' },
+    { path: 'variables.*', status: 'illustrative_needs_review', note: 'Starting values of the hidden variables are illustrative. A clinician must check them.' },
+    { path: 'vitals', status: 'illustrative_needs_review', note: 'Vital-sign values are illustrative teaching values with no cited source. A clinician must check them.' },
+    { path: 'outcomes', status: 'illustrative_needs_review', note: 'Numbers in the outcome text are illustrative. A clinician must check them against the cited source.' },
+    { path: 'pearls', status: 'illustrative_needs_review', note: 'Numbers in teaching points are quoted from a cited text or are illustrative. A clinician must check each against the source page.' },
+  ],
   "title": "The Bull-Neck Child",
   "vignette": "A 6-year-old child with incomplete vaccination is brought in with a 3-day sore throat and low-grade fever. He looks severely toxic. His neck is markedly swollen, and there is a grey, tough membrane over both tonsils that bleeds when the intern tries to swab it.",
   "organism": "Corynebacterium diphtheriae",

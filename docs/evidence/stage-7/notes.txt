@@ -1,0 +1,4 @@
+Stage 7: README, asset register, clinician review checklist, refreshed plan (commit e0ea0c0).
+Check: tests-stage-7.txt (64 tests, 0 failing), run on the stage commit.
+No screenshots: this stage changes documents only.
+Screenshots in this folder are taken from the current preview build (published/, built 2026-12-02), not from a build of this stage's commit. The test log tests-stage-N.txt was run on the stage commit itself with git archive, so it is the stage-specific check.

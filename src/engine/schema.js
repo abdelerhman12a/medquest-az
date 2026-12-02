@@ -87,6 +87,14 @@ export const VitalAnchors = z.object({
   critical: z.record(z.string(), z.number()),
 }).strict()
 
+// A label for numbers that have no per-record source (vignette, vitals, outcomes, pearls).
+// path is a dotted path; "*" matches any segment, e.g. "actions.*.minutes" or "vitals".
+export const NumberTag = z.object({
+  path: z.string().min(1),
+  status: z.enum(['illustrative_needs_review', 'needs_clinician_review']),
+  note: z.string().min(1),
+}).strict()
+
 export const CaseFile = z.object({
   id: z.string().regex(/^[a-z][a-z0-9-]*$/),
   title: z.string().min(1),
@@ -102,6 +110,7 @@ export const CaseFile = z.object({
   pearls: z.array(z.string()).min(1),
   // Primary-guideline references (org, title, year, URL). Empty when none has been checked yet.
   references: z.array(z.object({ org: z.string().min(1), title: z.string().min(1), year: z.union([z.number(), z.string()]), url: z.string().url() }).strict()).default([]),
+  numberTags: z.array(NumberTag).default([]),
 }).strict().superRefine((c, ctx) => {
   const varIds = new Set(c.variables.map(v => v.id))
   if (!varIds.has('illness')) ctx.addIssue({ code: 'custom', message: 'the case needs an "illness" variable that drives vitals' })

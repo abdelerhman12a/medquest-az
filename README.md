@@ -84,6 +84,7 @@ npm test             # node --test tests/*.test.mjs
 npm run build
 node scripts/validate-cases.mjs
 node scripts/validate-case-exams.mjs
+node scripts/validate-numbers.mjs   # untagged or stale number labels in causal cases
 ```
 
 The private preview is built with `node scripts/preview/build.mjs`. It

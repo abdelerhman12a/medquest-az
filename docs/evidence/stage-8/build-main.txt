@@ -1,0 +1,76 @@
+(node:7622) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> medsim-quest@0.1.0 build
+> next build
+
+(node:7635) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+   ▲ Next.js 15.5.29
+
+   Creating an optimized production build ...
+(node:7650) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7671) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7688) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ Compiled successfully in 17.2s
+   Linting and checking validity of types ...
+(node:7710) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7711) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+   Collecting page data ...
+(node:7735) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7734) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7736) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+   Generating static pages (0/19) ...
+(node:7766) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7772) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7765) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+   Generating static pages (4/19) 
+   Generating static pages (9/19) 
+   Generating static pages (14/19) 
+ ✓ Generating static pages (19/19)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                 Size  First Load JS
+┌ ○ /                                     1.5 kB         104 kB
+├ ○ /_not-found                            995 B         104 kB
+├ ƒ /api/case/[id]                         131 B         103 kB
+├ ƒ /api/case/[id]/answer                  131 B         103 kB
+├ ƒ /api/cases                             131 B         103 kB
+├ ○ /breathing-refinement                 5.7 kB         393 kB
+├ ○ /candidate-feasibility               2.26 kB         378 kB
+├ ○ /case-exams                          7.71 kB         408 kB
+├ ○ /case-patients                        8.3 kB         411 kB
+├ ƒ /case/[id]                           7.33 kB         114 kB
+├ ○ /causal                                173 B         444 kB
+├ ƒ /causal/[id]                           173 B         444 kB
+├ ○ /clinical-exam                        2.7 kB         403 kB
+├ ○ /clinical-grab                       4.98 kB         402 kB
+├ ○ /clinical-refinement                 4.62 kB         391 kB
+├ ○ /dressed-patient                     2.91 kB         374 kB
+├ ○ /icon.svg                                0 B            0 B
+├ ○ /motion-trial                        2.33 kB         389 kB
+├ ○ /patient-refinement                  3.63 kB         391 kB
+├ ○ /research-refinement                 1.15 kB         393 kB
+├ ƒ /section/[sectionId]                  1.1 kB         104 kB
+└ ○ /skin-refinement                     5.34 kB         392 kB
++ First Load JS shared by all             103 kB
+  ├ chunks/255-73938ce8a8eac1ad.js       46.6 kB
+  ├ chunks/4bd1b696-c023c6e3521b1417.js  54.2 kB
+  └ other shared chunks (total)          2.16 kB
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

@@ -1,0 +1,4 @@
+Stage 2: causal engine, Zod case schema, EHEC ported, draft second case (commit 2c1f3ba).
+Check: tests-stage-2.txt (20 tests, 0 failing), run on the stage commit.
+No screenshots: this stage changes the engine and data only, no screen changed.
+Screenshots in this folder are taken from the current preview build (published/, built 2026-12-02), not from a build of this stage's commit. The test log tests-stage-N.txt was run on the stage commit itself with git archive, so it is the stage-specific check.
