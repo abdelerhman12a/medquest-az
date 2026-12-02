@@ -1,14 +1,19 @@
 # Asset Licenses & Anatomical Validation (VG-05)
 
-Status: **register started, provenance to be confirmed by the maintainer.**
+Status: **the causal build uses no third-party 3D files. The `public/` binaries
+listed below are still unresolved and are not published.**
 Do not remove a surrogate disclaimer from any case until a clinician has
 signed off the replacement mesh in CLINICAL-REVIEW.md.
 
 | Asset area | Provenance / license | Anatomical validation |
 |---|---|---|
-| All 3D geometry (per README) | Original primitives, no external or paid assets - maintainer to confirm per `.glb` file in `public/` | Not validated |
-| Adult-male patient mesh | Project-authored surrogate | Surrogate for the 22-year-old female pyelonephritis patient and for child cases - disclosed in UI |
-| Child proportions | Scaled via WHO 2006/2007 median heights (`lib/heightForAge.js`) | Approximate only; not a validated pediatric model |
+| Causal-mode 3D body (`src/engine/body.js`, `components/CausalBody3D.jsx`, stage 4) | Procedural body built in code from primitives (sphere, cylinder, box, capsule). No model, texture or font files. Project-authored, MIT with the repo. | Schematic only. Not a validated anatomical model. |
+| Flat body figure (`components/CausalCase.jsx` BodyFigure) | SVG drawn in code, project-authored | Schematic only |
+| Classic-mode 3D patient and trial models | Not in git. They come from the `public/` binaries in the register below, which are unlicensed until cleared. Do not publish them. | Not validated |
+| Adult-male patient mesh (classic mode, from `public/`) | Described as a project-authored surrogate in earlier notes; not confirmed. Treat as unresolved. | Surrogate for the 22-year-old female pyelonephritis patient and for child cases - disclosed in UI |
+| Child proportions (classic mode) | Scaled via WHO 2006/2007 median heights (`lib/heightForAge.js`) | Approximate only; not a validated pediatric model. Causal child cases use the adult placeholder body. |
+| Documentation screenshots (`docs/evidence/stage-1/`, 6 PNG) | Taken from this project's own build during QA | Not clinical images |
+| Fonts and icons | No font files in git. `app/icon.svg` is the only tracked image asset (project-made). | n/a |
 
 ## Per-file register of the `public/` binaries (status: UNRESOLVED)
 
@@ -34,6 +39,10 @@ then, do not publish, deploy or redistribute them.
 | `public/trial/T_Hair_1_Normal_png.png` | 3.8 MB | texture (by name, likely referenced by `candidate.gltf`) | unknown; name suggests a third-party character model | - | unresolved, likely a third-party asset |
 | `public/trial/T_Eye_Brown.png` | 36 KB | texture (by name, likely referenced by `candidate.gltf`) | unknown | - | unresolved |
 | `public/trial/T_Eye_Normal_png.png` | 15 KB | texture (by name, likely referenced by `candidate.gltf`) | unknown | - | unresolved |
+
+Stage 7 check: `git ls-files public` returns nothing, and `.gitignore` still
+lists `/public/`. The preview build (`scripts/preview/build.mjs`) refuses to
+include any file from `public/`, so the single-file preview has no binaries.
 
 Owner action needed: for each row, confirm the source and licence (CC0, or a
 licence that allows redistribution with attribution), or replace it with
