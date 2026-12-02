@@ -36,10 +36,12 @@ Each stage ran on its own branch, with tests and a build, and was merged to `mai
 ## Open items
 
 - **Clinician review.** None of the 12 causal cases is reviewed. 25 `not_sourced` numbers are illustrative. Checklist: `docs/CLINICIAN-REVIEW-CHECKLIST.md`.
-- **Child cases.** The child body model was cut from v0.1. Child cases use the adult placeholder body. No paediatric body is validated.
+- **Child cases.** Child cases use the Mixamo body scaled by age. The member chose this (2026-12-02). No paediatric body is validated, and the UI says the figure is not a validated child model.
 - **Forearm abscess.** Draft only. No sources, not for players.
 - **Classic-port references.** Copied from the audit list. Not all URLs or years have been re-checked.
-- **Licences.** The `public/` binaries (classic trial and patient models, textures) are unlicensed, not in git, and blocked from the preview. See `ASSET-LICENSES.md`.
+- **Licences.** The `public/` binaries (classic trial and patient models, textures) are unlicensed, not in git, and blocked from the preview. The Mixamo terms are not confirmed (Adobe Additional Terms could not be read on 2026-12-02); Mixamo files stay private until the member confirms. See `ASSET-LICENSES.md`.
+- **Engine language.** `src/engine/` is JavaScript with Zod schemas, not TypeScript. Decision pending (see decisions list).
+- **Blender.** Not used. Reason and what it would add: `docs/BLENDER-DECISION.md`.
 - **Arabic UI.** The app is in English. Not decided whether to localise.
 - **Mobile on real devices.** The stage 6 QA ran in a headless browser at 390x844. A real Android and iPhone pass is still to be logged in `docs/MOBILE-QA.md`.
 
@@ -47,10 +49,12 @@ Each stage ran on its own branch, with tests and a build, and was merged to `mai
 
 1. **Keep the preview live or take it down.** The Pages preview is already reachable. A real release needs the licence step and clinician sign-off first.
 2. **Clinician reviewers.** Names for a physician and a microbiologist or ID pharmacist per case.
-3. **Child body.** Keep the adult placeholder for child cases in v0.1, or fund a paediatric model later.
+3. **Child body.** Decided 2026-12-02: keep the scaled Mixamo body for child cases. A paediatric model can still be funded later.
 4. **Language.** English only for v0.1, or add Arabic UI.
 5. **Licences for `public/` binaries.** Confirm source and licence for each file, or replace them with project-made or CC0 models.
 6. **GPT review file.** Provide it so item g can be checked.
+7. **Engine language.** Convert `src/engine/` to TypeScript, or keep JavaScript with Zod and accept the deviation from the prompt.
+8. **Mixamo licence.** Check the Adobe Mixamo Additional Terms (June 2021) and confirm in writing whether the character files may be used in a shared app, or replace them with a CC0 set.
 
 ## Not done on purpose
 

@@ -23,8 +23,9 @@ with a flat figure as fallback.
   `references` list. Links were copied from the audit list and have not all
   been re-checked.
 - Vital-sign changes are a narrative mechanic, not a validated physiological
-  model. Child cases use the adult placeholder body. There is no validated
-  paediatric model yet.
+  model. Child cases use the Mixamo body scaled by age (decision of the member,
+  2026-12-02, recorded in `ASSET-LICENSES.md`). No paediatric body is validated,
+  so the child figure is a visual guide only.
 - Progress is kept in the player's browser only. There are no accounts and no
   server-side scores.
 
@@ -50,6 +51,14 @@ with a flat figure as fallback.
   shown.
 - **Accessibility**: 44 px minimum tap targets for navigation links, visible
   focus rings, reduced-motion support, and a 12 px minimum text size.
+
+## Current state
+
+Stage 8 (release candidate) is in progress. The build is a private preview:
+not clinician-reviewed, not for patients, and not published as a release. The
+open items and the decisions still needed are in `PLAN.md`. Step-by-step
+instructions for running, testing, building and adding a case are in
+`instructions.md`.
 
 ## Stages (how the build was made)
 
