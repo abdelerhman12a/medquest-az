@@ -106,7 +106,7 @@ export const tetanus = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 44-47 (C. tetani, tetanospasmin, clinical tetanus, treatment and prevention).",
         "locator": "presentation, inspection finding 3: Sweating during the spasms",
-        "grade": "textbook_pointer",
+        "grade": "not_sourced",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.cdc.gov/tetanus/hcp/clinical-guidance/index.html"
       }
@@ -278,8 +278,8 @@ export const tetanus = parseCase({
     {
       "id": "treatment-a",
       "phase": "treatment",
-      "label": "Quiet, dark, low-stimulus ICU care with early airway protection; IV benzodiazepines (e.g. diazepam or midazolam) for spasms; a single 500 IU IM dose of human tetanus immunoglobulin (HTIG); IV metronidazole as the first-line antibiotic (avoid penicillin G - a GABA-A antagonist that may worsen spasms); surgical wound debridement leaving the wound open; and active tetanus toxoid vaccination at a SEPARATE site with a separate syringe once stabilized.",
-      "result": "Correct: CDC reaffirmed 500 IU IM HTIG and metronidazole first-line. Watch for autonomic instability (labile blood pressure, tachy/bradycardia, sweating) as well as laryngospasm - both kill in ICU. Natural infection gives no immunity, so a full vaccination series is needed.",
+      "label": "Respiratory support and a quiet, low-stimulus setting (p. 46); muscle relaxants for spasms (the drug and dose are for the clinician; the textbook names no drug); large-dose IM human tetanus immunoglobulin (HTIG), preferred to horse serum (p. 46); an antibiotic, penicillin G or metronidazole (p. 47); surgical wound debridement (p. 46); and active tetanus toxoid vaccination at a SEPARATE site with a separate syringe once stabilized (p. 47).",
+      "result": "Correct: the textbook gives large IM doses of HTIG, preferred to horse serum (p. 46), debridement and respiratory support (p. 46), and penicillin G or metronidazole (p. 47). It says natural infection gives too little toxin to protect against a second attack (p. 45), so full vaccination is needed (pp. 46-47). The 500 IU figure, benzodiazepine use, the claim to avoid penicillin G, and the watch for autonomic instability and laryngospasm come from guidance outside this textbook; clinician to confirm.",
       "minutes": 60,
       "effects": [],
       "complications": [
@@ -421,6 +421,6 @@ export const tetanus = parseCase({
   "pearls": [
     "Tetanus is a clinical diagnosis - treat first, confirm later (p. 46).",
     "Tetanospasmin blocks glycine/GABA: unopposed excitation, descending spasms (p. 45).",
-    "HTIG 500 IU IM once + metronidazole first-line (not penicillin G) + benzodiazepines + open debridement + separate-site toxoid vaccination."
+    "large-dose IM HTIG (p. 46) + penicillin G or metronidazole (p. 47) + debridement (p. 46) + separate-site toxoid vaccination (p. 47)."
   ]
 })
