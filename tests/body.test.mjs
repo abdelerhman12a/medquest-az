@@ -3,7 +3,9 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { markerPlacements, figurePointTo3D, breathingPeriodSeconds, webglAvailable, FIGURE } from '../src/engine/body.js'
+import * as THREE from 'three'
+import { markerPlacements, figurePointTo3D, breathingPeriodSeconds, webglAvailable, FIGURE, figureVariantFromText, figureProportions, figureMarkerPosition } from '../src/engine/body.js'
+import { buildFigure, ringLoft } from '../components/body/buildBody.js'
 import { createRun } from '../src/engine/run.js'
 import { bodySignState } from '../src/engine/signs.js'
 import { ehecHus } from '../src/cases/causal/ehec-hus.js'
@@ -76,10 +78,64 @@ test('WebGL check is false when the canvas cannot be created or throws', () => {
 })
 
 test('the 3D body is procedural: no model, texture or /public file is loaded', () => {
-  const src = readFileSync(new URL('../components/CausalBody3D.jsx', import.meta.url), 'utf8')
-  assert.doesNotMatch(src, /useGLTF|GLTFLoader|TextureLoader|\.glb|\.gltf|\.png|\.jpg|\/public\//)
-  assert.match(src, /sphereGeometry/)
-  assert.match(src, /boxGeometry/)
+  const files = ['../components/CausalBody3D.jsx', '../components/body/buildBody.js']
+  for (const f of files) {
+    const src = readFileSync(new URL(f, import.meta.url), 'utf8')
+    assert.doesNotMatch(src, /useGLTF|GLTFLoader|TextureLoader|\.glb|\.gltf|\.png|\.jpg|\/public\//)
+  }
+  const built = readFileSync(new URL('../components/body/buildBody.js', import.meta.url), 'utf8')
+  assert.match(built, /ringLoft/)
+  assert.match(built, /SphereGeometry/)
+})
+
+test('age and sex are read from the vignette', () => {
+  assert.deepEqual(figureVariantFromText('A 4-year-old boy develops pain.'), { sex: 'male', child: true })
+  assert.deepEqual(figureVariantFromText('A 34-year-old woman has a fever.'), { sex: 'female', child: false })
+  assert.equal(figureVariantFromText('A 6-month-old infant is unwell.').child, true)
+  assert.equal(figureVariantFromText('').child, false)
+})
+
+test('figure proportions: female shoulders narrower, child scaled down with a larger head', () => {
+  const male = figureProportions({ sex: 'male', child: false })
+  const female = figureProportions({ sex: 'female', child: false })
+  const child = figureProportions({ sex: 'male', child: true })
+  assert.ok(female.shoulder < male.shoulder)
+  assert.ok(child.scale < 0.7)
+  assert.ok(child.headScale > 1)
+})
+
+test('built adult and child bodies have realistic height and sit on the floor', () => {
+  const adult = new THREE.Box3().setFromObject(buildFigure({ sex: 'male', child: false }).root)
+  const child = new THREE.Box3().setFromObject(buildFigure({ sex: 'male', child: true }).root)
+  const adultH = adult.max.y - adult.min.y
+  const childH = child.max.y - child.min.y
+  assert.ok(adultH > 3.5 && adultH < 4.2, `adult height ${adultH}`)
+  const ratio = childH / adultH
+  assert.ok(ratio > 0.5 && ratio < 0.65, `child ratio ${ratio}`)
+  assert.ok(Math.abs(adult.min.y + 1.92) < 0.15, `feet at ${adult.min.y}`)
+  // Standing body is centred on the origin, so the figure fits the camera.
+  assert.ok(Math.abs((adult.max.y + adult.min.y) / 2) < 0.05)
+  assert.ok(Math.abs((child.max.y + child.min.y) / 2) < 0.05)
+})
+
+test('every sign marker lands inside the body outline for both variants', () => {
+  const anchors = [[100, 42], [100, 84], [100, 128], [100, 185], [150, 185], [48, 230], [80, 330], [100, 260]]
+  for (const variant of [{ sex: 'male', child: false }, { sex: 'female', child: false }, { sex: 'male', child: true }]) {
+    for (const [x, y] of anchors) {
+      const p = figureMarkerPosition(x, y, variant)
+      // The arm anchor sits on the arm itself, about half a unit out from the midline.
+      assert.ok(Math.abs(p.x) <= 0.56, `x ${p.x} for ${JSON.stringify(variant)}`)
+      assert.ok(p.y > -2.1 && p.y < 2.1, `y ${p.y} for ${JSON.stringify(variant)}`)
+      assert.ok(p.z > 0.15, `z ${p.z} should be in front of the body`)
+    }
+  }
+})
+
+test('ring loft builds a closed, smooth mesh with normals', () => {
+  const g = ringLoft([{ y: 1, rx: 0.3, rz: 0.2 }, { y: 0, rx: 0.3, rz: 0.2 }], 12)
+  assert.ok(g.attributes.position.count > 0)
+  assert.ok(g.attributes.normal && g.attributes.normal.count === g.attributes.position.count)
+  assert.ok(g.index.count % 3 === 0)
 })
 
 test('forearm abscess draft still produces a valid sign list', () => {

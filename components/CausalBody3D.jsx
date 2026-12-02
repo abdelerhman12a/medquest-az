@@ -1,92 +1,104 @@
 'use client'
-// Procedural adult body for the causal player. Built only from Three.js primitives:
-// no model files, no textures, nothing from /public. Budget: about 1,500 triangles,
-// 14 meshes, device pixel ratio capped at 1.5. Markers come from markerPlacements(),
-// the same list the flat figure and the sign list use. Breathing speed comes from the
-// case respiratory rate. If WebGL fails, the error boundary shows the flat figure instead.
-import { Component, useMemo, useRef } from 'react'
+// Procedural body for the causal player. Built in code only (see ./body/buildBody.js): no model
+// files, no textures from disk, nothing from /public. Markers come from figureMarkerPosition(),
+// the same list the flat figure and the sign list use. Breathing speed comes from the case
+// respiratory rate, and a gentle idle sway runs unless the member asked for reduced motion.
+// If WebGL fails, the error boundary shows the flat figure instead.
+import { Component, useEffect, useMemo } from 'react'
+import * as THREE from 'three'
 import { Canvas, useFrame } from '@react-three/fiber'
-import { figurePointTo3D } from '../src/engine/body.js'
+import { figureMarkerPosition } from '../src/engine/body.js'
+import { buildFigure, disposeFigure } from './body/buildBody.js'
 
-const BODY = '#2c4670'
-const EDGE = '#3a5a8c'
 const MARK = '#ffc24b'
 
-function Figure({ markers, breathingPeriod }) {
-  const chest = useRef()
-  const mats = useMemo(() => ({
-    body: { color: BODY, roughness: 0.8 },
-    edge: { color: EDGE, roughness: 0.7 },
-  }), [])
+// Soft radial shadow painted on a small canvas. Created only in the browser.
+function makeShadowTexture() {
+  if (typeof document === 'undefined') return null
+  const c = document.createElement('canvas')
+  c.width = 256
+  c.height = 128
+  const ctx = c.getContext('2d')
+  if (!ctx) return null
+  const g = ctx.createRadialGradient(128, 64, 4, 128, 64, 124)
+  g.addColorStop(0, 'rgba(0,0,0,0.75)')
+  g.addColorStop(0.5, 'rgba(0,0,0,0.35)')
+  g.addColorStop(1, 'rgba(0,0,0,0)')
+  ctx.fillStyle = g
+  ctx.fillRect(0, 0, 256, 128)
+  const tex = new THREE.CanvasTexture(c)
+  tex.colorSpace = THREE.SRGBColorSpace
+  return tex
+}
+
+function Figure({ markers, breathingPeriod, sex, child, reduceMotion }) {
+  const built = useMemo(() => {
+    const shadowTexture = makeShadowTexture()
+    return { ...buildFigure({ sex, child }, { shadowTexture }), shadowTexture }
+  }, [sex, child])
+
+  useEffect(() => () => {
+    disposeFigure(built)
+    if (built.shadowTexture) built.shadowTexture.dispose()
+  }, [built])
+
+  const placed = useMemo(
+    () => markers.map(m => ({ id: m.id, p: figureMarkerPosition(m.x, m.y, { sex, child }) })),
+    [markers, sex, child],
+  )
 
   useFrame(state => {
-    if (!chest.current || !breathingPeriod) return
+    if (reduceMotion) return
     const t = state.clock.getElapsedTime()
-    chest.current.scale.set(1 + 0.012 * Math.sin((2 * Math.PI * t) / breathingPeriod), 1 + 0.025 * Math.sin((2 * Math.PI * t) / breathingPeriod), 1)
+    if (breathingPeriod) {
+      const s = Math.sin((2 * Math.PI * t) / breathingPeriod)
+      built.upper.scale.set(1 + 0.008 * s, 1 + 0.02 * s, 1 + 0.012 * s)
+    } else {
+      built.upper.scale.set(1, 1, 1)
+    }
+    built.head.rotation.y = 0.05 * Math.sin(t * 0.5)
+    built.head.rotation.x = 0.02 * Math.sin(t * 0.37)
+    built.armL.rotation.x = 0.02 * Math.sin(t * 0.6)
+    built.armR.rotation.x = -0.02 * Math.sin(t * 0.6)
   })
 
   return (
     <group>
-      {/* head and neck */}
-      <mesh position={[0, 1.68, 0]}>
-        <sphereGeometry args={[0.24, 16, 12]} />
-        <meshStandardMaterial {...mats.body} />
-      </mesh>
-      <mesh position={[0, 1.46, 0]}>
-        <cylinderGeometry args={[0.08, 0.09, 0.14, 10]} />
-        <meshStandardMaterial {...mats.edge} />
-      </mesh>
-      {/* torso, scaled from the chest so the breathing moves the upper body */}
-      <group ref={chest} position={[0, 0.73, 0]}>
-        <mesh>
-          <boxGeometry args={[0.76, 1.3, 0.4]} />
-          <meshStandardMaterial {...mats.body} />
-        </mesh>
-      </group>
-      {/* arms, slightly away from the body */}
-      <mesh position={[-0.61, 0.69, 0]} rotation={[0, 0, 0.12]}>
-        <capsuleGeometry args={[0.13, 1.0, 4, 8]} />
-        <meshStandardMaterial {...mats.edge} />
-      </mesh>
-      <mesh position={[0.61, 0.69, 0]} rotation={[0, 0, -0.12]}>
-        <capsuleGeometry args={[0.13, 1.0, 4, 8]} />
-        <meshStandardMaterial {...mats.edge} />
-      </mesh>
-      {/* legs */}
-      <mesh position={[-0.19, -0.9, 0]}>
-        <capsuleGeometry args={[0.15, 1.5, 4, 8]} />
-        <meshStandardMaterial {...mats.body} />
-      </mesh>
-      <mesh position={[0.19, -0.9, 0]}>
-        <capsuleGeometry args={[0.15, 1.5, 4, 8]} />
-        <meshStandardMaterial {...mats.body} />
-      </mesh>
+      <primitive object={built.root} />
       {/* one marker per visible sign, placed in front of the body */}
-      {markers.map(m => {
-        const p = figurePointTo3D(m.x, m.y)
-        return (
-          <mesh key={m.id} position={[p.x, p.y, 0.3]} name={`sign-${m.id}`}>
-            <sphereGeometry args={[0.07, 12, 10]} />
-            <meshStandardMaterial color={MARK} emissive={MARK} emissiveIntensity={0.6} />
-          </mesh>
-        )
-      })}
+      {placed.map(({ id, p }) => (
+        <mesh key={id} position={[p.x, p.y, p.z]} name={`sign-${id}`}>
+          <sphereGeometry args={[0.055, 16, 12]} />
+          <meshStandardMaterial color={MARK} emissive={MARK} emissiveIntensity={0.6} />
+        </mesh>
+      ))}
     </group>
   )
 }
 
-export function BodyCanvas({ markers, breathingPeriod }) {
+export function BodyCanvas({ markers, breathingPeriod, sex, child, reduceMotion }) {
+  // A child is about 0.56 of adult height, so the camera comes closer to fill the same frame.
+  const distance = child ? 5.3 : 8.2
   return (
     <Canvas
-      camera={{ position: [0, 0.2, 4.4], fov: 34 }}
+      camera={{ position: [0, 0.05, distance], fov: 30 }}
       dpr={[1, 1.5]}
-      gl={{ antialias: false, powerPreference: 'low-power' }}
+      gl={{ antialias: true, powerPreference: 'low-power' }}
       aria-label="Patient body, drawn in 3D"
       role="img"
     >
-      <ambientLight intensity={0.9} />
-      <directionalLight position={[2, 3, 4]} intensity={0.8} />
-      <Figure markers={markers} breathingPeriod={breathingPeriod} />
+      {/* soft sky and ground light, a warm key, a cool fill and a cyan rim */}
+      <hemisphereLight args={['#cfe3ff', '#1a2440', 0.7]} />
+      <directionalLight position={[2.5, 3.5, 4]} intensity={1.6} color="#fff4e8" />
+      <directionalLight position={[-3, 1.5, 3]} intensity={0.55} color="#a8c8ff" />
+      <directionalLight position={[0, 2.5, -4]} intensity={1.2} color="#7fe7ff" />
+      <Figure
+        markers={markers}
+        breathingPeriod={breathingPeriod}
+        sex={sex}
+        child={child}
+        reduceMotion={reduceMotion}
+      />
     </Canvas>
   )
 }
@@ -109,11 +121,19 @@ export class BodyErrorBoundary extends Component {
   }
 }
 
-export default function CausalBody3D({ markers, breathingPeriod, fallback }) {
+export default function CausalBody3D({ markers, breathingPeriod, fallback, variant = {}, reduceMotion = false }) {
+  const sex = variant.sex === 'female' ? 'female' : 'male'
+  const child = Boolean(variant.child)
   return (
     <div className="causal-body3d">
       <BodyErrorBoundary fallback={fallback}>
-        <BodyCanvas markers={markers} breathingPeriod={breathingPeriod} />
+        <BodyCanvas
+          markers={markers}
+          breathingPeriod={breathingPeriod}
+          sex={sex}
+          child={child}
+          reduceMotion={reduceMotion}
+        />
       </BodyErrorBoundary>
     </div>
   )

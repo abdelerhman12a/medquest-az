@@ -65,3 +65,56 @@ export function regionsWithSigns(visibleSigns) {
 function clamp(v, lo, hi) {
   return Math.min(hi, Math.max(lo, v))
 }
+
+// Body proportions for the procedural figure (adult units: about 1 unit = 0.47 m, feet at
+// feetY, crown at crownY, chin at chinY, all on the same scale as the flat figure above).
+// The child is the adult figure scaled down with a larger head, so the proportions stay
+// human. Female adds narrower shoulders and wider hips. This is a visual cue, not anatomy.
+export const ADULT_BODY = Object.freeze({ feetY: -1.9, chinY: 1.4, crownY: 1.92 })
+
+export function figureVariantFromText(text) {
+  const t = String(text || '').toLowerCase()
+  const age = t.match(/(\d+)[\s-]*(year|yr|month)s?[\s-]*old/)
+  let child
+  if (age) child = age[2] === 'month' || Number(age[1]) < 12
+  else child = /\b(infant|toddler|baby|newborn|child|boy|girl)\b/.test(t)
+  const femaleCues = (t.match(/\b(girl|woman|female|she|her)\b/g) || []).length
+  const maleCues = (t.match(/\b(boy|man|male|he|his)\b/g) || []).length
+  return { sex: femaleCues > maleCues ? 'female' : 'male', child: Boolean(child) }
+}
+
+export function figureProportions(variant = {}) {
+  const female = variant.sex === 'female'
+  const child = Boolean(variant.child)
+  const scale = child ? 0.56 : 1
+  const headScale = child ? 1.45 : 1
+  const feetRoot = scale * ADULT_BODY.feetY
+  const crownRoot = scale * (ADULT_BODY.chinY + (ADULT_BODY.crownY - ADULT_BODY.chinY) * headScale)
+  const centerY = (feetRoot + crownRoot) / 2
+  return {
+    sex: female ? 'female' : 'male',
+    child,
+    female,
+    scale,
+    headScale,
+    centerY,
+    feetY: feetRoot - centerY,
+    chinY: scale * ADULT_BODY.chinY - centerY,
+    crownY: crownRoot - centerY,
+    shoulder: female ? 0.93 : 1,
+    hip: female ? 1.06 : 1,
+    chest: female ? 0.96 : 1,
+  }
+}
+
+// Where a flat-figure marker sits on the procedural body for a given variant. The marker
+// follows the same anatomy: below the chin it scales with the body, above it with the head.
+export function figureMarkerPosition(x, y, variant = {}) {
+  const adult = figurePointTo3D(x, y)
+  const P = figureProportions(variant)
+  const inHead = adult.y > ADULT_BODY.chinY
+  const yBody = inHead ? ADULT_BODY.chinY + (adult.y - ADULT_BODY.chinY) * P.headScale : adult.y
+  const xBody = inHead ? adult.x * P.headScale : adult.x
+  const frontZ = (inHead ? 0.2 * P.headScale : 0.2) * P.scale + 0.06
+  return { x: xBody * P.scale, y: yBody * P.scale - P.centerY, z: frontZ }
+}
