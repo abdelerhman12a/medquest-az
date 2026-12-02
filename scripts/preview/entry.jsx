@@ -63,6 +63,13 @@ function Preview() {
       <div className="preview-banner" role="note">
         Private preview of the current build. The 3D body is drawn from shapes in code and falls back to the flat figure if 3D is unavailable. The classic 3D exam room is not in this preview. Educational simulation only, not clinical decision support.
       </div>
+      {(path === '/' || path === '') && (
+        <div className="page">
+          <a href="/causal" className="card clickable" style={{display:'block',padding:'16px',fontSize:'16px',fontWeight:700,textAlign:'center',border:'2px solid #3ee6c4'}}>
+            Open the new cases with the 3D body (stages 1 to 6)
+          </a>
+        </div>
+      )}
       <Suspense fallback={<div className="page"><p className="small">Loading...</p></div>}>{page}</Suspense>
     </>
   )
