@@ -115,7 +115,7 @@ button { font: inherit; cursor: pointer; }
 .causal-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px; min-width: 0; }
 .causal-panel h2 { font-size: 16px; margin-bottom: 10px; }
 .causal-figure-wrap { width: 100%; max-width: 260px; margin: 0 auto 12px; position: static; }
-.causal-body3d { position: relative; width: 100%; max-width: 360px; height: min(400px, 64vh); margin: 0 auto 12px; border-radius: 12px; border: 1px solid var(--line); overflow: hidden; background: #050a18; }
+.causal-body3d { position: relative; width: 100%; max-width: 360px; height: min(400px, 64vh); margin: 0 auto 12px; border-radius: 12px; border: 1px solid var(--line); overflow: hidden; background: radial-gradient(ellipse at 50% 35%, #1d2d55 0%, #0b1430 58%, #050a18 100%); }
 .causal-body3d canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; }
 .causal-view-toggle { display: flex; gap: 8px; justify-content: center; margin-bottom: 10px; flex-wrap: wrap; }
 .small-opt { display: inline-block; width: auto; min-height: 44px; min-width: 44px; padding: 8px 14px; margin-bottom: 0; font-size: 14px; }

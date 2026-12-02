@@ -3,6 +3,7 @@
 // files, no textures from disk, nothing from /public. Markers come from figureMarkerPosition(),
 // the same list the flat figure and the sign list use. Breathing speed comes from the case
 // respiratory rate, and a gentle idle sway runs unless the member asked for reduced motion.
+// Sign cues (pale, flushed, sweaty, bluish, spots and so on) change the body; see bodyCues().
 // If WebGL fails, the error boundary shows the flat figure instead.
 import { Component, useEffect, useMemo } from 'react'
 import * as THREE from 'three'
@@ -31,11 +32,14 @@ function makeShadowTexture() {
   return tex
 }
 
-function Figure({ markers, breathingPeriod, sex, child, reduceMotion }) {
+function Figure({ markers, breathingPeriod, sex, child, cues, reduceMotion }) {
+  const cueKey = cues.join(',')
   const built = useMemo(() => {
     const shadowTexture = makeShadowTexture()
-    return { ...buildFigure({ sex, child }, { shadowTexture }), shadowTexture }
-  }, [sex, child])
+    const list = cueKey ? cueKey.split(',') : []
+    return { ...buildFigure({ sex, child }, { shadowTexture, cues: list }), shadowTexture }
+    // cueKey stands for cues: the figure is rebuilt only when the visible cues change.
+  }, [sex, child, cueKey]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => () => {
     disposeFigure(built)
@@ -51,10 +55,11 @@ function Figure({ markers, breathingPeriod, sex, child, reduceMotion }) {
     if (reduceMotion) return
     const t = state.clock.getElapsedTime()
     if (breathingPeriod) {
+      // Breathing lifts the chest and shoulders slightly; the head and legs stay still.
       const s = Math.sin((2 * Math.PI * t) / breathingPeriod)
-      built.upper.scale.set(1 + 0.008 * s, 1 + 0.02 * s, 1 + 0.012 * s)
+      built.chest.scale.set(1 + 0.012 * s, 1 + 0.025 * s, 1 + 0.018 * s)
     } else {
-      built.upper.scale.set(1, 1, 1)
+      built.chest.scale.set(1, 1, 1)
     }
     built.head.rotation.y = 0.05 * Math.sin(t * 0.5)
     built.head.rotation.x = 0.02 * Math.sin(t * 0.37)
@@ -67,7 +72,7 @@ function Figure({ markers, breathingPeriod, sex, child, reduceMotion }) {
       <primitive object={built.root} />
       {/* one marker per visible sign, placed in front of the body */}
       {placed.map(({ id, p }) => (
-        <mesh key={id} position={[p.x, p.y, p.z]} name={`sign-${id}`}>
+        <mesh key={id} position={[p.x, p.y, p.z]} name={`sign-${id}`} castShadow={false}>
           <sphereGeometry args={[0.055, 16, 12]} />
           <meshStandardMaterial color={MARK} emissive={MARK} emissiveIntensity={0.6} />
         </mesh>
@@ -76,27 +81,43 @@ function Figure({ markers, breathingPeriod, sex, child, reduceMotion }) {
   )
 }
 
-export function BodyCanvas({ markers, breathingPeriod, sex, child, reduceMotion }) {
+export function BodyCanvas({ markers, breathingPeriod, sex, child, cues = [], reduceMotion }) {
   // A child is about 0.56 of adult height, so the camera comes closer to fill the same frame.
   const distance = child ? 5.3 : 8.2
   return (
     <Canvas
+      shadows
       camera={{ position: [0, 0.05, distance], fov: 30 }}
       dpr={[1, 1.5]}
-      gl={{ antialias: true, powerPreference: 'low-power' }}
+      gl={{ antialias: true, alpha: true, powerPreference: 'low-power' }}
       aria-label="Patient body, drawn in 3D"
       role="img"
     >
-      {/* soft sky and ground light, a warm key, a cool fill and a cyan rim */}
-      <hemisphereLight args={['#cfe3ff', '#1a2440', 0.7]} />
-      <directionalLight position={[2.5, 3.5, 4]} intensity={1.6} color="#fff4e8" />
+      {/* soft sky and ground light, a warm key with a soft shadow, a cool fill and a cyan rim */}
+      <hemisphereLight args={['#dbe9ff', '#1a2440', 0.75]} />
+      <directionalLight
+        position={[2.5, 3.5, 4]}
+        intensity={1.5}
+        color="#fff4e8"
+        castShadow
+        shadow-mapSize-width={512}
+        shadow-mapSize-height={512}
+        shadow-camera-left={-2}
+        shadow-camera-right={2}
+        shadow-camera-top={3}
+        shadow-camera-bottom={-3}
+        shadow-camera-near={1}
+        shadow-camera-far={12}
+        shadow-bias={-0.0008}
+      />
       <directionalLight position={[-3, 1.5, 3]} intensity={0.55} color="#a8c8ff" />
-      <directionalLight position={[0, 2.5, -4]} intensity={1.2} color="#7fe7ff" />
+      <directionalLight position={[0, 2.5, -4]} intensity={1.1} color="#7fe7ff" />
       <Figure
         markers={markers}
         breathingPeriod={breathingPeriod}
         sex={sex}
         child={child}
+        cues={cues}
         reduceMotion={reduceMotion}
       />
     </Canvas>
@@ -121,7 +142,7 @@ export class BodyErrorBoundary extends Component {
   }
 }
 
-export default function CausalBody3D({ markers, breathingPeriod, fallback, variant = {}, reduceMotion = false }) {
+export default function CausalBody3D({ markers, breathingPeriod, fallback, variant = {}, cues = [], reduceMotion = false }) {
   const sex = variant.sex === 'female' ? 'female' : 'male'
   const child = Boolean(variant.child)
   return (
@@ -132,6 +153,7 @@ export default function CausalBody3D({ markers, breathingPeriod, fallback, varia
           breathingPeriod={breathingPeriod}
           sex={sex}
           child={child}
+          cues={cues}
           reduceMotion={reduceMotion}
         />
       </BodyErrorBoundary>

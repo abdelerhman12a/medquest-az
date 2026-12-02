@@ -118,3 +118,33 @@ export function figureMarkerPosition(x, y, variant = {}) {
   const frontZ = (inHead ? 0.2 * P.headScale : 0.2) * P.scale + 0.06
   return { x: xBody * P.scale, y: yBody * P.scale - P.centerY, z: frontZ }
 }
+
+// Visible-sign cues for the 3D body. Each cue is a short visual change (paler skin, a flush,
+// sweat beads, bluish lips, yellow tint, rose spots, purple spots, sunken eyes, neck nodes,
+// a bull neck). The cue names come from the sign wording in the case, so a case needs no
+// extra data. Only signs that are visible now count. Returns a sorted list of cue names.
+export const BODY_CUES = Object.freeze([
+  'pallor', 'flush', 'sweat', 'cyanosis', 'jaundice', 'roseSpots', 'purpura', 'sunkenEyes', 'neckNodes', 'bullNeck',
+])
+
+const CUE_WORDS = [
+  ['pallor', /\b(pale|pallor|ashen)\b/],
+  ['flush', /\bflush/],
+  ['sweat', /\bsweat/],
+  ['cyanosis', /\b(dusky|mottled|cyanos|cyanot)/],
+  ['jaundice', /\b(jaundic|yellow|icteric)/],
+  ['roseSpots', /\brose[ -]?(coloured|colored)?[ -]?spots?\b/],
+  ['purpura', /\bpurp/],
+  ['sunkenEyes', /\bsunken eyes?\b/],
+  ['neckNodes', /\b(lymph|lumps?|nodes?)\b/],
+  ['bullNeck', /\b(bull neck|swollen neck)\b/],
+]
+
+export function bodyCues(visibleSigns = []) {
+  const found = new Set()
+  for (const s of visibleSigns) {
+    const text = `${s.label || ''} ${s.text || ''}`.toLowerCase()
+    for (const [cue, pattern] of CUE_WORDS) if (pattern.test(text)) found.add(cue)
+  }
+  return BODY_CUES.filter(c => found.has(c))
+}

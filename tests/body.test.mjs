@@ -5,7 +5,9 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import * as THREE from 'three'
 import { markerPlacements, figurePointTo3D, breathingPeriodSeconds, webglAvailable, FIGURE, figureVariantFromText, figureProportions, figureMarkerPosition } from '../src/engine/body.js'
-import { buildFigure, ringLoft } from '../components/body/buildBody.js'
+import { buildFigure, disposeFigure, ringLoft } from '../components/body/buildBody.js'
+import { bodyCues, BODY_CUES } from '../src/engine/body.js'
+import { CAUSAL_BY_ID } from '../src/cases/causal/index.js'
 import { createRun } from '../src/engine/run.js'
 import { bodySignState } from '../src/engine/signs.js'
 import { ehecHus } from '../src/cases/causal/ehec-hus.js'
@@ -142,4 +144,58 @@ test('forearm abscess draft still produces a valid sign list', () => {
   const body = bodySignState(createRun(forearmAbscess, 1))
   assert.ok(Array.isArray(body.visible))
   assert.equal(markerPlacements(body.visible).length, body.visible.length)
+})
+
+const allSigns = id => CAUSAL_BY_ID[id].signs.map(x => ({ ...x, visible: true }))
+
+test('sign wording maps to body cues on the real causal cases', () => {
+  assert.deepEqual(bodyCues([]), [])
+  assert.ok(bodyCues(allSigns('meningococcemia')).includes('purpura'))
+  assert.ok(bodyCues(allSigns('meningococcemia')).includes('cyanosis'))
+  assert.ok(bodyCues(allSigns('tuberculosis')).includes('pallor'))
+  assert.ok(bodyCues(allSigns('tuberculosis')).includes('sweat'))
+  assert.ok(bodyCues(allSigns('typhoid')).includes('roseSpots'))
+  assert.ok(bodyCues(allSigns('diphtheria')).includes('bullNeck'))
+  // a blue-green discharge is not a bluish body
+  assert.ok(!bodyCues(allSigns('pseudomonas-burn')).includes('cyanosis'))
+  for (const name of bodyCues(allSigns('tuberculosis'))) assert.ok(BODY_CUES.includes(name))
+})
+
+test('cues come from the visible list only (the case passes body.visible)', () => {
+  const run = createRun(CAUSAL_BY_ID.tuberculosis, 1)
+  const body = bodySignState(run)
+  assert.deepEqual(bodyCues([]), [])
+  const fromVisible = bodyCues(body.visible)
+  for (const name of fromVisible) assert.ok(BODY_CUES.includes(name))
+})
+
+const skinOf = built => built.root.getObjectByName('cranium').material
+
+test('pallor makes the skin paler than the default skin', () => {
+  const plain = buildFigure({ sex: 'male' }, {})
+  const pale = buildFigure({ sex: 'male' }, { cues: ['pallor'] })
+  const lum = c => c.r + c.g + c.b
+  assert.ok(lum(skinOf(pale).color) > lum(skinOf(plain).color))
+  disposeFigure(plain)
+  disposeFigure(pale)
+})
+
+test('sign cues add their visual parts and leave others out', () => {
+  const built = buildFigure({ sex: 'female' }, { cues: ['roseSpots', 'purpura', 'sweat', 'sunkenEyes', 'neckNodes', 'flush'] })
+  const names = new Set()
+  built.root.traverse(o => names.add(o.name))
+  assert.ok(names.has('rose-spot'))
+  assert.ok(names.has('purpura'))
+  assert.ok(names.has('sweat-bead'))
+  assert.ok(names.has('neck-node-l'))
+  assert.ok(names.has('blush-l'))
+  assert.ok(built.chest && built.chest.name === 'chest')
+  const plain = buildFigure({ sex: 'male' }, {})
+  const plainNames = new Set()
+  plain.root.traverse(o => plainNames.add(o.name))
+  assert.ok(!plainNames.has('rose-spot'))
+  assert.ok(!plainNames.has('sweat-bead'))
+  assert.equal(plain.root.getObjectByName('blush-l').visible, false)
+  disposeFigure(built)
+  disposeFigure(plain)
 })

@@ -6,7 +6,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { CAUSAL_CASES, CAUSAL_BY_ID } from '../src/cases/causal/index.js'
 import { createRun, step, rewind, activeSteps, actionById, compareWithPreferred, stateOf } from '../src/engine/run.js'
 import { bodySignState, revealHidden } from '../src/engine/signs.js'
-import { markerPlacements, breathingPeriodSeconds, webglAvailable, figureVariantFromText } from '../src/engine/body.js'
+import { markerPlacements, breathingPeriodSeconds, webglAvailable, figureVariantFromText, bodyCues } from '../src/engine/body.js'
 import CausalBody3D from './CausalBody3D.jsx'
 
 const PHASES = [
@@ -41,7 +41,7 @@ function BodyFigure({ markers }) {
 
 // Shows the 3D body when WebGL works, and the flat figure otherwise or on request.
 // The flat figure is always one tap away, and it is the fallback if 3D fails.
-function BodyView({ markers, breathingPeriod, variant, reduceMotion }) {
+function BodyView({ markers, breathingPeriod, variant, cues, reduceMotion }) {
   const [view, setView] = useState('flat')
   const [webgl, setWebgl] = useState(false)
   useEffect(() => {
@@ -57,7 +57,7 @@ function BodyView({ markers, breathingPeriod, variant, reduceMotion }) {
         <button className="opt small-opt" aria-pressed={view === 'flat'} onClick={() => setView('flat')}>Flat figure</button>
       </div>
       {view === '3d' && webgl
-        ? <CausalBody3D markers={markers} breathingPeriod={breathingPeriod} variant={variant} reduceMotion={reduceMotion} fallback={flat} />
+        ? <CausalBody3D markers={markers} breathingPeriod={breathingPeriod} variant={variant} cues={cues} reduceMotion={reduceMotion} fallback={flat} />
         : <div className="causal-figure-wrap">{flat}</div>}
     </div>
   )
@@ -88,6 +88,8 @@ export function CausalCase({ caseId, seed = 1 }) {
 
   const body = useMemo(() => (run ? bodySignState(run) : null), [run])
   const markers = useMemo(() => (body ? markerPlacements(body.visible) : []), [body])
+  // Visual cues for the 3D body (pale, sweaty, spots...) come from the visible sign wording.
+  const cues = useMemo(() => (body ? bodyCues(body.visible) : []), [body])
   // Reduced motion: no breathing animation in the 3D body (the rate is still shown as a number).
   const reduceMotion = typeof window !== 'undefined' && Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const breathingPeriod = !reduceMotion && body && body.vitals ? breathingPeriodSeconds(body.vitals.rr) : null
@@ -130,7 +132,7 @@ export function CausalCase({ caseId, seed = 1 }) {
       <div className="causal-grid">
         <section className="causal-panel" aria-labelledby="signs-h">
           <h2 id="signs-h">What you can see</h2>
-          <BodyView markers={markers} breathingPeriod={breathingPeriod} variant={variant} reduceMotion={reduceMotion} />
+          <BodyView markers={markers} breathingPeriod={breathingPeriod} variant={variant} cues={cues} reduceMotion={reduceMotion} />
           {body.visible.length === 0 && <p className="small">Nothing abnormal is visible yet.</p>}
           <ol className="causal-signs">
             {markers.map(m => <li key={m.id} value={m.number}><b>{m.label}.</b> {m.text}</li>)}

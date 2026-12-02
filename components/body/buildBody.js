@@ -1,21 +1,34 @@
-// Procedural body for the causal player, built in code only. Every shape is either a ring loft
-// (a smooth tube with elliptical rings, for torso, neck, limbs, shirt and trousers), a scaled
-// sphere (head, hands, feet, features) or a small primitive. No model file, image, texture
-// file or loader is used. Coordinates are adult body units (about 1 unit = 0.47 m, feet near
-// y = -1.9, crown near y = 1.92). Child and female variants come from figureProportions().
+// Procedural body for the causal player, built in code only. Every shape is one of: a ring loft
+// (a smooth tube with elliptical rings, for torso, neck, limbs, gown and trousers), a scaled
+// sphere (head, face features, hands, feet, decals) or a capsule (fingers). No model file, image,
+// texture file or loader is used. Coordinates are adult body units (about 1 unit = 0.47 m, feet
+// near y = -1.9, crown near y = 1.92). Child and female variants come from figureProportions().
+// Visible signs add small visual cues (pale, flushed, sweaty, bluish, yellow, spots, sunken
+// eyes, neck nodes, bull neck) through the `cues` option; see bodyCues() in src/engine/body.js.
 import * as THREE from 'three'
 import { figureProportions, ADULT_BODY } from '../../src/engine/body.js'
 
 export const PALETTE = Object.freeze({
-  skin: '#d9a783',
+  skin: '#d6a27f',
+  pallor: '#e6d5c8',
+  blush: '#d9574f',
+  jaundice: '#d8b44a',
+  cyanosis: '#7d8bb5',
   hairMale: '#2b2019',
   hairFemale: '#2a1c16',
-  shirt: '#2f7f8c',
-  trousers: '#33405a',
+  gown: '#a9d3df',
+  trousers: '#3b4a64',
   shoe: '#1d2230',
-  white: '#f2efe8',
-  iris: '#2d2a33',
-  lip: '#9b5b52',
+  sclera: '#efe9df',
+  scleraJaundice: '#e8d46a',
+  iris: '#4a3322',
+  pupil: '#120d0b',
+  lip: '#a25f57',
+  lipCyanosis: '#4f4d7a',
+  lipLine: '#6e3a35',
+  rose: '#e0877a',
+  purple: '#5b2a6e',
+  sweat: '#e8f6ff',
 })
 
 const PIVOT = 0.7 // chest breathing pivot (absolute body units)
@@ -67,7 +80,7 @@ export function ringLoft(rings, segments = 28) {
 }
 
 function ellipsoid(rx, ry, rz, material, pos = [0, 0, 0], rot = null, name) {
-  const mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20), material)
+  const mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), material)
   mesh.scale.set(rx, ry, rz)
   mesh.position.set(pos[0], pos[1], pos[2])
   if (rot) mesh.rotation.set(rot[0], rot[1], rot[2])
@@ -81,30 +94,71 @@ function mesh(geometry, material, name) {
   return m
 }
 
-function materials(P) {
+// The skin colour the cues ask for. Each cue is a small, plain shift toward a colour.
+export function skinColorFor(cues = []) {
+  const c = new THREE.Color(PALETTE.skin)
+  if (cues.includes('pallor')) c.lerp(new THREE.Color(PALETTE.pallor), 0.45)
+  if (cues.includes('flush')) c.lerp(new THREE.Color(PALETTE.blush), 0.12)
+  if (cues.includes('jaundice')) c.lerp(new THREE.Color(PALETTE.jaundice), 0.35)
+  if (cues.includes('cyanosis')) c.lerp(new THREE.Color(PALETTE.cyanosis), 0.2)
+  return c
+}
+
+function materials(P, cues) {
   const std = (color, roughness, extra) => new THREE.MeshStandardMaterial({ color, roughness, metalness: 0, ...extra })
+  const skinColor = skinColorFor(cues)
+  // Skin: a soft sheen and a faint warm glow give a light, subsurface-like edge without textures.
+  const skin = new THREE.MeshPhysicalMaterial({
+    color: skinColor,
+    roughness: 0.52,
+    metalness: 0,
+    sheen: 0.35,
+    sheenRoughness: 0.45,
+    sheenColor: new THREE.Color('#ffc9ae'),
+    emissive: new THREE.Color('#2a1008'),
+    emissiveIntensity: 0.12,
+  })
+  const shade = skinColor.clone().lerp(new THREE.Color('#000000'), 0.35)
+  const sweat = new THREE.MeshPhysicalMaterial({
+    color: PALETTE.sweat,
+    roughness: 0.08,
+    clearcoat: 1,
+    clearcoatRoughness: 0.05,
+    transparent: true,
+    opacity: 0.85,
+  })
   return {
-    skin: std(PALETTE.skin, 0.5),
-    hair: std(P.female ? PALETTE.hairFemale : PALETTE.hairMale, 0.75),
-    shirt: std(PALETTE.shirt, 0.72),
-    trousers: std(PALETTE.trousers, 0.8),
+    skin,
+    skinShade: new THREE.MeshStandardMaterial({ color: shade, roughness: 0.6, metalness: 0 }),
+    hair: std(P.female ? PALETTE.hairFemale : PALETTE.hairMale, 0.7),
+    gown: std(PALETTE.gown, 0.85),
+    trousers: std(PALETTE.trousers, 0.85),
     shoe: std(PALETTE.shoe, 0.45),
-    white: std(PALETTE.white, 0.3),
-    iris: std(PALETTE.iris, 0.25),
-    lip: std(PALETTE.lip, 0.45),
+    sclera: std(cues.includes('jaundice') ? PALETTE.scleraJaundice : PALETTE.sclera, 0.25),
+    iris: std(PALETTE.iris, 0.3),
+    pupil: std(PALETTE.pupil, 0.2),
+    lip: std(cues.includes('cyanosis') ? PALETTE.lipCyanosis : PALETTE.lip, 0.4),
+    lipLine: std(PALETTE.lipLine, 0.5),
+    sweat,
+    blush: new THREE.MeshBasicMaterial({ color: PALETTE.blush, transparent: true, opacity: 0.32, depthWrite: false }),
+    rose: std(PALETTE.rose, 0.6),
+    purple: std(PALETTE.purple, 0.6),
+    shadow: new THREE.ShadowMaterial({ opacity: 0.28 }),
   }
 }
 
 // Torso rings in absolute body units. Female and child variants adjust width only.
 function torsoRings(P) {
   const base = [
-    { y: 1.26, rx: 0.22, rz: 0.13 },
-    { y: 1.2, rx: 0.33, rz: 0.155 },
-    { y: 1.1, rx: 0.36, rz: 0.19 },
-    { y: 0.92, rx: 0.345, rz: 0.19 },
-    { y: 0.7, rx: 0.32, rz: 0.17 },
-    { y: 0.46, rx: 0.285, rz: 0.15 },
-    { y: 0.24, rx: 0.31, rz: 0.165 },
+    { y: 1.25, rx: 0.16, rz: 0.11 },
+    { y: 1.2, rx: 0.31, rz: 0.15 },
+    { y: 1.12, rx: 0.36, rz: 0.18 },
+    { y: 1.0, rx: 0.36, rz: 0.195 },
+    { y: 0.86, rx: 0.345, rz: 0.19 },
+    { y: 0.7, rx: 0.315, rz: 0.17 },
+    { y: 0.5, rx: 0.285, rz: 0.15 },
+    { y: 0.32, rx: 0.3, rz: 0.158 },
+    { y: 0.2, rx: 0.33, rz: 0.17 },
     { y: 0.06, rx: 0.345, rz: 0.18 },
     { y: -0.1, rx: 0.31, rz: 0.165 },
   ]
@@ -112,6 +166,17 @@ function torsoRings(P) {
     const f = r.y >= 1.1 ? P.shoulder : r.y < 0.3 ? P.hip : P.chest
     return { y: r.y, rx: r.rx * f, rz: r.rz }
   })
+}
+
+// Front surface depth of the gown at height y (absolute body units), used to seat rose spots.
+function gownFront(y, P) {
+  const rings = torsoRings(P).filter(r => r.y >= 0.06).sort((a, b) => a.y - b.y)
+  for (let i = 0; i < rings.length - 1; i++) {
+    const a = rings[i]
+    const b = rings[i + 1]
+    if (y >= a.y && y <= b.y) return a.rz + ((y - a.y) / (b.y - a.y)) * (b.rz - a.rz) + 0.02
+  }
+  return rings[0].rz + 0.02
 }
 
 function legRings(side, P) {
@@ -129,44 +194,70 @@ function legRings(side, P) {
   ]
 }
 
-function buildHead(m, P) {
+function buildHead(m, P, cues) {
   const head = new THREE.Group()
   head.name = 'head'
   // The head pivots at the chin, so a larger child head grows upward and the neck stays put.
   head.position.set(0, CHIN, 0)
   head.scale.setScalar(P.headScale)
-  const rel = y => y - CHIN
-  head.add(ellipsoid(0.155, 0.2, 0.19, m.skin, [0, rel(1.72), 0], null, 'cranium'))
-  head.add(ellipsoid(0.125, 0.16, 0.15, m.skin, [0, rel(1.56), 0.02], null, 'jaw'))
-  head.add(ellipsoid(0.03, 0.055, 0.035, m.skin, [-0.155, rel(1.69), 0], null, 'ear-l'))
-  head.add(ellipsoid(0.03, 0.055, 0.035, m.skin, [0.155, rel(1.69), 0], null, 'ear-r'))
-  const nose = mesh(new THREE.ConeGeometry(0.03, 0.075, 14), m.skin, 'nose')
-  nose.position.set(0, rel(1.665), 0.2)
-  nose.rotation.x = Math.PI / 2
-  head.add(nose)
+  const r = y => y - CHIN
+  const skin = m.skin
+  // Skull and face: a rounded cranium, a jaw that narrows to the chin, cheeks and a brow ridge.
+  head.add(ellipsoid(0.15, 0.2, 0.178, skin, [0, r(1.72), -0.01], null, 'cranium'))
+  head.add(ellipsoid(0.118, 0.15, 0.13, skin, [0, r(1.56), 0.025], null, 'jaw'))
+  head.add(ellipsoid(0.055, 0.045, 0.045, skin, [0, r(1.45), 0.13], null, 'chin'))
   for (const s of [-1, 1]) {
-    head.add(ellipsoid(0.028, 0.017, 0.012, m.white, [s * 0.058, rel(1.72), 0.165], null, `eye-${s < 0 ? 'l' : 'r'}`))
-    head.add(ellipsoid(0.012, 0.012, 0.01, m.iris, [s * 0.058, rel(1.72), 0.18], null, `iris-${s < 0 ? 'l' : 'r'}`))
-    const brow = mesh(new THREE.BoxGeometry(0.05, 0.011, 0.012), m.hair, `brow-${s < 0 ? 'l' : 'r'}`)
-    brow.position.set(s * 0.058, rel(1.77), 0.168)
-    brow.rotation.z = -s * 0.12
-    head.add(brow)
+    const side = s < 0 ? 'l' : 'r'
+    head.add(ellipsoid(0.042, 0.032, 0.03, skin, [s * 0.088, r(1.6), 0.105], null, `cheek-${side}`))
+    head.add(ellipsoid(0.026, 0.05, 0.03, skin, [s * 0.148, r(1.685), -0.005], null, `ear-${side}`))
+    head.add(ellipsoid(0.012, 0.03, 0.014, m.skinShade, [s * 0.152, r(1.685), 0.01], null, `ear-inner-${side}`))
   }
-  const mouth = mesh(new THREE.BoxGeometry(0.045, 0.008, 0.01), m.lip, 'mouth')
-  mouth.position.set(0, rel(1.5), 0.16)
-  head.add(mouth)
-  // Hair: a dome that ends at the hairline. Female hair adds a volume behind the head to the shoulders.
-  const dome = new THREE.SphereGeometry(1, 32, 18, 0, Math.PI * 2, 0, Math.PI * 0.42)
-  const hair = mesh(dome, m.hair, 'hair-cap')
-  hair.scale.set(0.168, 0.21, 0.2)
-  hair.position.set(0, rel(1.79), -0.005)
+  head.add(ellipsoid(0.12, 0.022, 0.03, skin, [0, r(1.765), 0.145], null, 'brow-ridge'))
+  // Nose: bridge, tip and two nostrils.
+  head.add(ellipsoid(0.02, 0.055, 0.028, skin, [0, r(1.66), 0.165], [0.25, 0, 0], 'nose-bridge'))
+  head.add(ellipsoid(0.03, 0.026, 0.03, skin, [0, r(1.615), 0.178], null, 'nose-tip'))
+  for (const s of [-1, 1]) {
+    head.add(ellipsoid(0.009, 0.006, 0.006, m.skinShade, [s * 0.016, r(1.608), 0.19], null, `nostril-${s < 0 ? 'l' : 'r'}`))
+  }
+  // Eyes: a white eyeball, an iris and pupil, and a relaxed upper lid that hides the top quarter.
+  for (const s of [-1, 1]) {
+    const side = s < 0 ? 'l' : 'r'
+    head.add(ellipsoid(0.028, 0.016, 0.013, m.sclera, [s * 0.058, r(1.725), 0.158], null, `eye-${side}`))
+    head.add(ellipsoid(0.0105, 0.0105, 0.008, m.iris, [s * 0.058, r(1.725), 0.169], null, `iris-${side}`))
+    head.add(ellipsoid(0.005, 0.005, 0.004, m.pupil, [s * 0.058, r(1.725), 0.176], null, `pupil-${side}`))
+    head.add(ellipsoid(0.031, 0.011, 0.017, skin, [s * 0.058, r(1.752), 0.158], null, `lid-${side}`))
+    const socket = ellipsoid(0.034, 0.02, 0.018, m.skinShade, [s * 0.058, r(1.7), 0.14], null, `socket-${side}`)
+    socket.visible = cues.includes('sunkenEyes')
+    head.add(socket)
+    head.add(ellipsoid(0.048, 0.01, 0.014, m.hair, [s * 0.06, r(1.772), 0.155], [0, 0, -s * 0.12], `brow-${side}`))
+    const blush = ellipsoid(0.03, 0.012, 0.008, m.blush, [s * 0.085, r(1.6), 0.15], null, `blush-${side}`)
+    blush.visible = cues.includes('flush')
+    head.add(blush)
+  }
+  // Mouth: upper and lower lip with a dark line between them.
+  head.add(ellipsoid(0.038, 0.009, 0.012, m.lip, [0, r(1.508), 0.158], null, 'lip-upper'))
+  head.add(ellipsoid(0.04, 0.011, 0.014, m.lip, [0, r(1.49), 0.152], null, 'lip-lower'))
+  head.add(ellipsoid(0.034, 0.002, 0.008, m.lipLine, [0, r(1.499), 0.165], null, 'mouth-line'))
+  // Hair: a close cap that ends above the brows. Female hair adds a mass behind the head and two
+  // side locks that fall toward the shoulders.
+  const cap = new THREE.SphereGeometry(1, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.3)
+  const hair = mesh(cap, m.hair, 'hair-cap')
+  hair.scale.set(0.158, 0.21, 0.19)
+  hair.position.set(0, r(1.72), -0.01)
   head.add(hair)
   if (P.female) {
-    const back = new THREE.SphereGeometry(1, 28, 18, Math.PI * 0.85, Math.PI * 1.3, Math.PI * 0.2, Math.PI * 0.6)
-    const volume = mesh(back, m.hair, 'hair-back')
-    volume.scale.set(0.18, 0.34, 0.16)
-    volume.position.set(0, rel(1.5), -0.06)
-    head.add(volume)
+    head.add(ellipsoid(0.17, 0.3, 0.12, m.hair, [0, r(1.5), -0.1], null, 'hair-back'))
+    for (const s of [-1, 1]) {
+      head.add(ellipsoid(0.04, 0.22, 0.06, m.hair, [s * 0.135, r(1.56), -0.03], null, `hair-lock-${s < 0 ? 'l' : 'r'}`))
+    }
+  }
+  // Sweat beads on the forehead, temple and upper lip.
+  if (cues.includes('sweat')) {
+    const beadGeo = new THREE.SphereGeometry(0.011, 10, 8)
+    for (const [x, y, z] of [[-0.07, 0.42, 0.152], [0.09, 0.38, 0.156], [0.0, 0.47, 0.138], [-0.03, 0.1, 0.168]]) {
+      head.add(mesh(beadGeo, m.sweat, 'sweat-bead'))
+      head.children[head.children.length - 1].position.set(x, y, z)
+    }
   }
   return head
 }
@@ -176,19 +267,20 @@ function buildArm(side, m, P) {
   shoulder.name = side < 0 ? 'arm-l' : 'arm-r'
   shoulder.position.set(side * SHOULDER_X, SHOULDER_Y, 0)
   shoulder.rotation.z = side * 0.1
-  shoulder.add(ellipsoid(0.105, 0.1, 0.1, m.shirt, [0, 0, 0]))
+  // Deltoid cap and a short gown sleeve over the top of the upper arm.
+  shoulder.add(ellipsoid(0.112, 0.105, 0.11, m.gown, [0, 0.01, 0]))
   const sleeve = ringLoft([
-    { y: 0.02, rx: 0.112, rz: 0.112 },
-    { y: -0.2, rx: 0.108, rz: 0.108 },
+    { y: 0.03, rx: 0.118, rz: 0.114 },
+    { y: -0.14, rx: 0.114, rz: 0.11 },
+    { y: -0.3, rx: 0.106, rz: 0.102 },
     { y: -0.36, rx: 0.1, rz: 0.1 },
-    { y: -0.42, rx: 0.094, rz: 0.094 },
   ])
-  shoulder.add(mesh(sleeve, m.shirt, 'sleeve'))
+  shoulder.add(mesh(sleeve, m.gown, 'sleeve'))
   const upper = ringLoft([
-    { y: 0.0, rx: 0.09, rz: 0.09 },
-    { y: -0.2, rx: 0.085, rz: 0.085 },
-    { y: -0.4, rx: 0.072, rz: 0.072 },
-    { y: -0.6, rx: 0.062, rz: 0.062 },
+    { y: 0.0, rx: 0.09, rz: 0.092 },
+    { y: -0.2, rx: 0.084, rz: 0.086 },
+    { y: -0.4, rx: 0.072, rz: 0.073 },
+    { y: -0.6, rx: 0.062, rz: 0.063 },
   ])
   shoulder.add(mesh(upper, m.skin, 'upper-arm'))
   const elbow = new THREE.Group()
@@ -202,27 +294,39 @@ function buildArm(side, m, P) {
     { y: -0.56, rx: 0.042, rz: 0.042 },
   ])
   elbow.add(mesh(forearm, m.skin, 'forearm'))
+  // Hand: a palm, four capsule fingers and a thumb.
   const hand = new THREE.Group()
   hand.name = 'hand'
   hand.position.set(0, -0.56, 0)
-  hand.add(ellipsoid(0.052, 0.075, 0.028, m.skin, [0, -0.08, 0]))
-  hand.add(ellipsoid(0.046, 0.07, 0.024, m.skin, [0, -0.22, 0]))
-  hand.add(ellipsoid(0.024, 0.05, 0.024, m.skin, [side * 0.045, -0.1, 0.012], [0, 0, -side * 0.35]))
+  hand.add(ellipsoid(0.05, 0.07, 0.026, m.skin, [0, -0.09, 0], null, 'palm'))
+  for (const x of [-0.03, -0.01, 0.011, 0.031]) {
+    const finger = mesh(new THREE.CapsuleGeometry(0.0125, 0.05, 4, 8), m.skin, 'finger')
+    finger.position.set(x, -0.2, 0)
+    hand.add(finger)
+  }
+  const thumb = mesh(new THREE.CapsuleGeometry(0.014, 0.045, 4, 8), m.skin, 'thumb')
+  thumb.position.set(side * 0.05, -0.1, 0.005)
+  thumb.rotation.z = -side * 0.6
+  hand.add(thumb)
   elbow.add(hand)
   shoulder.add(elbow)
   return shoulder
 }
 
 // Builds the full figure for a variant. Returns the root plus the parts that animate.
+// extras.cues: list of visible-sign cue names (see bodyCues). extras.shadowTexture: optional.
 export function buildFigure(variant = {}, extras = {}) {
   const P = figureProportions(variant)
-  const m = materials(P)
+  const cues = extras.cues || []
+  const m = materials(P, cues)
+  // Root sits at the world origin, so markers, floor and contact glow share one frame. The body
+  // group is lifted by centerY so the figure stands centred on the origin.
   const root = new THREE.Group()
   root.name = 'figure'
-  root.position.y = -P.centerY
 
   const body = new THREE.Group()
   body.scale.setScalar(P.scale)
+  body.position.y = -P.centerY
   root.add(body)
 
   // Lower body: trousers from the hips down, shoes and ankles. Stays still.
@@ -236,44 +340,79 @@ export function buildFigure(variant = {}, extras = {}) {
       { y: -1.8, rx: 0.066, rz: 0.07, cx: side * HIP_X },
     ]), m.skin, `ankle-${side < 0 ? 'l' : 'r'}`))
     body.add(ellipsoid(0.085, 0.065, 0.17, m.shoe, [side * HIP_X, -1.84, 0.06], null, `shoe-${side < 0 ? 'l' : 'r'}`))
+    if (cues.includes('purpura')) {
+      // Purple spots show on the ankles, where skin is visible below the trousers.
+      for (const [dx, dy] of [[-0.03, -1.66], [0.02, -1.7], [-0.01, -1.74], [0.035, -1.76]]) {
+        body.add(ellipsoid(0.018, 0.018, 0.006, m.purple, [side * HIP_X + dx, dy, 0.08], null, 'purpura'))
+      }
+    }
   }
 
-  // Upper body: shirt, neck, head, arms. Breathing and the idle sway act on this group.
+  // Upper body: gown top, neck, head, arms. Breathing acts on the chest group.
   const upper = new THREE.Group()
   upper.name = 'upper'
   upper.position.y = PIVOT
   body.add(upper)
-  const shirtRings = torsoRings(P).filter(r => r.y >= 0.06).map(r => ({ y: r.y - PIVOT, rx: r.rx + 0.022, rz: r.rz + 0.02 }))
-  upper.add(mesh(ringLoft(shirtRings), m.shirt, 'shirt'))
+  const chest = new THREE.Group()
+  chest.name = 'chest'
+  upper.add(chest)
+  const gownRings = torsoRings(P).filter(r => r.y >= 0.06).map(r => ({ y: r.y - PIVOT, rx: r.rx + 0.022, rz: r.rz + 0.02 }))
+  chest.add(mesh(ringLoft(gownRings), m.gown, 'gown'))
+  if (cues.includes('roseSpots')) {
+    // Rose spots on the trunk, seated on the gown front.
+    for (const [x, y] of [[-0.1, 0.9], [0.05, 0.84], [0.12, 0.7], [-0.07, 0.64], [0.02, 0.56], [-0.12, 0.5], [0.09, 0.45]]) {
+      const z = gownFront(y, P) * 0.94 + 0.004
+      chest.add(ellipsoid(0.02, 0.02, 0.005, m.rose, [x, y - PIVOT, z], null, 'rose-spot'))
+    }
+  }
+  const neckFlare = cues.includes('bullNeck') ? 1.3 : 1
   const neck = ringLoft([
-    { y: 1.14 - PIVOT, rx: 0.13, rz: 0.125 },
-    { y: 1.3 - PIVOT, rx: 0.085, rz: 0.09 },
+    { y: 1.14 - PIVOT, rx: 0.13 * neckFlare, rz: 0.125 * neckFlare },
+    { y: 1.3 - PIVOT, rx: 0.085 * neckFlare, rz: 0.09 * neckFlare },
     { y: 1.47 - PIVOT, rx: 0.078, rz: 0.082 },
   ])
-  upper.add(mesh(neck, m.skin, 'neck'))
-  const head = buildHead(m, P)
+  chest.add(mesh(neck, m.skin, 'neck'))
+  if (cues.includes('neckNodes')) {
+    for (const s of [-1, 1]) {
+      chest.add(ellipsoid(0.03, 0.03, 0.03, m.skin, [s * 0.1, 1.3 - PIVOT, 0.06], null, `neck-node-${s < 0 ? 'l' : 'r'}`))
+    }
+  }
+  const head = buildHead(m, P, cues)
   head.position.y -= PIVOT
   upper.add(head)
   const armL = buildArm(-1, m, P)
   const armR = buildArm(1, m, P)
   armL.position.y -= PIVOT
   armR.position.y -= PIVOT
-  upper.add(armL, armR)
+  chest.add(armL, armR)
 
-  // Contact shadow under the feet, painted by the caller's texture when given.
+  // Contact glow under the feet (painted by the caller's texture when given), and a soft
+  // shadow from the key light on the floor plane.
   if (extras.shadowTexture) {
-    const shadow = new THREE.Mesh(
-      new THREE.PlaneGeometry(1.25 * P.scale / 0.56 * (P.child ? 0.8 : 1), 0.5),
+    const glow = new THREE.Mesh(
+      new THREE.PlaneGeometry(1.35 * P.scale, 0.56 * P.scale),
       new THREE.MeshBasicMaterial({ map: extras.shadowTexture, transparent: true, depthWrite: false, opacity: 0.85 }),
     )
-    shadow.rotation.x = -Math.PI / 2
-    shadow.position.set(0, P.feetY - 0.01, 0)
-    shadow.name = 'contact-shadow'
-    root.add(shadow)
+    glow.rotation.x = -Math.PI / 2
+    glow.position.set(0, P.feetY - 0.01, 0)
+    glow.name = 'contact-shadow'
+    root.add(glow)
   }
+  const floor = mesh(new THREE.PlaneGeometry(6, 6), m.shadow, 'floor-shadow')
+  floor.rotation.x = -Math.PI / 2
+  floor.position.set(0, P.feetY - 0.005, 0)
+  floor.receiveShadow = true
+  root.add(floor)
+
+  root.traverse(o => {
+    if (o.isMesh && o.name !== 'floor-shadow' && o.name !== 'contact-shadow') {
+      o.castShadow = true
+      o.receiveShadow = true
+    }
+  })
 
   const allMaterials = Object.values(m)
-  return { root, body, upper, head, armL, armR, figure: P, materials: allMaterials }
+  return { root, body, upper, chest, head, armL, armR, figure: P, materials: allMaterials, cues }
 }
 
 // Free every geometry and material the figure created (called when the view unmounts).
