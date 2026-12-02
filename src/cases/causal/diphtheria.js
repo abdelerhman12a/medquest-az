@@ -8,6 +8,20 @@ export const diphtheria = parseCase({
   "vignette": "A 6-year-old child with incomplete vaccination is brought in with a 3-day sore throat and low-grade fever. He looks severely toxic. His neck is markedly swollen, and there is a grey, tough membrane over both tonsils that bleeds when the intern tries to swab it.",
   "organism": "Corynebacterium diphtheriae",
   "reviewStatus": "needs_clinician_review",
+  "references": [
+    {
+      "org": "WHO",
+      "title": "Clinical Management of Diphtheria Guideline",
+      "year": 2024,
+      "url": "https://iris.who.int/server/api/core/bitstreams/6f1840f0-056e-4823-991c-19fdae2d0-9d3/content"
+    },
+    {
+      "org": "CDC",
+      "title": "Clinical Guidance for Diphtheria",
+      "year": 2024,
+      "url": "https://www.cdc.gov/diphtheria/hcp/clinical-guidance/index.html"
+    }
+  ],
   "variables": [
     {
       "id": "illness",
@@ -56,7 +70,7 @@ export const diphtheria = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 32-36 (C. diphtheriae, diphtheria toxin, diagnosis and treatment).",
         "locator": "presentation, inspection finding 1: Severely toxic, dusky-looking child",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://iris.who.int/server/api/core/bitstreams/6f1840f0-056e-4823-991c-19fdae2d0-9d3/content"
       }
@@ -74,7 +88,7 @@ export const diphtheria = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 32-36 (C. diphtheriae, diphtheria toxin, diagnosis and treatment).",
         "locator": "presentation, inspection finding 2: Markedly swollen neck (bull neck)",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://iris.who.int/server/api/core/bitstreams/6f1840f0-056e-4823-991c-19fdae2d0-9d3/content"
       }
@@ -92,7 +106,7 @@ export const diphtheria = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 32-36 (C. diphtheriae, diphtheria toxin, diagnosis and treatment).",
         "locator": "presentation, inspection finding 3: Mouth held open for inspection - scenario finding, not rendered anatomically: a grey pharyngeal membrane over both tonsils",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://iris.who.int/server/api/core/bitstreams/6f1840f0-056e-4823-991c-19fdae2d0-9d3/content"
       }
@@ -112,7 +126,7 @@ export const diphtheria = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 32-36 (C. diphtheriae, diphtheria toxin, diagnosis and treatment).",
         "locator": "stage \"assessment\", option a",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://iris.who.int/server/api/core/bitstreams/6f1840f0-056e-4823-991c-19fdae2d0-9d3/content"
       }
@@ -130,7 +144,7 @@ export const diphtheria = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 32-36 (C. diphtheriae, diphtheria toxin, diagnosis and treatment).",
         "locator": "stage \"assessment\", option b",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://iris.who.int/server/api/core/bitstreams/6f1840f0-056e-4823-991c-19fdae2d0-9d3/content"
       }
@@ -148,7 +162,7 @@ export const diphtheria = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 32-36 (C. diphtheriae, diphtheria toxin, diagnosis and treatment).",
         "locator": "stage \"assessment\", option c",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://iris.who.int/server/api/core/bitstreams/6f1840f0-056e-4823-991c-19fdae2d0-9d3/content"
       }
@@ -166,7 +180,7 @@ export const diphtheria = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 32-36 (C. diphtheriae, diphtheria toxin, diagnosis and treatment).",
         "locator": "stage \"investigations\", option a",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://iris.who.int/server/api/core/bitstreams/6f1840f0-056e-4823-991c-19fdae2d0-9d3/content"
       }
@@ -184,7 +198,7 @@ export const diphtheria = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 32-36 (C. diphtheriae, diphtheria toxin, diagnosis and treatment).",
         "locator": "stage \"investigations\", option b",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://iris.who.int/server/api/core/bitstreams/6f1840f0-056e-4823-991c-19fdae2d0-9d3/content"
       }
@@ -202,7 +216,7 @@ export const diphtheria = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 32-36 (C. diphtheriae, diphtheria toxin, diagnosis and treatment).",
         "locator": "stage \"investigations\", option c",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://iris.who.int/server/api/core/bitstreams/6f1840f0-056e-4823-991c-19fdae2d0-9d3/content"
       }
@@ -220,7 +234,7 @@ export const diphtheria = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 32-36 (C. diphtheriae, diphtheria toxin, diagnosis and treatment).",
         "locator": "stage \"diagnosis\", option a",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://iris.who.int/server/api/core/bitstreams/6f1840f0-056e-4823-991c-19fdae2d0-9d3/content"
       }
@@ -238,7 +252,7 @@ export const diphtheria = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 32-36 (C. diphtheriae, diphtheria toxin, diagnosis and treatment).",
         "locator": "stage \"diagnosis\", option b",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://iris.who.int/server/api/core/bitstreams/6f1840f0-056e-4823-991c-19fdae2d0-9d3/content"
       }
@@ -256,7 +270,7 @@ export const diphtheria = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 32-36 (C. diphtheriae, diphtheria toxin, diagnosis and treatment).",
         "locator": "stage \"diagnosis\", option c",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://iris.who.int/server/api/core/bitstreams/6f1840f0-056e-4823-991c-19fdae2d0-9d3/content"
       }
@@ -289,7 +303,7 @@ export const diphtheria = parseCase({
           "provenance": {
             "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 32-36 (C. diphtheriae, diphtheria toxin, diagnosis and treatment).",
             "locator": "stage \"treatment\", option a",
-            "grade": "guideline",
+            "grade": "textbook_pointer",
             "reviewStatus": "needs_clinician_review",
             "url": "https://iris.who.int/server/api/core/bitstreams/6f1840f0-056e-4823-991c-19fdae2d0-9d3/content"
           }
@@ -300,7 +314,7 @@ export const diphtheria = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 32-36 (C. diphtheriae, diphtheria toxin, diagnosis and treatment).",
         "locator": "stage \"treatment\", option a",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://iris.who.int/server/api/core/bitstreams/6f1840f0-056e-4823-991c-19fdae2d0-9d3/content"
       }
@@ -333,7 +347,7 @@ export const diphtheria = parseCase({
           "provenance": {
             "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 32-36 (C. diphtheriae, diphtheria toxin, diagnosis and treatment).",
             "locator": "stage \"treatment\", option b",
-            "grade": "guideline",
+            "grade": "textbook_pointer",
             "reviewStatus": "needs_clinician_review",
             "url": "https://iris.who.int/server/api/core/bitstreams/6f1840f0-056e-4823-991c-19fdae2d0-9d3/content"
           }
@@ -344,7 +358,7 @@ export const diphtheria = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 32-36 (C. diphtheriae, diphtheria toxin, diagnosis and treatment).",
         "locator": "stage \"treatment\", option b",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://iris.who.int/server/api/core/bitstreams/6f1840f0-056e-4823-991c-19fdae2d0-9d3/content"
       }
@@ -377,7 +391,7 @@ export const diphtheria = parseCase({
           "provenance": {
             "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 32-36 (C. diphtheriae, diphtheria toxin, diagnosis and treatment).",
             "locator": "stage \"treatment\", option c",
-            "grade": "guideline",
+            "grade": "textbook_pointer",
             "reviewStatus": "needs_clinician_review",
             "url": "https://iris.who.int/server/api/core/bitstreams/6f1840f0-056e-4823-991c-19fdae2d0-9d3/content"
           }
@@ -388,7 +402,7 @@ export const diphtheria = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 32-36 (C. diphtheriae, diphtheria toxin, diagnosis and treatment).",
         "locator": "stage \"treatment\", option c",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://iris.who.int/server/api/core/bitstreams/6f1840f0-056e-4823-991c-19fdae2d0-9d3/content"
       }

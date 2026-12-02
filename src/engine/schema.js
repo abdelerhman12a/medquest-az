@@ -100,6 +100,8 @@ export const CaseFile = z.object({
   preferredPath: z.array(z.string()).min(1),
   outcomes: z.object({ good: z.string().min(1), poor: z.string().min(1) }).strict(),
   pearls: z.array(z.string()).min(1),
+  // Primary-guideline references (org, title, year, URL). Empty when none has been checked yet.
+  references: z.array(z.object({ org: z.string().min(1), title: z.string().min(1), year: z.union([z.number(), z.string()]), url: z.string().url() }).strict()).default([]),
 }).strict().superRefine((c, ctx) => {
   const varIds = new Set(c.variables.map(v => v.id))
   if (!varIds.has('illness')) ctx.addIssue({ code: 'custom', message: 'the case needs an "illness" variable that drives vitals' })

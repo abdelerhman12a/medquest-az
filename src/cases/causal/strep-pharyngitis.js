@@ -8,6 +8,20 @@ export const strepPharyngitis = parseCase({
   "vignette": "A 9-year-old child is brought in with a painful sore throat and fever for 2 days. Examination shows enlarged tonsils covered by a whitish-grey exudate and tender enlarged cervical lymph nodes.",
   "organism": "Streptococcus pyogenes (Group A)",
   "reviewStatus": "needs_clinician_review",
+  "references": [
+    {
+      "org": "IDSA",
+      "title": "Clinical Practice Guideline Update on Group A Streptococcal Pharyngitis",
+      "year": 2025,
+      "url": "https://www.idsociety.org/practice-guideline/streptococcal-pharyngitis2/"
+    },
+    {
+      "org": "CDC",
+      "title": "Clinical Guidance for Group A Streptococcal Pharyngitis",
+      "year": 2024,
+      "url": "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/strep-throat.html"
+    }
+  ],
   "variables": [
     {
       "id": "illness",
@@ -56,7 +70,7 @@ export const strepPharyngitis = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-14 (Streptococcus pyogenes infections, diagnosis, treatment).",
         "locator": "presentation, inspection finding 1: Child with flushed cheeks",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.idsociety.org/practice-guideline/streptococcal-pharyngitis2/"
       }
@@ -74,7 +88,7 @@ export const strepPharyngitis = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-14 (Streptococcus pyogenes infections, diagnosis, treatment).",
         "locator": "presentation, inspection finding 2: Tender enlarged lumps on both sides of the neck (cervical lymph nodes)",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.idsociety.org/practice-guideline/streptococcal-pharyngitis2/"
       }
@@ -94,7 +108,7 @@ export const strepPharyngitis = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-14 (Streptococcus pyogenes infections, diagnosis, treatment).",
         "locator": "stage \"assessment\", option a",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.idsociety.org/practice-guideline/streptococcal-pharyngitis2/"
       }
@@ -112,7 +126,7 @@ export const strepPharyngitis = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-14 (Streptococcus pyogenes infections, diagnosis, treatment).",
         "locator": "stage \"assessment\", option b",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.idsociety.org/practice-guideline/streptococcal-pharyngitis2/"
       }
@@ -130,7 +144,7 @@ export const strepPharyngitis = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-14 (Streptococcus pyogenes infections, diagnosis, treatment).",
         "locator": "stage \"assessment\", option c",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.idsociety.org/practice-guideline/streptococcal-pharyngitis2/"
       }
@@ -148,7 +162,7 @@ export const strepPharyngitis = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-14 (Streptococcus pyogenes infections, diagnosis, treatment).",
         "locator": "stage \"investigations\", option a",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.idsociety.org/practice-guideline/streptococcal-pharyngitis2/"
       }
@@ -166,7 +180,7 @@ export const strepPharyngitis = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-14 (Streptococcus pyogenes infections, diagnosis, treatment).",
         "locator": "stage \"investigations\", option b",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.idsociety.org/practice-guideline/streptococcal-pharyngitis2/"
       }
@@ -184,7 +198,7 @@ export const strepPharyngitis = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-14 (Streptococcus pyogenes infections, diagnosis, treatment).",
         "locator": "stage \"investigations\", option c",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.idsociety.org/practice-guideline/streptococcal-pharyngitis2/"
       }
@@ -202,7 +216,7 @@ export const strepPharyngitis = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-14 (Streptococcus pyogenes infections, diagnosis, treatment).",
         "locator": "stage \"diagnosis\", option a",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.idsociety.org/practice-guideline/streptococcal-pharyngitis2/"
       }
@@ -220,7 +234,7 @@ export const strepPharyngitis = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-14 (Streptococcus pyogenes infections, diagnosis, treatment).",
         "locator": "stage \"diagnosis\", option b",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.idsociety.org/practice-guideline/streptococcal-pharyngitis2/"
       }
@@ -238,7 +252,7 @@ export const strepPharyngitis = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-14 (Streptococcus pyogenes infections, diagnosis, treatment).",
         "locator": "stage \"diagnosis\", option c",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.idsociety.org/practice-guideline/streptococcal-pharyngitis2/"
       }
@@ -271,7 +285,7 @@ export const strepPharyngitis = parseCase({
           "provenance": {
             "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-14 (Streptococcus pyogenes infections, diagnosis, treatment).",
             "locator": "stage \"treatment\", option a",
-            "grade": "guideline",
+            "grade": "textbook_pointer",
             "reviewStatus": "needs_clinician_review",
             "url": "https://www.idsociety.org/practice-guideline/streptococcal-pharyngitis2/"
           }
@@ -282,7 +296,7 @@ export const strepPharyngitis = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-14 (Streptococcus pyogenes infections, diagnosis, treatment).",
         "locator": "stage \"treatment\", option a",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.idsociety.org/practice-guideline/streptococcal-pharyngitis2/"
       }
@@ -300,7 +314,7 @@ export const strepPharyngitis = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-14 (Streptococcus pyogenes infections, diagnosis, treatment).",
         "locator": "stage \"treatment\", option b",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.idsociety.org/practice-guideline/streptococcal-pharyngitis2/"
       }
@@ -318,7 +332,7 @@ export const strepPharyngitis = parseCase({
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-14 (Streptococcus pyogenes infections, diagnosis, treatment).",
         "locator": "stage \"treatment\", option c",
-        "grade": "guideline",
+        "grade": "textbook_pointer",
         "reviewStatus": "needs_clinician_review",
         "url": "https://www.idsociety.org/practice-guideline/streptococcal-pharyngitis2/"
       }

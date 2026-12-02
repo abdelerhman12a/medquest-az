@@ -8,6 +8,20 @@ export const pseudomonasBurn = parseCase({
   "vignette": "A 40-year-old man is on the burns unit 5 days after a house fire. His burn wound now shows a blue-green discharge with a sweet grape-like odor, and he has spiking fevers with chills.",
   "organism": "Pseudomonas aeruginosa",
   "reviewStatus": "needs_clinician_review",
+  "references": [
+    {
+      "org": "ISBI",
+      "title": "Practice Guidelines for Burn Care",
+      "year": 2016,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12550937/"
+    },
+    {
+      "org": "IDSA",
+      "title": "Guidance on the Treatment of Antimicrobial-Resistant Gram-Negative Infections",
+      "year": 2024,
+      "url": "https://www.idsociety.org/practice-guideline/amr-guidance/"
+    }
+  ],
   "variables": [
     {
       "id": "illness",
