@@ -13,8 +13,8 @@ import { forearmAbscess } from '../src/cases/causal/forearm-abscess.js'
 const clone = () => structuredClone(ehecHus)
 const expectFail = raw => assert.throws(() => parseCase(raw))
 
-test('both causal cases still parse with the sign field', () => {
-  assert.equal(CAUSAL_CASES.length, 2)
+test('every causal case still parses with the sign field', () => {
+  assert.equal(CAUSAL_CASES.length, 12)
   for (const c of CAUSAL_CASES) assert.ok(Array.isArray(c.signs))
   assert.equal(ehecHus.signs.length, 3)
   assert.equal(forearmAbscess.signs.length, 1)
