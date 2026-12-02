@@ -33,3 +33,10 @@ test('published preview, when present, has the host tags and no sub-12px text', 
   assert.deepEqual(fontSizeViolations(html), [])
   assert.doesNotMatch(html, /\/trial\/|\/candidate7\/|\.glb/)
 })
+
+test('unknown hash routes fall back to the case list, not a dead-end page', async () => {
+  const { readFileSync } = await import('node:fs')
+  const src = readFileSync(new URL('../scripts/preview/entry.jsx', import.meta.url), 'utf8')
+  assert.ok(!src.includes('This page is not part of the preview'))
+  assert.match(src, /else page = <HomePage \/>/)
+})
