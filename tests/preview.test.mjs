@@ -40,3 +40,17 @@ test('unknown hash routes fall back to the case list, not a dead-end page', asyn
   assert.ok(!src.includes('This page is not part of the preview'))
   assert.match(src, /else page = <HomePage \/>/)
 })
+
+test('the Mixamo preview, when present, has the host tags, the font floor and no WebAssembly module', { skip: !existsSync('/workspace/agent/medquest-az-work/published/medquest-preview-mixamo.html') }, () => {
+  const html = readFileSync('/workspace/agent/medquest-az-work/published/medquest-preview-mixamo.html', 'utf8')
+  assert.match(html, /<meta name="hyv-type" content="tool">/)
+  assert.match(html, /<meta name="hyv-layout" content="document">/)
+  assert.match(html, /<meta name="hyv-look" content="own">/)
+  assert.deepEqual(fontSizeViolations(html), [])
+  assert.doesNotMatch(html, /WebAssembly/, 'a WebAssembly compile fails under pages that block it')
+})
+
+test('the preview meshopt stand-in is off, so the Mixamo build never compiles WebAssembly', async () => {
+  const { MeshoptDecoder } = await import('../scripts/preview/shims/no-meshopt.js')
+  assert.equal(MeshoptDecoder.supported, false)
+})

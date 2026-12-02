@@ -35,6 +35,11 @@ const blockBinaries = {
       }
       return { contents: `export const CHARACTER_SOURCES = ${JSON.stringify(map)}\n`, loader: 'js' }
     })
+    // The Mixamo build does not need the meshopt decoder (its GLBs are not meshopt-compressed). The real
+    // decoder compiles WebAssembly on import, which a page policy can block, so the preview uses a stand-in.
+    if (mixamoOn) {
+      build.onResolve({ filter: /meshopt_decoder(\.module)?\.js$/ }, () => ({ path: join(here, 'shims', 'no-meshopt.js') }))
+    }
     // The classic 3D exam room loads /public models. The preview shows the flat view instead.
     build.onResolve({ filter: /(^|[\/\\])ExamRoom(\.jsx?)?$/ }, () => ({ path: join(here, 'shims', 'no-3d-room.jsx') }))
   },

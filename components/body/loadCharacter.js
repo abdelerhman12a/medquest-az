@@ -21,6 +21,15 @@ function readScene(gltf) {
   return prepareCharacter(frameCharacter(gltf.scene))
 }
 
+// Any problem while reading the scene means no character (null), so the procedural body stays.
+function readSceneSafely(gltf) {
+  try {
+    return readScene(gltf)
+  } catch {
+    return null
+  }
+}
+
 function makeLoader() {
   const loader = new GLTFLoader()
   loader.setMeshoptDecoder(MeshoptDecoder)
@@ -36,9 +45,9 @@ export function loadCharacter(sex) {
   cache[key] = new Promise(resolve => {
     try {
       if (base64) {
-        makeLoader().parse(base64ToBuffer(base64), '', g => resolve(readScene(g)), () => resolve(null))
+        makeLoader().parse(base64ToBuffer(base64), '', g => resolve(readSceneSafely(g)), () => resolve(null))
       } else if (url && typeof window !== 'undefined') {
-        makeLoader().load(url, g => resolve(readScene(g)), undefined, () => resolve(null))
+        makeLoader().load(url, g => resolve(readSceneSafely(g)), undefined, () => resolve(null))
       } else {
         resolve(null)
       }
