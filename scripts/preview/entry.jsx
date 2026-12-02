@@ -66,7 +66,7 @@ function Preview() {
   return (
     <>
       <div className="preview-banner" role="note">
-        Private preview of the current build. The 3D body files are not included here, so cases show the flat view. Educational simulation only, not clinical decision support.
+        Private preview of the current build. The 3D body is drawn from shapes in code and falls back to the flat figure if 3D is unavailable. The classic 3D exam room is not in this preview. Educational simulation only, not clinical decision support.
       </div>
       <Suspense fallback={<div className="page"><p className="small">Loading...</p></div>}>{page}</Suspense>
     </>
