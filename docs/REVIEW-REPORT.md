@@ -1,6 +1,6 @@
 # MedSim Quest - review bot report for the doctor
 
-Generated 2026-12-02. Checks 12 causal cases (248 rows).
+Generated 2026-12-03. Checks 12 causal cases (252 rows).
 
 This report is produced by a script. It checks sources, page text, consistency and engine rules. It does not decide that a clinical statement is right: that is the doctor's job. Every row has a doctor decision box.
 
@@ -10,17 +10,17 @@ This report is produced by a script. It checks sources, page text, consistency a
 |---|---|---|---|---|---|
 | Bloody Diarrhea After a Barbecue (ehec-hus) | 22 | 6 | 16 | 0 | 0 |
 | Painful Swelling After a Scratch (draft) (forearm-abscess) | 11 | 3 | 8 | 0 | 0 |
-| Fever After a Skin Abscess (staph-aureus-abscess) | 20 | 9 | 11 | 0 | 1 |
-| Sore Throat With a White Exudate (strep-pharyngitis) | 20 | 0 | 20 | 0 | 1 |
+| Fever After a Skin Abscess (staph-aureus-abscess) | 21 | 9 | 12 | 0 | 0 |
+| Sore Throat With a White Exudate (strep-pharyngitis) | 21 | 0 | 21 | 0 | 0 |
 | Sudden Headache and Neck Rigidity (meningococcemia) | 22 | 10 | 12 | 0 | 0 |
 | The Bull-Neck Child (diphtheria) | 23 | 0 | 23 | 0 | 0 |
 | The Rusty Nail (tetanus) | 23 | 9 | 14 | 0 | 0 |
-| Fever, Rigors and Flank Pain (upec-pyelonephritis) | 21 | 7 | 14 | 0 | 1 |
+| Fever, Rigors and Flank Pain (upec-pyelonephritis) | 22 | 6 | 16 | 0 | 0 |
 | A Week of Rising Fever (typhoid) | 21 | 0 | 21 | 0 | 0 |
 | Rice-Water in the Camp (cholera) | 23 | 0 | 23 | 0 | 0 |
 | The Green Burn Wound (pseudomonas-burn) | 22 | 6 | 16 | 0 | 0 |
-| Three Months of Cough (tuberculosis) | 20 | 0 | 20 | 0 | 1 |
-| **Total** | **248** | **50** | **198** | **0** | **4** |
+| Three Months of Cough (tuberculosis) | 21 | 0 | 21 | 0 | 0 |
+| **Total** | **252** | **49** | **203** | **0** | **0** |
 
 Status meaning: **Verified-in-book** = the cited textbook pages contain most of the key terms (a text match, not a clinical check). **Needs doctor** = not in the textbook, not sourced, dose missing or only partly matched. **Issue** = a data or logic problem the bot can see.
 
@@ -28,16 +28,12 @@ Status meaning: **Verified-in-book** = the cited textbook pages contain most of 
 
 1. 12 cases: no complication has a sourced number, so the poor outcome text never shows (wrong choices show "not simulated"). Keep "not simulated", or add sourced numbers for any risk? Doctor decision: [ ] agree [ ] change [ ] comment
 2. Fever After a Skin Abscess: the preferred treatment ("Incision and drainage (I&D) with pus culture - the primary treatment -") names vancomycin but gives no dose, route or duration. What should the learner see? Doctor decision: [ ] agree [ ] change [ ] comment
-3. Fever After a Skin Abscess: no wrong treatment has a complication, so the dangerous errors are not defined. Which wrong choice is dangerous, what happens, and what is its source? Doctor decision: [ ] agree [ ] change [ ] comment
-4. Sore Throat With a White Exudate: no wrong treatment has a complication, so the dangerous errors are not defined. Which wrong choice is dangerous, what happens, and what is its source? Doctor decision: [ ] agree [ ] change [ ] comment
-5. Sudden Headache and Neck Rigidity: the preferred treatment ("IV third-generation cephalosporin (ceftriaxone or cefotaxime) now; che") names ceftriaxone, cefotaxime, rifampin but gives no dose, route or duration. What should the learner see? Doctor decision: [ ] agree [ ] change [ ] comment
-6. The Bull-Neck Child: the preferred treatment ("Give diphtheria antitoxin (DAT) immediately, IV or IM, at the dose set") names penicillin, erythromycin, antitoxin but gives no dose, route or duration. What should the learner see? Doctor decision: [ ] agree [ ] change [ ] comment
-7. Fever, Rigors and Flank Pain: the preferred treatment ("Take a urine pregnancy test (beta-hCG), urinalysis, pre-treatment urin") names ceftriaxone, fosfomycin, nitrofurantoin but gives no dose, route or duration. What should the learner see? Doctor decision: [ ] agree [ ] change [ ] comment
-8. Fever, Rigors and Flank Pain: no wrong treatment has a complication, so the dangerous errors are not defined. Which wrong choice is dangerous, what happens, and what is its source? Doctor decision: [ ] agree [ ] change [ ] comment
-9. A Week of Rising Fever: the preferred treatment ("Stratify by severity and resistance risk, then tailor by susceptibilit") names ceftriaxone, ampicillin, azithromycin, ciprofloxacin, meropenem, chloramphenicol but gives no dose, route or duration. What should the learner see? Doctor decision: [ ] agree [ ] change [ ] comment
-10. The Green Burn Wound: the preferred treatment ("Stabilize him and start intravenous antipseudomonal therapy, combined ") names piperacillin, gentamicin but gives no dose, route or duration. What should the learner see? Doctor decision: [ ] agree [ ] change [ ] comment
-11. Three Months of Cough: the preferred treatment ("Daily combination therapy of at least four first-line drugs for at lea") names rifampin, isoniazid, pyrazinamide, ethambutol, streptomycin but gives no dose, route or duration. What should the learner see? Doctor decision: [ ] agree [ ] change [ ] comment
-12. Three Months of Cough: no wrong treatment has a complication, so the dangerous errors are not defined. Which wrong choice is dangerous, what happens, and what is its source? Doctor decision: [ ] agree [ ] change [ ] comment
+3. Sudden Headache and Neck Rigidity: the preferred treatment ("IV third-generation cephalosporin (ceftriaxone or cefotaxime) now; che") names ceftriaxone, cefotaxime, rifampin but gives no dose, route or duration. What should the learner see? Doctor decision: [ ] agree [ ] change [ ] comment
+4. The Bull-Neck Child: the preferred treatment ("Give diphtheria antitoxin (DAT) immediately, IV or IM, at the dose set") names penicillin, erythromycin, antitoxin but gives no dose, route or duration. What should the learner see? Doctor decision: [ ] agree [ ] change [ ] comment
+5. Fever, Rigors and Flank Pain: the preferred treatment ("Take a urine pregnancy test (beta-hCG), urinalysis, pre-treatment urin") names ceftriaxone, fosfomycin, nitrofurantoin but gives no dose, route or duration. What should the learner see? Doctor decision: [ ] agree [ ] change [ ] comment
+6. A Week of Rising Fever: the preferred treatment ("Stratify by severity and resistance risk, then tailor by susceptibilit") names ceftriaxone, ampicillin, azithromycin, ciprofloxacin, meropenem, chloramphenicol but gives no dose, route or duration. What should the learner see? Doctor decision: [ ] agree [ ] change [ ] comment
+7. The Green Burn Wound: the preferred treatment ("Stabilize him and start intravenous antipseudomonal therapy, combined ") names piperacillin, gentamicin but gives no dose, route or duration. What should the learner see? Doctor decision: [ ] agree [ ] change [ ] comment
+8. Three Months of Cough: the preferred treatment ("Daily combination therapy of at least four first-line drugs for at lea") names rifampin, isoniazid, pyrazinamide, ethambutol, streptomycin but gives no dose, route or duration. What should the learner see? Doctor decision: [ ] agree [ ] change [ ] comment
 
 ## Data fixes made in this review
 
@@ -114,11 +110,10 @@ Case-level checks:
 
 ## Fever After a Skin Abscess (staph-aureus-abscess)
 
-Organism: Staphylococcus aureus. Case review status: needs_clinician_review. Chips: 9 verified, 11 need doctor, 0 issue.
+Organism: Staphylococcus aureus. Case review status: needs_clinician_review. Chips: 9 verified, 12 need doctor, 0 issue.
 
 Case-level checks:
 
-- [Issue] no wrong treatment carries a complication, so the dangerous errors are not defined
 - [Needs doctor] no complication has a sourced probability, so the poor outcome text can never be shown; wrong choices show "not simulated"
 - [Needs doctor] numbers at "vignette" are illustrative needs review: Numbers in the vignette (ages, durations, counts) are illustrative, with no source in the case text. A clinician must check them.
 - [Needs doctor] numbers at "variables.*" are illustrative needs review: Starting values of the hidden variables are illustrative. A clinician must check them.
@@ -142,21 +137,21 @@ Case-level checks:
 | 11 | Vancomycin-resistant S. aureus (VRSA). (diagnosis-c) | VRSA requires documented vancomycin resistance, which is not shown here. | textbook, pp. 2, 3, 4, 5, 6 (source) | 2/4 (50%) | Verified-in-book | - | [ ] agree [ ] change [ ] comment |
 | 12 | Incision and drainage (I&D) with pus culture - the primary treatment - plus an oral anti-MRSA agent such as TMP-SMX for 5-10 days, given this moderate, hemodynamically stable abscess with fever and prior failure. (treatment-a) | Prevention in hospitals: hand hygiene, contact precautions for MRSA patients, mupirocin or relocation for carrier healthcare workers; no vaccine is available yet (p. 6). | textbook, pp. 2, 3, 4, 5, 6 (source) | 11/12 (92%) | Needs doctor | drug named (vancomycin) with no dose and unit in the case | [ ] agree [ ] change [ ] comment |
 | 13 | High-dose oral amoxicillin for 5 days. (treatment-b) | Amoxicillin is a beta-lactam, and MRSA is resistant to all beta-lactams (textbook p. 6). Amoxicillin does not treat an MRSA abscess. | textbook, pp. 2, 3, 4, 5, 6 (source) | 5/6 (83%) | Verified-in-book | - | [ ] agree [ ] change [ ] comment |
-| 14 | Topical mupirocin to the abscess alone. (treatment-c) | Mupirocin ointment is used to decolonize nasal carriers, not to treat an established abscess with fever. | textbook, pp. 2, 3, 4, 5, 6 (source) | 7/9 (78%) | Verified-in-book | - | [ ] agree [ ] change [ ] comment |
+| 14 | Topical mupirocin to the abscess alone. (treatment-c) | Mupirocin ointment is used to decolonize nasal carriers, not to treat an established abscess with fever. The textbook says any pus collection has to be surgically evacuated (p. 5), so without drainage the abscess stays in place. | textbook, pp. 2, 3, 4, 5, 6 (source) | 10/15 (67%) | Verified-in-book | - | [ ] agree [ ] change [ ] comment |
 | 15 | Starts to respond (treatment-a-response) | The patient starts to respond to this treatment. The size of the change is illustrative, not a measured rate. | textbook, pp. 2, 3, 4, 5, 6 (source) | 1/5 (20%) | Needs doctor | cited pages may not contain the key terms (1 of 5); check the page reference; risk raised with no number (not sourced); the outcome is not simulated | [ ] agree [ ] change [ ] comment |
-| 16 | Good outcome (outcome-good) | After drainage and targeted antibiotics, the fever settles over the following days and the wound granulates. He is educated about nasal carriage and hygiene to prevent recurrence. | none attached | - | Needs doctor | no source tag on this text | [ ] agree [ ] change [ ] comment |
-| 17 | Poor outcome (outcome-poor) | The undrained abscess seeded the bloodstream. He progressed to invasive staphylococcal sepsis requiring ICU care. (Spread through the blood is textbook p. 2; the ICU course is a clinical illustration not in the book.) | none attached | - | Needs doctor | no source tag on this text | [ ] agree [ ] change [ ] comment |
-| 18 | Teaching point 1 (pearl-1) | Any pus collection, e.g. an abscess, has to be surgically evacuated; antibiotics follow susceptibility testing (p. 5). | none attached | - | Needs doctor | no source tag on this text | [ ] agree [ ] change [ ] comment |
-| 19 | Teaching point 2 (pearl-2) | Catalase test: staphylococci are positive, streptococci and enterococci are negative (p. 5). | none attached | - | Needs doctor | no source tag on this text | [ ] agree [ ] change [ ] comment |
-| 20 | Teaching point 3 (pearl-3) | mecA changes the penicillin-binding protein and gives resistance to all beta-lactams; the textbook names vancomycin as the drug of choice for MRSA (p. 6). I&D is primary (p. 5). | none attached | - | Needs doctor | no source tag on this text | [ ] agree [ ] change [ ] comment |
+| 16 | Abscess is not drained (mupirocin-abscess-persists) | The pus collection stays in place because it was never drained. The textbook says any pus collection has to be surgically evacuated (p. 5). The textbook gives no number for how often this fails. | textbook, pp. 5 (locator) | 3/8 (38%) | Needs doctor | only part of the key terms found on the cited pages (3 of 8); risk raised with no number (not sourced); the outcome is not simulated | [ ] agree [ ] change [ ] comment |
+| 17 | Good outcome (outcome-good) | After drainage and targeted antibiotics, the fever settles over the following days and the wound granulates. He is educated about nasal carriage and hygiene to prevent recurrence. | none attached | - | Needs doctor | no source tag on this text | [ ] agree [ ] change [ ] comment |
+| 18 | Poor outcome (outcome-poor) | The undrained abscess seeded the bloodstream. He progressed to invasive staphylococcal sepsis requiring ICU care. (Spread through the blood is textbook p. 2; the ICU course is a clinical illustration not in the book.) | none attached | - | Needs doctor | no source tag on this text | [ ] agree [ ] change [ ] comment |
+| 19 | Teaching point 1 (pearl-1) | Any pus collection, e.g. an abscess, has to be surgically evacuated; antibiotics follow susceptibility testing (p. 5). | none attached | - | Needs doctor | no source tag on this text | [ ] agree [ ] change [ ] comment |
+| 20 | Teaching point 2 (pearl-2) | Catalase test: staphylococci are positive, streptococci and enterococci are negative (p. 5). | none attached | - | Needs doctor | no source tag on this text | [ ] agree [ ] change [ ] comment |
+| 21 | Teaching point 3 (pearl-3) | mecA changes the penicillin-binding protein and gives resistance to all beta-lactams; the textbook names vancomycin as the drug of choice for MRSA (p. 6). I&D is primary (p. 5). | none attached | - | Needs doctor | no source tag on this text | [ ] agree [ ] change [ ] comment |
 
 ## Sore Throat With a White Exudate (strep-pharyngitis)
 
-Organism: Streptococcus pyogenes (Group A). Case review status: needs_clinician_review. Chips: 0 verified, 20 need doctor, 0 issue.
+Organism: Streptococcus pyogenes (Group A). Case review status: needs_clinician_review. Chips: 0 verified, 21 need doctor, 0 issue.
 
 Case-level checks:
 
-- [Issue] no wrong treatment carries a complication, so the dangerous errors are not defined
 - [Needs doctor] no complication has a sourced probability, so the poor outcome text can never be shown; wrong choices show "not simulated"
 - [Needs doctor] numbers at "vignette" are illustrative needs review: Numbers in the vignette (ages, durations, counts) are illustrative, with no source in the case text. A clinician must check them.
 - [Needs doctor] numbers at "variables.*" are illustrative needs review: Starting values of the hidden variables are illustrative. A clinician must check them.
@@ -182,11 +177,12 @@ Case-level checks:
 | 13 | Vancomycin as first line for all children. (treatment-b) | The textbook names vancomycin for MRSA (p. 6), not for streptococci, and says S. pyogenes is penicillin-susceptible (p. 13). Escalation is not needed here. | textbook, pp. 8, 9, 10, 11, 12, 13, 14, 15 (source) | 5/8 (63%) | Needs doctor | page(s) 10 could not be found in the export | [ ] agree [ ] change [ ] comment |
 | 14 | No antibiotics - streptococcal pharyngitis never needs treatment. (treatment-c) | The textbook says early treatment of streptococcal pharyngitis helps prevent rheumatic fever (pp. 14-15). Shortening the illness is outside this textbook. | textbook, pp. 8, 9, 10, 11, 12, 13, 14, 15 (source) | 6/9 (67%) | Needs doctor | page(s) 10 could not be found in the export | [ ] agree [ ] change [ ] comment |
 | 15 | Starts to respond (treatment-a-response) | The patient starts to respond to this treatment. The size of the change is illustrative, not a measured rate. | textbook, pp. 8, 9, 10, 11, 12, 13, 14, 15 (source) | 0/5 (0%) | Needs doctor | page(s) 10 could not be found in the export; cited pages may not contain the key terms (0 of 5); check the page reference; risk raised with no number (not sourced); the outcome is not simulated | [ ] agree [ ] change [ ] comment |
-| 16 | Good outcome (outcome-good) | On amoxicillin the fever and exudate settle over the following days, and he returns to school once afebrile and at least 12-24 hours after starting antibiotics - not only after completing the full course (return-to-school timing is outside the textbook; clinician to confirm). | none attached | - | Needs doctor | no source tag on this text | [ ] agree [ ] change [ ] comment |
-| 17 | Poor outcome (outcome-poor) | Untreated, the infection smoldered; weeks later a non-suppurative post-streptococcal complication developed. | none attached | - | Needs doctor | no source tag on this text | [ ] agree [ ] change [ ] comment |
-| 18 | Teaching point 1 (pearl-1) | Tonsillar exudate alone does not prove GAS: acute follicular tonsillitis is a pyogenic infection with whitish exudate and fever, and the lab confirms group A by culture, catalase, bacitracin or latex agglutination (textbook pp. 12-13). Scoring tools, rapid-test and back-up culture rules are outside this textbook (clinician to confirm). | none attached | - | Needs doctor | no source tag on this text | [ ] agree [ ] change [ ] comment |
-| 19 | Teaching point 2 (pearl-2) | Catalase negative + bacitracin sensitive + beta hemolysis = Group A streptococcus (p. 13). | none attached | - | Needs doctor | no source tag on this text | [ ] agree [ ] change [ ] comment |
-| 20 | Teaching point 3 (pearl-3) | Early treatment of streptococcal pharyngitis helps prevent acute rheumatic fever (pp. 14-15). Antibiotics do not prevent acute glomerulonephritis (Table 1.2, p. 15). | none attached | - | Needs doctor | no source tag on this text | [ ] agree [ ] change [ ] comment |
+| 16 | Raised risk of rheumatic fever (untreated-strep-rheumatic-fever-raised) | Without early antibiotic treatment the strep infection is not prevented from causing rheumatic fever later. The textbook says early treatment of streptococcal pharyngitis helps prevent it (pp. 14-15). The textbook gives no number for this risk. | textbook, pp. 14, 15 (locator) | 10/11 (91%) | Needs doctor | risk raised with no number (not sourced); the outcome is not simulated | [ ] agree [ ] change [ ] comment |
+| 17 | Good outcome (outcome-good) | On amoxicillin the fever and exudate settle over the following days, and he returns to school once afebrile and at least 12-24 hours after starting antibiotics - not only after completing the full course (return-to-school timing is outside the textbook; clinician to confirm). | none attached | - | Needs doctor | no source tag on this text | [ ] agree [ ] change [ ] comment |
+| 18 | Poor outcome (outcome-poor) | Untreated, the infection smoldered; weeks later a non-suppurative post-streptococcal complication developed. | none attached | - | Needs doctor | no source tag on this text | [ ] agree [ ] change [ ] comment |
+| 19 | Teaching point 1 (pearl-1) | Tonsillar exudate alone does not prove GAS: acute follicular tonsillitis is a pyogenic infection with whitish exudate and fever, and the lab confirms group A by culture, catalase, bacitracin or latex agglutination (textbook pp. 12-13). Scoring tools, rapid-test and back-up culture rules are outside this textbook (clinician to confirm). | none attached | - | Needs doctor | no source tag on this text | [ ] agree [ ] change [ ] comment |
+| 20 | Teaching point 2 (pearl-2) | Catalase negative + bacitracin sensitive + beta hemolysis = Group A streptococcus (p. 13). | none attached | - | Needs doctor | no source tag on this text | [ ] agree [ ] change [ ] comment |
+| 21 | Teaching point 3 (pearl-3) | Early treatment of streptococcal pharyngitis helps prevent acute rheumatic fever (pp. 14-15). Antibiotics do not prevent acute glomerulonephritis (Table 1.2, p. 15). | none attached | - | Needs doctor | no source tag on this text | [ ] agree [ ] change [ ] comment |
 
 ## Sudden Headache and Neck Rigidity (meningococcemia)
 
@@ -310,11 +306,10 @@ Case-level checks:
 
 ## Fever, Rigors and Flank Pain (upec-pyelonephritis)
 
-Organism: Uropathogenic Escherichia coli (UPEC). Case review status: needs_clinician_review. Chips: 7 verified, 14 need doctor, 0 issue.
+Organism: Uropathogenic Escherichia coli (UPEC). Case review status: needs_clinician_review. Chips: 6 verified, 16 need doctor, 0 issue.
 
 Case-level checks:
 
-- [Issue] no wrong treatment carries a complication, so the dangerous errors are not defined
 - [Needs doctor] no complication has a sourced probability, so the poor outcome text can never be shown; wrong choices show "not simulated"
 - [Needs doctor] numbers at "vignette" are illustrative needs review: Numbers in the vignette (ages, durations, counts) are illustrative, with no source in the case text. A clinician must check them.
 - [Needs doctor] numbers at "variables.*" are illustrative needs review: Starting values of the hidden variables are illustrative. A clinician must check them.
@@ -339,14 +334,15 @@ Case-level checks:
 | 11 | Pseudomonas aeruginosa. (diagnosis-b) | Pseudomonas is a non-fermenter with pale colonies on MacConkey and is oxidase-positive (pp. 87-88) - a different profile. | textbook, pp. 56, 57, 58, 59, 60 (source) | 6/8 (75%) | Verified-in-book | - | [ ] agree [ ] change [ ] comment |
 | 12 | Salmonella Typhi. (diagnosis-c) | Salmonella is a lactose NON-fermenter producing pale colonies on MacConkey (p. 63). | textbook, pp. 56, 57, 58, 59, 60 (source) | 6/6 (100%) | Verified-in-book | - | [ ] agree [ ] change [ ] comment |
 | 13 | Take a urine pregnancy test (beta-hCG), urinalysis, pre-treatment urine culture and blood cultures, then start empiric therapy immediately - never wait 24-48h for susceptibility results. Use the IDSA 2025 four-step approach (severity, resistance/ESBL risk, patient factors, local antibiogram): e.g. IV ceftriaxone, stepping down early to an AST-active oral agent, typically 5-7 days total for fluoroquinolone-treated cUTI. (treatment-a) | IDSA 2025 cUTI: start empiric therapy immediately after cultures, guided by severity, ESBL risk, patient factors and the local antibiogram, then tailor by susceptibility and switch IV-to-oral early. Textbook cross-reference (p. 60) on ESBL prevalence. | textbook, pp. 56, 57, 58, 59, 60 (source) | 5/15 (33%) | Needs doctor | only part of the key terms found on the cited pages (5 of 15); drug named (ceftriaxone, fosfomycin, nitrofurantoin) with no dose and unit in the case | [ ] agree [ ] change [ ] comment |
-| 14 | Any antibiotic blindly - all E. coli are uniformly sensitive. (treatment-b) | Textbook (p. 60): resistant strains, especially ESBL producers, are widespread, so therapy should be guided by susceptibility testing rather than assumed sensitivity. | textbook, pp. 56, 57, 58, 59, 60 (source) | 7/12 (58%) | Verified-in-book | - | [ ] agree [ ] change [ ] comment |
+| 14 | Any antibiotic blindly - all E. coli are uniformly sensitive. (treatment-b) | Textbook (p. 60): resistant strains, especially ESBL producers, are widespread, so therapy should be guided by susceptibility testing rather than assumed sensitivity. That the infection may then not respond is an inference from this point, not a stated outcome in the book. | textbook, pp. 56, 57, 58, 59, 60 (source) | 7/17 (41%) | Needs doctor | only part of the key terms found on the cited pages (7 of 17) | [ ] agree [ ] change [ ] comment |
 | 15 | Nitrofurantoin or oral fosfomycin and rest, no other antibiotics. (treatment-c) | Dangerous error for pyelonephritis: nitrofurantoin and oral fosfomycin do not reach adequate renal or blood concentrations (IDSA 2025, outside this textbook; clinician to confirm). | textbook, pp. 56, 57, 58, 59, 60 (source) | 2/12 (17%) | Needs doctor | cited pages may not contain the key terms (2 of 12); check the page reference | [ ] agree [ ] change [ ] comment |
 | 16 | Starts to respond (treatment-a-response) | The patient starts to respond to this treatment. The size of the change is illustrative, not a measured rate. | textbook, pp. 56, 57, 58, 59, 60 (source) | 1/5 (20%) | Needs doctor | cited pages may not contain the key terms (1 of 5); check the page reference; risk raised with no number (not sourced); the outcome is not simulated | [ ] agree [ ] change [ ] comment |
-| 17 | Good outcome (outcome-good) | On immediate empiric therapy, later tailored by susceptibility, her fever settles over the next days and she completes an early oral step-down course. No routine follow-up test-of-cure culture is needed while she is clinically improving and non-pregnant. | none attached | - | Needs doctor | no source tag on this text | [ ] agree [ ] change [ ] comment |
-| 18 | Poor outcome (outcome-poor) | Untreated, the infection progressed to septicemia with endotoxic shock - the textbook lists these as possible complications of E. coli infections (p. 58). | none attached | - | Needs doctor | no source tag on this text | [ ] agree [ ] change [ ] comment |
-| 19 | Teaching point 1 (pearl-1) | Textbook (p. 58): uropathogenic E. coli with K antigen and haemolysins can cause pyelonephritis. Fever, rigors and CVA tenderness pointing to the kidney are clinical reasoning outside this textbook. | none attached | - | Needs doctor | no source tag on this text | [ ] agree [ ] change [ ] comment |
-| 20 | Teaching point 2 (pearl-2) | E. coli: rose-pink lactose-fermenting colonies, IMViC ++-- (pp. 57-58). | none attached | - | Needs doctor | no source tag on this text | [ ] agree [ ] change [ ] comment |
-| 21 | Teaching point 3 (pearl-3) | Textbook (p. 60): ESBL strains are widespread, so therapy should be guided by susceptibility testing. Immediate empiric therapy and avoiding nitrofurantoin or fosfomycin for pyelonephritis are IDSA guidance outside this textbook. | none attached | - | Needs doctor | no source tag on this text | [ ] agree [ ] change [ ] comment |
+| 17 | Infection may not respond (blind-antibiotic-may-fail) | Resistant E. coli, especially ESBL producers, are widespread (textbook p. 60), so a blind choice may not clear the kidney infection. The textbook gives no number for this. | textbook, pp. 60 (locator) | 2/9 (22%) | Needs doctor | cited pages may not contain the key terms (2 of 9); check the page reference; risk raised with no number (not sourced); the outcome is not simulated | [ ] agree [ ] change [ ] comment |
+| 18 | Good outcome (outcome-good) | On immediate empiric therapy, later tailored by susceptibility, her fever settles over the next days and she completes an early oral step-down course. No routine follow-up test-of-cure culture is needed while she is clinically improving and non-pregnant. | none attached | - | Needs doctor | no source tag on this text | [ ] agree [ ] change [ ] comment |
+| 19 | Poor outcome (outcome-poor) | Untreated, the infection progressed to septicemia with endotoxic shock - the textbook lists these as possible complications of E. coli infections (p. 58). | none attached | - | Needs doctor | no source tag on this text | [ ] agree [ ] change [ ] comment |
+| 20 | Teaching point 1 (pearl-1) | Textbook (p. 58): uropathogenic E. coli with K antigen and haemolysins can cause pyelonephritis. Fever, rigors and CVA tenderness pointing to the kidney are clinical reasoning outside this textbook. | none attached | - | Needs doctor | no source tag on this text | [ ] agree [ ] change [ ] comment |
+| 21 | Teaching point 2 (pearl-2) | E. coli: rose-pink lactose-fermenting colonies, IMViC ++-- (pp. 57-58). | none attached | - | Needs doctor | no source tag on this text | [ ] agree [ ] change [ ] comment |
+| 22 | Teaching point 3 (pearl-3) | Textbook (p. 60): ESBL strains are widespread, so therapy should be guided by susceptibility testing. Immediate empiric therapy and avoiding nitrofurantoin or fosfomycin for pyelonephritis are IDSA guidance outside this textbook. | none attached | - | Needs doctor | no source tag on this text | [ ] agree [ ] change [ ] comment |
 
 ## A Week of Rising Fever (typhoid)
 
@@ -466,11 +462,10 @@ Case-level checks:
 
 ## Three Months of Cough (tuberculosis)
 
-Organism: Mycobacterium tuberculosis. Case review status: needs_clinician_review. Chips: 0 verified, 20 need doctor, 0 issue.
+Organism: Mycobacterium tuberculosis. Case review status: needs_clinician_review. Chips: 0 verified, 21 need doctor, 0 issue.
 
 Case-level checks:
 
-- [Issue] no wrong treatment carries a complication, so the dangerous errors are not defined
 - [Needs doctor] no complication has a sourced probability, so the poor outcome text can never be shown; wrong choices show "not simulated"
 - [Needs doctor] numbers at "vignette" are illustrative needs review: Numbers in the vignette (ages, durations, counts) are illustrative, with no source in the case text. A clinician must check them.
 - [Needs doctor] numbers at "variables.*" are illustrative needs review: Starting values of the hidden variables are illustrative. A clinician must check them.
@@ -494,12 +489,13 @@ Case-level checks:
 | 10 | Measure the redness at 20 minutes; any red area means active TB. (diagnosis-b) | The result is read at 48-72 h by palpating induration, and positivity does not equal active disease. | textbook, pp. 101, 102, 103, 104, 105, 106, 107, 108, 109 (source) | 3/5 (60%) | Needs doctor | this record links to a WHO page while its cited source is the textbook; check which source supports the claim | [ ] agree [ ] change [ ] comment |
 | 11 | A negative test in a sick patient rules out TB completely. (diagnosis-c) | False negatives occur with anergy (severe TB, HIV) and in the first 4-6 weeks after infection. | textbook, pp. 101, 102, 103, 104, 105, 106, 107, 108, 109 (source) | 6/6 (100%) | Needs doctor | this record links to a WHO page while its cited source is the textbook; check which source supports the claim | [ ] agree [ ] change [ ] comment |
 | 12 | Daily combination therapy of at least four first-line drugs for at least 6 months (isoniazid, rifampin, pyrazinamide, ethambutol, and streptomycin, p. 108), with directly observed support (DOTS, p. 108). The exact regimen, phases and any shorter rifapentine-moxifloxacin option come from TB programme guidance outside this textbook; clinician to confirm. (treatment-a) | The textbook lists isoniazid, rifampin, pyrazinamide, ethambutol and streptomycin as first-line drugs, and second-line drugs only when resistance occurs (p. 108). It says the tuberculin test cannot tell latent infection from disease (p. 106) and that the GeneXpert test gives same-day DNA and rifampicin-resistance results (p. 105). The rapid-test sequence and the rule that skin and blood tests never rule out active TB are outside this textbook. | textbook, pp. 101, 102, 103, 104, 105, 106, 107, 108, 109 (source) | 17/19 (89%) | Needs doctor | this record links to a WHO page while its cited source is the textbook; check which source supports the claim; drug named (rifampin, isoniazid, pyrazinamide, ethambutol, streptomycin) with no dose and unit in the case | [ ] agree [ ] change [ ] comment |
-| 13 | A single antibiotic for 7 days. (treatment-b) | Monotherapy for days breeds drug-resistant mutants - TB needs months of combination therapy. | textbook, pp. 101, 102, 103, 104, 105, 106, 107, 108, 109 (source) | 5/7 (71%) | Needs doctor | this record links to a WHO page while its cited source is the textbook; check which source supports the claim | [ ] agree [ ] change [ ] comment |
+| 13 | A single antibiotic for 7 days. (treatment-b) | Monotherapy for days breeds drug-resistant mutants - TB needs months of combination therapy (p. 108: combination of 4 drugs or more for at least 6 months, to reduce toxicity and prevent drug-resistant mutants). | textbook, pp. 101, 102, 103, 104, 105, 106, 107, 108, 109 (source) | 10/12 (83%) | Needs doctor | this record links to a WHO page while its cited source is the textbook; check which source supports the claim | [ ] agree [ ] change [ ] comment |
 | 14 | No treatment while he feels stable. (treatment-c) | Open pulmonary TB is infectious and progressive; delaying treatment harms him and his household. | textbook, pp. 101, 102, 103, 104, 105, 106, 107, 108, 109 (source) | 3/6 (50%) | Needs doctor | this record links to a WHO page while its cited source is the textbook; check which source supports the claim | [ ] agree [ ] change [ ] comment |
 | 15 | Starts to respond (treatment-a-response) | The patient starts to respond to this treatment. The size of the change is illustrative, not a measured rate. | textbook, pp. 101, 102, 103, 104, 105, 106, 107, 108, 109 (source) | 1/5 (20%) | Needs doctor | cited pages may not contain the key terms (1 of 5); check the page reference; this record links to a WHO page while its cited source is the textbook; check which source supports the claim; risk raised with no number (not sourced); the outcome is not simulated | [ ] agree [ ] change [ ] comment |
-| 16 | Good outcome (outcome-good) | On daily 4-drug therapy, he improves and airborne isolation is lifted only after clinical response and three consecutive negative AFB smears. His household contacts are screened for TB infection and offered preventive treatment once active disease is excluded. | none attached | - | Needs doctor | no source tag on this text | [ ] agree [ ] change [ ] comment |
-| 17 | Poor outcome (outcome-poor) | Untreated open TB progressed to bilateral lung destruction and spread to the meninges - while infecting his whole household. | none attached | - | Needs doctor | no source tag on this text | [ ] agree [ ] change [ ] comment |
-| 18 | Teaching point 1 (pearl-1) | Night sweats + evening fever + bloody sputum + weight loss = pulmonary TB workup (p. 104). | none attached | - | Needs doctor | no source tag on this text | [ ] agree [ ] change [ ] comment |
-| 19 | Teaching point 2 (pearl-2) | AFB: pink in blue on Ziehl-Neelsen; GeneXpert gives same-day DNA + rifampicin resistance (p. 105). | none attached | - | Needs doctor | no source tag on this text | [ ] agree [ ] change [ ] comment |
-| 20 | Teaching point 3 (pearl-3) | At least four first-line drugs for at least 6 months, DOTS support (p. 108); first-line drugs include streptomycin (p. 108). Regimen details and isolation rules are outside this textbook. | none attached | - | Needs doctor | no source tag on this text | [ ] agree [ ] change [ ] comment |
+| 16 | Drug-resistant mutants can emerge (monotherapy-resistant-mutants) | A single drug for a short course lets drug-resistant mutants emerge. The textbook says combination therapy for at least 6 months is needed to prevent this (p. 108). The textbook gives no number for this risk. | textbook, pp. 108 (locator) | 12/13 (92%) | Needs doctor | risk raised with no number (not sourced); the outcome is not simulated | [ ] agree [ ] change [ ] comment |
+| 17 | Good outcome (outcome-good) | On daily 4-drug therapy, he improves and airborne isolation is lifted only after clinical response and three consecutive negative AFB smears. His household contacts are screened for TB infection and offered preventive treatment once active disease is excluded. | none attached | - | Needs doctor | no source tag on this text | [ ] agree [ ] change [ ] comment |
+| 18 | Poor outcome (outcome-poor) | Untreated open TB progressed to bilateral lung destruction and spread to the meninges - while infecting his whole household. | none attached | - | Needs doctor | no source tag on this text | [ ] agree [ ] change [ ] comment |
+| 19 | Teaching point 1 (pearl-1) | Night sweats + evening fever + bloody sputum + weight loss = pulmonary TB workup (p. 104). | none attached | - | Needs doctor | no source tag on this text | [ ] agree [ ] change [ ] comment |
+| 20 | Teaching point 2 (pearl-2) | AFB: pink in blue on Ziehl-Neelsen; GeneXpert gives same-day DNA + rifampicin resistance (p. 105). | none attached | - | Needs doctor | no source tag on this text | [ ] agree [ ] change [ ] comment |
+| 21 | Teaching point 3 (pearl-3) | At least four first-line drugs for at least 6 months, DOTS support (p. 108); first-line drugs include streptomycin (p. 108). Regimen details and isolation rules are outside this textbook. | none attached | - | Needs doctor | no source tag on this text | [ ] agree [ ] change [ ] comment |
 

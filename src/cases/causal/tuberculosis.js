@@ -316,9 +316,28 @@ export const tuberculosis = parseCase({
       "result": "Monotherapy for days breeds drug-resistant mutants - TB needs months of combination therapy.",
       "minutes": 60,
       "effects": [],
-      "complications": [],
+      "complications": [
+        {
+          "id": "monotherapy-resistant-mutants",
+          "label": "Drug-resistant mutants can emerge",
+          "probability": {
+            "value": null,
+            "status": "not_sourced",
+            "note": "No clinician-reviewed number. Risk raised, outcome not simulated."
+          },
+          "delayMin": 0,
+          "effects": [],
+          "text": "A single drug for a short course lets drug-resistant mutants emerge. The textbook says combination therapy for at least 6 months is needed to prevent this (p. 108). The textbook gives no number for this risk.",
+          "provenance": {
+            "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 101-109 (Mycobacterium, TB pathogenesis, lab diagnosis, treatment).",
+            "locator": "p. 108, treatment regimens: combination of 4 drugs or more for at least 6 months",
+            "grade": "textbook_pointer",
+            "reviewStatus": "needs_clinician_review"
+          }
+        }
+      ],
       "commits": true,
-      "debrief": "Monotherapy for days breeds drug-resistant mutants - TB needs months of combination therapy.",
+      "debrief": "Monotherapy for days breeds drug-resistant mutants - TB needs months of combination therapy (p. 108: combination of 4 drugs or more for at least 6 months, to reduce toxicity and prevent drug-resistant mutants).",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 101-109 (Mycobacterium, TB pathogenesis, lab diagnosis, treatment).",
         "locator": "stage \"treatment\", option b",

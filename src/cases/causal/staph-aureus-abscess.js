@@ -319,9 +319,28 @@ export const staphAureusAbscess = parseCase({
       "result": "Mupirocin ointment is used to decolonize nasal carriers, not to treat an established abscess with fever.",
       "minutes": 60,
       "effects": [],
-      "complications": [],
+      "complications": [
+        {
+          "id": "mupirocin-abscess-persists",
+          "label": "Abscess is not drained",
+          "probability": {
+            "value": null,
+            "status": "not_sourced",
+            "note": "No clinician-reviewed number. Risk raised, outcome not simulated."
+          },
+          "delayMin": 0,
+          "effects": [],
+          "text": "The pus collection stays in place because it was never drained. The textbook says any pus collection has to be surgically evacuated (p. 5). The textbook gives no number for how often this fails.",
+          "provenance": {
+            "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 2-6 (S. aureus pathogenesis, diagnosis, resistance, treatment).",
+            "locator": "p. 5, treatment: any pus collection has to be surgically evacuated",
+            "grade": "textbook_pointer",
+            "reviewStatus": "needs_clinician_review"
+          }
+        }
+      ],
       "commits": true,
-      "debrief": "Mupirocin ointment is used to decolonize nasal carriers, not to treat an established abscess with fever.",
+      "debrief": "Mupirocin ointment is used to decolonize nasal carriers, not to treat an established abscess with fever. The textbook says any pus collection has to be surgically evacuated (p. 5), so without drainage the abscess stays in place.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 2-6 (S. aureus pathogenesis, diagnosis, resistance, treatment).",
         "locator": "stage \"treatment\", option c",

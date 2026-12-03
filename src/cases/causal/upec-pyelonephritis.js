@@ -334,9 +334,28 @@ export const upecPyelonephritis = parseCase({
       "result": "Textbook (p. 60): resistant strains, especially ESBL producers, are widespread, so therapy should be guided by susceptibility testing rather than assumed sensitivity.",
       "minutes": 60,
       "effects": [],
-      "complications": [],
+      "complications": [
+        {
+          "id": "blind-antibiotic-may-fail",
+          "label": "Infection may not respond",
+          "probability": {
+            "value": null,
+            "status": "not_sourced",
+            "note": "No clinician-reviewed number. The consequence is an inference from the textbook's point on resistance, not a stated outcome. Outcome not simulated."
+          },
+          "delayMin": 0,
+          "effects": [],
+          "text": "Resistant E. coli, especially ESBL producers, are widespread (textbook p. 60), so a blind choice may not clear the kidney infection. The textbook gives no number for this.",
+          "provenance": {
+            "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 56-60 (E. coli characters, UTI, lab diagnosis, treatment).",
+            "locator": "p. 60, treatment: therapy guided by susceptibility testing, not assumed sensitivity",
+            "grade": "textbook_pointer",
+            "reviewStatus": "needs_clinician_review"
+          }
+        }
+      ],
       "commits": true,
-      "debrief": "Textbook (p. 60): resistant strains, especially ESBL producers, are widespread, so therapy should be guided by susceptibility testing rather than assumed sensitivity.",
+      "debrief": "Textbook (p. 60): resistant strains, especially ESBL producers, are widespread, so therapy should be guided by susceptibility testing rather than assumed sensitivity. That the infection may then not respond is an inference from this point, not a stated outcome in the book.",
       "provenance": {
         "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 56-60 (E. coli characters, UTI, lab diagnosis, treatment).",
         "locator": "stage \"treatment\", option b",

@@ -319,7 +319,26 @@ export const strepPharyngitis = parseCase({
       "result": "The textbook says early treatment of streptococcal pharyngitis helps prevent rheumatic fever (pp. 14-15). Shortening the illness is outside this textbook.",
       "minutes": 60,
       "effects": [],
-      "complications": [],
+      "complications": [
+        {
+          "id": "untreated-strep-rheumatic-fever-raised",
+          "label": "Raised risk of rheumatic fever",
+          "probability": {
+            "value": null,
+            "status": "not_sourced",
+            "note": "No clinician-reviewed number. Risk raised, outcome not simulated."
+          },
+          "delayMin": 0,
+          "effects": [],
+          "text": "Without early antibiotic treatment the strep infection is not prevented from causing rheumatic fever later. The textbook says early treatment of streptococcal pharyngitis helps prevent it (pp. 14-15). The textbook gives no number for this risk.",
+          "provenance": {
+            "source": "Infection and Immunity (S5) Theoretical - Section 1: Bacteriology, printed pp. 8-15 (S. pyogenes infections, diagnosis, post-streptococcal diseases).",
+            "locator": "pp. 14-15, rheumatic fever: prevention by early treatment of streptococcal pharyngitis",
+            "grade": "textbook_pointer",
+            "reviewStatus": "needs_clinician_review"
+          }
+        }
+      ],
       "commits": true,
       "debrief": "The textbook says early treatment of streptococcal pharyngitis helps prevent rheumatic fever (pp. 14-15). Shortening the illness is outside this textbook.",
       "provenance": {

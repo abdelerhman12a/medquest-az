@@ -3,7 +3,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { figureMarkerPosition, characterMarkerPosition, proceduralSeatDrop, SEAT_TOP_Y, SEAT_HIP_Y } from '../src/engine/body.js'
-import { seatedHolderY, seatedHolderZ, CHARACTER_FEET_Y } from '../components/body/characterPose.js'
+import { seatedHolderY, seatedHolderZ, CHARACTER_FEET_Y, SEAT_KNEE_Z } from '../components/body/characterPose.js'
 
 const ADULT = { sex: 'male', child: false }
 const CHILD = { sex: 'male', child: true }
@@ -52,4 +52,16 @@ test('seated character: the hip joint lands on the seat height for an adult and 
 test('seated character: a child is moved back so its knee keeps the adult depth', () => {
   assert.equal(seatedHolderZ(1), 0, 'an adult is not moved')
   assert.ok(seatedHolderZ(0.68) > 0, 'a child is moved back')
+})
+
+// Round 5: the knee depth comes from each rig's skeleton. Measured with audit/scripts/measure-rig.mjs:
+// Mixamo male knee 0.824, Mixamo female knee 0.694. Whatever the rig, the knee must land at SEAT_KNEE_Z.
+test('seated character: each rig\'s knee lands at the same depth, adult or child', () => {
+  for (const kneeZ of [0.824, 0.694]) {
+    for (const s of [1, 0.68]) {
+      const kneeWorld = s * kneeZ + seatedHolderZ(s, kneeZ)
+      assert.ok(Math.abs(kneeWorld - SEAT_KNEE_Z) < 1e-9, `knee ${kneeZ} at scale ${s} sits at ${kneeWorld}`)
+    }
+  }
+  assert.ok(Math.abs(seatedHolderZ(1, 0.694) - 0.126) < 1e-9, 'the female rig is moved forward by its shallower knee')
 })

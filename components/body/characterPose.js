@@ -100,6 +100,12 @@ export function prepareCharacter(object3d) {
   // figure so this joint sits at the top of the exam couch.
   const upLeg = legBones.find(b => boneKey(b.bone) === 'LeftUpLeg')
   object3d.userData.hipHeight = upLeg ? upLeg.bone.getWorldPosition(new THREE.Vector3()).y : 0.06
+  // Depth of the knee when seated (character frame, scene units), read from this rig's skeleton rather than
+  // assumed. The seated pose is applied, the knee is read, and the standing pose is put back.
+  poseCharacterLegs(object3d, true)
+  const knee = legBones.find(b => boneKey(b.bone) === 'LeftLeg')
+  object3d.userData.kneeZ = knee ? knee.bone.getWorldPosition(new THREE.Vector3()).z : SEAT_KNEE_Z
+  poseCharacterLegs(object3d, false)
   object3d.userData.skinMaterials = skinMaterials
   object3d.userData.spineBones = spineBones
   object3d.userData.headBones = headBones
@@ -184,11 +190,13 @@ export function seatedHolderY(character, heightScale) {
   return SEAT_HIP_Y - heightScale * hip
 }
 
-// The Mixamo knee sits at this depth in the figure's own frame. The value is set by eye for the seated
-// pose; the procedural body uses its own SEATED_THIGH (0.86) in buildBody.js, since each rig has its own knee.
-// The holder is scaled about the origin, so a child's knee would sit back at KNEE_Z * heightScale and hide
-// behind the couch front. Moving the holder back by KNEE_Z * (1 - heightScale) keeps every knee at KNEE_Z.
+// The depth every seated knee is placed at, in scene units (the couch front is at 0.72, the procedural
+// knee at SEATED_THIGH 0.86 in buildBody.js). It is a target, not a rig measurement: each rig's own knee
+// depth is read from its skeleton in prepareCharacter() and stored as userData.kneeZ. Measured round 5:
+// Mixamo male knee 0.824, Mixamo female knee 0.694 (the female was 0.13 too shallow when a single 0.82 was used).
+// The holder is scaled about the origin by heightScale, so its knee sits at heightScale * kneeZ before the shift.
+// Shifting the holder by SEAT_KNEE_Z - heightScale * kneeZ puts every knee at SEAT_KNEE_Z.
 export const SEAT_KNEE_Z = 0.82
-export function seatedHolderZ(heightScale) {
-  return SEAT_KNEE_Z * (1 - heightScale)
+export function seatedHolderZ(heightScale, kneeZ = SEAT_KNEE_Z) {
+  return SEAT_KNEE_Z - heightScale * kneeZ
 }

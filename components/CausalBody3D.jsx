@@ -56,18 +56,29 @@ function fullCharacterFrame() {
   return { targetY: 0, distance: 2.2 * CHARACTER_HEIGHT }
 }
 
-// Camera for a seated character: the whole seated figure and the couch under it.
+// Camera for a seated figure (procedural or character): the whole seated figure and the couch under it.
+// Turned about 35 degrees and raised a little, so the thighs run across the frame instead of straight at the
+// lens. Seen from the front, the seated legs foreshorten into the body and the figure reads as standing.
 function seatedFrame() {
-  return { targetY: -0.2, distance: 6.6 }
+  return { targetY: -0.2, distance: 6.6, azimuth: 0.6, lift: 1.2 }
+}
+
+// Camera position for a frame: on a circle about the aim point, at the frame's azimuth and lift.
+function cameraPosition(frame) {
+  const az = frame.azimuth || 0
+  return [frame.distance * Math.sin(az), frame.targetY + 0.05 + (frame.lift || 0), frame.distance * Math.cos(az)]
 }
 
 // Sets the camera aim and distance. Runs when the framing changes (the character arrives).
-function CameraFrame({ targetY, distance }) {
+function CameraFrame({ targetY, distance, azimuth = 0, lift = 0 }) {
   const { camera } = useThree()
+  const x = distance * Math.sin(azimuth)
+  const y = targetY + 0.05 + lift
+  const z = distance * Math.cos(azimuth)
   useEffect(() => {
-    camera.position.set(0, targetY + 0.05, distance)
+    camera.position.set(x, y, z)
     camera.lookAt(0, targetY, 0)
-  }, [camera, targetY, distance])
+  }, [camera, x, y, z, targetY])
   return null
 }
 
@@ -99,7 +110,7 @@ function Figure({ markers, breathingPeriod, sex, child, cues, reduceMotion, char
     holder.scale.setScalar(heightScale)
     // Standing: the feet stay on the floor. Seated: the hip joint sits on the couch.
     holder.position.y = seated ? seatedHolderY(character, heightScale) : CHARACTER_FEET_Y * (1 - heightScale)
-    holder.position.z = seated ? seatedHolderZ(heightScale) : 0
+    holder.position.z = seated ? seatedHolderZ(heightScale, character.userData.kneeZ) : 0
     holder.add(character)
     const restore = swapCharacter(built, holder)
     return () => { restore(); holder.remove(character) }
@@ -118,7 +129,7 @@ function Figure({ markers, breathingPeriod, sex, child, cues, reduceMotion, char
 
   // How far the character moved down when seated (its standing holder height is CHARACTER_FEET_Y*(1-s)).
   const characterDrop = character && seated ? seatedHolderY(character, heightScale) - CHARACTER_FEET_Y * (1 - heightScale) : 0
-  const characterShiftZ = character && seated ? seatedHolderZ(heightScale) : 0
+  const characterShiftZ = character && seated ? seatedHolderZ(heightScale, character.userData.kneeZ) : 0
 
   // Paints the decals on the visible skin (or clothing) at the sign points. They sit in the figure
   // root, so they move with it, and they are rebuilt only when the plan changes.
@@ -189,11 +200,11 @@ function Figure({ markers, breathingPeriod, sex, child, cues, reduceMotion, char
 export function BodyCanvas({ markers, breathingPeriod, sex, child, cues = [], reduceMotion, character, heightScale = 1, fullBody = false, severity = 0.5, seated = false }) {
   // With a character the camera frames the face and upper body, or the whole body when a leg sign
   // shows, or the seated figure on the couch; without one, the whole body.
-  const frame = character ? (fullBody ? fullCharacterFrame() : seated ? seatedFrame() : upperFrame(heightScale)) : fullFrame(child)
+  const frame = seated ? seatedFrame() : character ? (fullBody ? fullCharacterFrame() : upperFrame(heightScale)) : fullFrame(child)
   return (
     <Canvas
       shadows
-      camera={{ position: [0, frame.targetY + 0.05, frame.distance], fov: 30 }}
+      camera={{ position: cameraPosition(frame), fov: 30 }}
       dpr={[1, 1.5]}
       gl={{ antialias: true, alpha: true, powerPreference: 'low-power' }}
       onCreated={({ gl }) => {
@@ -224,7 +235,7 @@ export function BodyCanvas({ markers, breathingPeriod, sex, child, cues = [], re
       />
       <directionalLight position={[-3, 1.5, 3]} intensity={0.55} color="#a8c8ff" />
       <directionalLight position={[0, 2.5, -4]} intensity={1.1} color="#7fe7ff" />
-      <CameraFrame targetY={frame.targetY} distance={frame.distance} />
+      <CameraFrame targetY={frame.targetY} distance={frame.distance} azimuth={frame.azimuth} lift={frame.lift} />
       <Figure
         markers={markers}
         breathingPeriod={breathingPeriod}

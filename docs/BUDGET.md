@@ -25,6 +25,21 @@ Measured with `audit/scripts/glb-budget.mjs` (GLB files) and `audit/scripts/proc
 | Mixamo female (`public/mixamo/female.glb`, private preview only) | 48,140 | 29,384 | 7 primitives, 7 skins | 4 JPEG, 512 x 512 | 1.96 MB | Under 50,000, close to the limit |
 | Procedural body, adult (public build) | 36,886 | 22,445 | 101 meshes, 84 geometries | skin canvas texture 256 x 256 | not a file | Under all targets |
 | Procedural body, child (age 4 scale) | 36,886 | 22,445 | 101 meshes, 84 geometries | same | not a file | Same geometry; scaled in code |
+| Procedural body, seated on the couch (round 5) | 36,886 | 22,445 | 101 meshes, 84 geometries | same | not a file | Same as standing: seating only changes bone and group transforms, so no triangles are added |
+
+Round 5 re-measure (2026-12-03): `buildFigure({ seated: true })` and `buildFigure({ seated: false })` both give
+36,886 triangles, 22,445 vertices, 101 meshes and 84 geometries. Measured with a one-off script run from the
+repo root (`audit/scripts/procedural-budget.mjs` pattern, with `seated: true`).
+
+Mixamo knee depth, read from each rig's skeleton (round 5, `prepareCharacter()` reads it into `userData.kneeZ`):
+
+| Rig | Knee depth when seated (scene units) | Thigh length | Hip z offset |
+|---|---|---|---|
+| Mixamo male | 0.824 | 0.854 | -0.030 |
+| Mixamo female | 0.694 | 0.759 | -0.065 |
+
+The female knee sits 0.13 shallower than the male. A single fixed knee depth put her shin into the couch front,
+so each rig now uses its own measured knee depth (`seatedHolderZ(heightScale, kneeZ)`).
 
 ## What this means
 
