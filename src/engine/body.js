@@ -264,15 +264,20 @@ export function severityLevel(illness) {
 const DECAL_POINTS = Object.freeze({
   roseSpots: { size: 0.05, points: [[88, 150], [106, 160], [120, 176], [92, 196], [104, 212], [82, 184], [112, 140]] },
   purpura: { size: 0.06, points: [[84, 300], [94, 326], [80, 352], [116, 300], [106, 334], [120, 356], [88, 382], [112, 384]] },
-  sweat: { size: 0.07, points: [[92, 30], [108, 28], [100, 38]] },
+  // Beads on the forehead, and a sheen on the skin of the upper legs (the skin marker sits on the shorts).
+  sweat: { size: 0.07, points: [[80, 316], [110, 324], [94, 334], [92, 38], [108, 38], [100, 46]] },
+  // Vibration lines over the top of the head (the general marker sits above the head, so these keep it in view), then the neck.
+  shiver: { size: 0.05, points: [[90, 26], [110, 26], [100, 18], [84, 84], [116, 84], [100, 80]] },
   sunkenEyes: { size: 0.12, points: [[94, 47], [106, 47]] },
-  flush: { size: 0.085, points: [[84, 60], [116, 60]] },
+  // The cheeks, just under the eyes.
+  flush: { size: 0.085, points: [[88, 52], [112, 52]] },
   neckNodes: { size: 0.08, points: [[88, 90], [112, 90]] },
   bullNeck: { size: 0.2, points: [[86, 96], [114, 96]] },
   mottle: { size: 0.3, points: [[70, 120], [128, 128], [62, 160], [138, 176], [92, 112], [110, 196]] },
-  burn: { size: 0.32, points: [[44, 236]] },
-  discharge: { size: 0.14, points: [[40, 262], [50, 272], [34, 252]] },
-  redPatch: { size: 0.3, points: [[46, 236]] },
+  // On the forearm (the arm marker sits on the hand side of it).
+  burn: { size: 0.16, points: [[36, 212], [40, 200]] },
+  discharge: { size: 0.1, points: [[38, 228], [32, 218], [42, 236]] },
+  redPatch: { size: 0.14, points: [[36, 206], [36, 222], [38, 214]] },
   tent: { size: 0.14, points: [[50, 262]] },
   grin: { size: 0.14, points: [[100, 60]] },
 })

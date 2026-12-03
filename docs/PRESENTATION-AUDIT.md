@@ -22,37 +22,20 @@ Contact sheets, left to right: Remy default, Remy later, Shannon default, Shanno
 |---|---|---|---|---|---|---|
 | ehec-hus | PASS | PASS | PASS | PASS | PASS | docs/evidence/presentation/ehec-hus.png |
 | forearm-abscess | PASS | PASS | PASS | PASS | PASS | docs/evidence/presentation/forearm-abscess.png |
-| staph-aureus-abscess | FAIL | FAIL | PASS | PASS | FAIL | docs/evidence/presentation/staph-aureus-abscess.png |
+| staph-aureus-abscess | PASS | PASS | PASS | PASS | PASS | docs/evidence/presentation/staph-aureus-abscess.png |
 | strep-pharyngitis | PASS | PASS | PASS | PASS | PASS | docs/evidence/presentation/strep-pharyngitis.png |
 | meningococcemia | PASS | PASS | PASS | PASS | PASS | docs/evidence/presentation/meningococcemia.png |
 | diphtheria | PASS | PASS | PASS | PASS | PASS | docs/evidence/presentation/diphtheria.png |
-| tetanus | FAIL | FAIL | FAIL | FAIL | FAIL | docs/evidence/presentation/tetanus.png |
-| upec-pyelonephritis | FAIL | FAIL | FAIL | FAIL | FAIL | docs/evidence/presentation/upec-pyelonephritis.png |
+| tetanus | PASS | PASS | PASS | PASS | PASS | docs/evidence/presentation/tetanus.png |
+| upec-pyelonephritis | PASS | PASS | PASS | PASS | PASS | docs/evidence/presentation/upec-pyelonephritis.png |
 | typhoid | PASS | PASS | PASS | PASS | PASS | docs/evidence/presentation/typhoid.png |
 | cholera | PASS | PASS | PASS | PASS | PASS | docs/evidence/presentation/cholera.png |
-| pseudomonas-burn | FAIL | FAIL | FAIL | FAIL | FAIL | docs/evidence/presentation/pseudomonas-burn.png |
+| pseudomonas-burn | PASS | PASS | PASS | PASS | PASS | docs/evidence/presentation/pseudomonas-burn.png |
 | tuberculosis | PASS | PASS | PASS | PASS | PASS | docs/evidence/presentation/tuberculosis.png |
 
 ## Reasons for each FAIL
 
-- staph-aureus-abscess, Remy, default: default: no visible change at "Flushed, feverish face" (0 changed pixels, needs 40)
-- staph-aureus-abscess, Remy, later: later: no visible change at "Flushed, feverish face" (0 changed pixels, needs 40)
-- tetanus, Remy, default: default: no visible change at "Sweating during spasms" (1 changed pixels, needs 40)
-- tetanus, Remy, later: later: no visible change at "Sweating during spasms" (1 changed pixels, needs 40)
-- tetanus, Shannon, default: default: no visible change at "Sweating during spasms" (0 changed pixels, needs 40)
-- tetanus, Shannon, later: later: no visible change at "Sweating during spasms" (0 changed pixels, needs 40)
-- upec-pyelonephritis, Remy, default: default: no visible change at "Shivering with rigors" (0 changed pixels, needs 40)
-- upec-pyelonephritis, Remy, default: default: no visible change at "Flushed and feverish" (0 changed pixels, needs 40)
-- upec-pyelonephritis, Remy, later: later: no visible change at "Shivering with rigors" (0 changed pixels, needs 40)
-- upec-pyelonephritis, Remy, later: later: no visible change at "Flushed and feverish" (0 changed pixels, needs 40)
-- upec-pyelonephritis, Shannon, default: default: no visible change at "Shivering with rigors" (0 changed pixels, needs 40)
-- upec-pyelonephritis, Shannon, later: later: no visible change at "Shivering with rigors" (0 changed pixels, needs 40)
-- pseudomonas-burn, Remy, default: default: no visible change at "Burn with blue-green discharge" (0 changed pixels, needs 40)
-- pseudomonas-burn, Remy, default: default: no visible change at "Flushed, spiking fever" (0 changed pixels, needs 40)
-- pseudomonas-burn, Remy, later: later: no visible change at "Burn with blue-green discharge" (0 changed pixels, needs 40)
-- pseudomonas-burn, Remy, later: later: no visible change at "Flushed, spiking fever" (0 changed pixels, needs 40)
-- pseudomonas-burn, Shannon, default: default: no visible change at "Burn with blue-green discharge" (0 changed pixels, needs 40)
-- pseudomonas-burn, Shannon, later: later: no visible change at "Burn with blue-green discharge" (0 changed pixels, needs 40)
+None.
 
 ## Signs without a body cue
 

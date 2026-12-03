@@ -110,12 +110,13 @@ test('the raycast finds the front surface of a box', () => {
   assert.ok(Math.abs(hit.point.z - 0.5) < 1e-6)
 })
 
-test('decals need a DOM for their textures, so none are made in plain node', () => {
+test('decals are solid colour discs, so they are made in plain node too, and no texture is needed', () => {
+  assert.equal(decalTexture('roseSpots'), null)
   const box = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1))
   const holder = new THREE.Group()
   holder.add(box)
   const parts = buildDecals(box, decalPlan(['roseSpots'], 0.5), (x, y) => ({ x: (x - 100) / 200, y: (y - 200) / 200 }))
-  assert.equal(parts.group.children.length, 0)
+  assert.ok(parts.group.children.length > 0)
   holder.add(parts.group)
   parts.dispose()
   assert.equal(parts.group.parent, null)

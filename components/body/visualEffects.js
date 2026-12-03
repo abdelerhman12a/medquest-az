@@ -1,107 +1,51 @@
-// Visible signs on the 3D body: decals (small painted discs on the skin), and posture changes
-// (arched back, drooping head, shaking). Everything is built in code from canvas textures and
-// the case data. No files, no blob: URLs, no WebAssembly. Plans come from src/engine/body.js.
+// Visible signs on the 3D body: decals (flat coloured discs laid on the skin), and posture changes
+// (arched back, drooping head, shaking). Everything is built in code from the case data. No files, no
+// blob: URLs, no WebAssembly, no canvas textures. Plans come from src/engine/body.js.
 import * as THREE from 'three'
 import { boneKey } from './characterPose.js'
 
-// Paint colour of each decal cue, as rgb. Kept close to how the sign looks on a real body.
-const DECAL_RGB = {
-  roseSpots: '200,72,82',
-  flush: '222,88,80',
-  purpura: '96,44,118',
-  sweat: '236,246,252',
-  sunkenEyes: '74,58,72',
-  neckNodes: '118,78,68',
-  bullNeck: '150,104,92',
-  mottle: '62,92,152',
-  burn: '34,22,16',
-  discharge: '150,182,72',
-  redPatch: '196,42,40',
-  tent: '122,82,70',
-  grin: '92,52,52',
+// Each decal cue is a stack of flat, solid-colour layers, drawn from the outside in. A layer is
+// { r, o, c } for a disc (radius r as a share of the cue size, opacity o, colour c as hex), or
+// { w, h, dy } for a thin bar (width w and height h as shares of the size, dy moves it down). dx and dy
+// on a disc move it across the cue, as shares of the size: used for a gloss highlight. Solid layers
+// are bold on purpose, so a cue reads at a glance on the small figure.
+const LAYERS = {
+  // Two soft red discs on the cheeks: a deep red core inside a wider, paler flush.
+  flush: [{ r: 1, o: 0.4, c: 0xe2453e }, { r: 0.7, o: 0.55, c: 0xe8584f }, { r: 0.42, o: 0.65, c: 0xf26a5e }],
+  // Bright sweat droplets: a pale halo, a white bead, and a glossy highlight.
+  sweat: [{ r: 1, o: 0.45, c: 0xbfe6f7 }, { r: 0.6, o: 0.9, c: 0xf4fbff }, { r: 0.2, o: 1, c: 0xffffff, dx: -0.18, dy: 0.2 }],
+  // Shivering: pale vibration lines (three short bars stacked), drawn over the chest and neck.
+  shiver: [{ w: 3.4, h: 0.42, dy: -0.9, c: 0xa8dcff, o: 0.95 }, { w: 3.4, h: 0.42, dy: 0, c: 0xd8f0ff, o: 0.95 }, { w: 3.4, h: 0.42, dy: 0.9, c: 0xa8dcff, o: 0.95 }],
+  // Dark burn: a near-black patch with a ragged, bigger outer part.
+  burn: [{ r: 1, o: 0.9, c: 0x1c120e }, { r: 0.72, o: 0.95, c: 0x2e1d15 }],
+  // Blue-green to yellow-green discharge on the burn, with a glossy highlight.
+  discharge: [{ r: 1, o: 0.8, c: 0xa0cf2c }, { r: 0.72, o: 0.9, c: 0xbde63e }, { r: 0.3, o: 0.95, c: 0xf2ffb4, dx: -0.25, dy: 0.25 }],
+  // Hot red swelling on the arm.
+  redPatch: [{ r: 1, o: 0.7, c: 0xc8282a }, { r: 0.6, o: 0.85, c: 0xe0383a }],
+  roseSpots: [{ r: 1, o: 0.9, c: 0xd0485a }, { r: 0.55, o: 0.95, c: 0xe8707c }],
+  purpura: [{ r: 1, o: 0.9, c: 0x5e2c7a }, { r: 0.5, o: 0.95, c: 0x7a3e9a }],
+  sunkenEyes: [{ r: 1, o: 0.6, c: 0x3e2e44 }, { r: 0.6, o: 0.75, c: 0x4a3a52 }],
+  neckNodes: [{ r: 1, o: 0.8, c: 0x7a4c40 }, { r: 0.6, o: 0.9, c: 0x946052 }],
+  bullNeck: [{ r: 1, o: 0.5, c: 0x8c5c50 }, { r: 0.7, o: 0.6, c: 0xa0706a }],
+  mottle: [{ r: 1, o: 0.35, c: 0x3e5f9a }, { r: 0.55, o: 0.45, c: 0x5a7cb8 }],
+  tent: [{ r: 1, o: 0.7, c: 0x7a5246 }, { r: 0.5, o: 0.85, c: 0x5e3c32 }],
+  grin: [{ r: 1, o: 0.8, c: 0x5c3434 }],
 }
 
-// Soft blob with a hard-ish core, used for most cues.
-function paintBlob(ctx, rgb, S) {
-  const g = ctx.createRadialGradient(S / 2, S / 2, 4, S / 2, S / 2, S / 2 - 2)
-  g.addColorStop(0, `rgba(${rgb},0.95)`)
-  g.addColorStop(0.55, `rgba(${rgb},0.6)`)
-  g.addColorStop(1, `rgba(${rgb},0)`)
-  ctx.fillStyle = g
-  ctx.fillRect(0, 0, S, S)
+// Radius of a disc layer and the size of a bar layer, in world units for a cue of the given size.
+function layerGeometry(layer, size) {
+  if (layer.w) return new THREE.PlaneGeometry(layer.w * size, layer.h * size)
+  return new THREE.CircleGeometry(layer.r * size, 24)
 }
 
-// Fixed pattern of blobs, so the same case always paints the same marbling.
-function paintMottle(ctx, rgb, S) {
-  let seed = 7
-  const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647 }
-  for (let i = 0; i < 16; i++) {
-    const x = S * (0.15 + 0.7 * rnd())
-    const y = S * (0.15 + 0.7 * rnd())
-    const r = S * (0.08 + 0.12 * rnd())
-    const g = ctx.createRadialGradient(x, y, 1, x, y, r)
-    g.addColorStop(0, `rgba(${rgb},0.55)`)
-    g.addColorStop(1, `rgba(${rgb},0)`)
-    ctx.fillStyle = g
-    ctx.beginPath()
-    ctx.arc(x, y, r, 0, Math.PI * 2)
-    ctx.fill()
-  }
+// Solid-colour decal for a kind, as a list of layers. Unknown kinds give nothing.
+export function decalLayers(kind) {
+  return LAYERS[kind] || []
 }
 
-// Irregular dark patch with a ragged edge.
-function paintBurn(ctx, rgb, S) {
-  ctx.fillStyle = `rgba(${rgb},0.9)`
-  const offs = [[0, 0, 30], [-18, 8, 20], [16, -10, 22], [10, 18, 18], [-12, -16, 16], [24, 10, 14]]
-  for (const [dx, dy, r] of offs) {
-    ctx.beginPath()
-    ctx.arc(S / 2 + dx, S / 2 + dy, r, 0, Math.PI * 2)
-    ctx.fill()
-  }
-}
-
-// Two fold lines where the skin is pinched and stays up.
-function paintTent(ctx, rgb, S) {
-  ctx.strokeStyle = `rgba(${rgb},0.85)`
-  ctx.lineWidth = 6
-  ctx.lineCap = 'round'
-  for (const dy of [-10, 10]) {
-    ctx.beginPath()
-    ctx.moveTo(S * 0.2, S / 2 + dy)
-    ctx.quadraticCurveTo(S / 2, S / 2 + dy - 18, S * 0.8, S / 2 + dy)
-    ctx.stroke()
-  }
-}
-
-// Two short lines at the corners of the mouth, for the tight grin.
-function paintGrin(ctx, rgb, S) {
-  ctx.strokeStyle = `rgba(${rgb},0.9)`
-  ctx.lineWidth = 7
-  ctx.lineCap = 'round'
-  ctx.beginPath()
-  ctx.moveTo(S * 0.15, S * 0.5)
-  ctx.lineTo(S * 0.85, S * 0.5)
-  ctx.stroke()
-}
-
-const PAINTERS = { mottle: paintMottle, burn: paintBurn, tent: paintTent, grin: paintGrin }
-
-// A square canvas texture for one decal kind. Returns null without a DOM (tests, server).
+// Kept for the tests: decals are flat solid colours now, so there is no texture to make.
 export function decalTexture(kind) {
-  if (typeof document === 'undefined') return null
-  const rgb = DECAL_RGB[kind]
-  if (!rgb) return null
-  const S = 128
-  const c = document.createElement('canvas')
-  c.width = S
-  c.height = S
-  const ctx = c.getContext('2d')
-  if (!ctx) return null
-  if (PAINTERS[kind]) PAINTERS[kind](ctx, rgb, S)
-  else paintBlob(ctx, rgb, S)
-  const tex = new THREE.CanvasTexture(c)
-  tex.colorSpace = THREE.SRGBColorSpace
-  return tex
+  return null
 }
 
 // Finds the skin (or clothing) surface the viewer sees at a flat-figure point. The ray comes from
@@ -114,21 +58,22 @@ export function surfaceAt(target, x, y) {
 }
 
 // Paints the decals on the body. plan comes from decalPlan(); markerPoint(x, y) gives the 3D
-// point of a flat-figure point (used only as a guide for the raycast). Each decal is a disc with a
-// canvas texture, laid on the surface and nudged off it so it does not flicker. Returns a group
-// and a dispose function.
+// point of a flat-figure point (used only as a guide for the raycast). Each decal is a stack of flat
+// layers laid on the surface and nudged off it, so it does not flicker. Returns a group and a dispose
+// function.
 export function buildDecals(target, plan, markerPoint) {
   const group = new THREE.Group()
   group.name = 'sign-decals'
-  const textures = new Map()
   if (!target || !plan || !plan.length) return { group, dispose: () => {} }
   let top = target
   while (top.parent) top = top.parent
   top.updateMatrixWorld(true)
+  // A skinned mesh only has its bone matrices after the skeleton is updated (a render does it). The
+  // ray test reads those matrices, so update them here, or the character takes no hits before the first frame.
+  target.traverse(o => { if (o.isSkinnedMesh && o.skeleton) { o.skeleton.update(); o.computeBoundingBox(); o.computeBoundingSphere() } })
   for (const item of plan) {
-    if (!textures.has(item.kind)) textures.set(item.kind, decalTexture(item.kind))
-    const map = textures.get(item.kind)
-    if (!map) continue
+    const layers = decalLayers(item.kind)
+    if (!layers.length) continue
     for (const [x, y] of item.points) {
       const p = markerPoint(x, y)
       const hit = surfaceAt(target, p.x, p.y)
@@ -136,27 +81,32 @@ export function buildDecals(target, plan, markerPoint) {
       const normal = hit.face
         ? hit.face.normal.clone().transformDirection(hit.object.matrixWorld)
         : new THREE.Vector3(0, 0, 1)
-      const disc = new THREE.Mesh(
-        new THREE.CircleGeometry(item.size, 24),
-        new THREE.MeshBasicMaterial({
-          map,
+      // Each point is a small holder at the skin, facing out. Its layers sit a hair apart in front of it.
+      const holder = new THREE.Group()
+      holder.name = `decal-${item.kind}`
+      holder.position.copy(hit.point).addScaledVector(normal, 0.006)
+      holder.lookAt(hit.point.clone().add(normal))
+      layers.forEach((layer, i) => {
+        const mat = new THREE.MeshBasicMaterial({
+          color: layer.c,
           transparent: true,
-          opacity: item.opacity,
+          opacity: Math.min(1, layer.o * item.opacity + 0.15),
           depthWrite: false,
           polygonOffset: true,
-          polygonOffsetFactor: -4,
-          polygonOffsetUnits: -4,
-        }),
-      )
-      disc.name = `decal-${item.kind}`
-      disc.position.copy(hit.point).addScaledVector(normal, 0.004)
-      disc.lookAt(hit.point.clone().add(normal))
-      group.add(disc)
+          polygonOffsetFactor: -4 - 2 * i,
+          polygonOffsetUnits: -4 - 2 * i,
+          side: THREE.DoubleSide,
+        })
+        const mesh = new THREE.Mesh(layerGeometry(layer, item.size), mat)
+        mesh.position.set((layer.dx || 0) * item.size, (layer.dy || 0) * item.size, 0.001 * i)
+        mesh.renderOrder = 10 + i
+        holder.add(mesh)
+      })
+      group.add(holder)
     }
   }
   const dispose = () => {
     group.traverse(o => { if (o.isMesh) { o.geometry.dispose(); o.material.dispose() } })
-    for (const t of textures.values()) if (t) t.dispose()
     group.removeFromParent()
   }
   return { group, dispose }
