@@ -266,6 +266,7 @@ const DECAL_POINTS = Object.freeze({
   purpura: { size: 0.06, points: [[84, 300], [94, 326], [80, 352], [116, 300], [106, 334], [120, 356], [88, 382], [112, 384]] },
   sweat: { size: 0.07, points: [[92, 30], [108, 28], [100, 38]] },
   sunkenEyes: { size: 0.12, points: [[94, 47], [106, 47]] },
+  flush: { size: 0.085, points: [[84, 60], [116, 60]] },
   neckNodes: { size: 0.08, points: [[88, 90], [112, 90]] },
   bullNeck: { size: 0.2, points: [[86, 96], [114, 96]] },
   mottle: { size: 0.3, points: [[70, 120], [128, 128], [62, 160], [138, 176], [92, 112], [110, 196]] },

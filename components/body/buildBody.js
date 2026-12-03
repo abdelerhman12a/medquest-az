@@ -232,7 +232,9 @@ function materials(P, cues, skinTex) {
     gown: std(PALETTE.gown, 0.85),
     trousers: std(PALETTE.trousers, 0.85),
     shoe: std(PALETTE.shoe, 0.45),
-    couch: std('#c9d3dc', 0.8),
+    couch: std('#9aa4ad', 0.4, { metalness: 0.3 }),
+    vinyl: std('#3f7fb8', 0.55),
+    paper: std('#f4f7fa', 0.9),
     sclera: eyeSclera,
     iris,
     pupil: std(PALETTE.pupil, 0.2),
@@ -295,18 +297,34 @@ function seatedShinRings(side) {
   ]
 }
 
-// The exam couch the seated figure sits on: a plain box from the floor line to SEAT_TOP_Y, behind the
-// hips to just in front of the knees.
+// The exam couch the seated figure sits on: a blue vinyl mattress with a white paper sheet and a pillow
+// at the head end, on a grey steel base with four legs to the floor. Boxes and cylinders only, so it
+// stays cheap to draw. The mattress top is SEAT_TOP_Y, where the hips rest.
 function couch(m, P) {
   const top = SEAT_TOP_Y
-  const bottom = ADULT_BODY.feetY
-  const depth = 1.2
+  const floor = ADULT_BODY.feetY
   const frontZ = 0.72
-  const geo = new THREE.BoxGeometry(1.9, top - bottom, depth)
-  const c = mesh(geo, m.couch, 'couch')
-  c.position.set(0, (top + bottom) / 2, frontZ - depth / 2)
-  c.receiveShadow = true
-  return c
+  const backZ = -0.48
+  const len = frontZ - backZ
+  const cz = (frontZ + backZ) / 2
+  const mattressH = 0.16
+  const baseH = 0.14
+  const legTop = top - mattressH - baseH
+  const at = (obj, x, y, z) => { obj.position.set(x, y, z); return obj }
+  const group = new THREE.Group()
+  group.name = 'couch'
+  group.add(at(mesh(new THREE.BoxGeometry(1.5, baseH, len - 0.12), m.couch, 'couch-base'), 0, legTop + baseH / 2, cz))
+  const legH = legTop - floor
+  for (const x of [-0.62, 0.62]) {
+    for (const z of [frontZ - 0.14, backZ + 0.14]) {
+      group.add(at(mesh(new THREE.CylinderGeometry(0.035, 0.035, legH, 8), m.couch, 'couch-leg'), x, floor + legH / 2, z))
+    }
+  }
+  group.add(at(mesh(new THREE.BoxGeometry(1.56, mattressH, len - 0.06), m.vinyl, 'couch-mattress'), 0, top - mattressH / 2, cz))
+  group.add(at(mesh(new THREE.BoxGeometry(1.5, 0.012, len - 0.24), m.paper, 'couch-sheet'), 0, top + 0.006, cz))
+  group.add(at(mesh(new THREE.BoxGeometry(0.6, 0.14, 0.34), m.paper, 'couch-pillow'), 0, top + 0.082, backZ + 0.24))
+  group.traverse(o => { if (o.isMesh) o.receiveShadow = true })
+  return group
 }
 
 function legRings(side, P) {
@@ -396,7 +414,7 @@ function buildHead(m, P, cues) {
     socket.visible = cues.includes('sunkenEyes')
     head.add(socket)
     head.add(ellipsoid(0.048, 0.01, 0.014, m.hair, [s * 0.06, r(1.772), 0.155], [0, 0, -s * 0.12], `brow-${side}`))
-    const blush = ellipsoid(0.03, 0.012, 0.008, m.blush, [s * 0.085, r(1.6), 0.15], null, `blush-${side}`)
+    const blush = ellipsoid(0.045, 0.026, 0.01, m.blush, [s * 0.085, r(1.6), 0.15], null, `blush-${side}`)
     blush.visible = cues.includes('flush')
     head.add(blush)
   }
@@ -577,7 +595,7 @@ export function buildFigure(variant = {}, extras = {}) {
   chest.add(mesh(neck, m.skin, 'neck'))
   if (cues.includes('neckNodes')) {
     for (const s of [-1, 1]) {
-      chest.add(ellipsoid(0.03, 0.03, 0.03, m.skin, [s * 0.1, 1.3 - PIVOT, 0.06], null, `neck-node-${s < 0 ? 'l' : 'r'}`))
+      chest.add(ellipsoid(0.055, 0.055, 0.055, m.skin, [s * 0.11, 1.3 - PIVOT, 0.09], null, `neck-node-${s < 0 ? 'l' : 'r'}`))
     }
   }
   const head = buildHead(m, P, cues)

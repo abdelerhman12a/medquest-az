@@ -154,3 +154,17 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* 3D body: numbered badge on each sign marker (13px, same number as the list under the figure) */
+.causal-badge {
+  display: inline-block;
+  min-width: 24px;
+  padding: 2px 6px;
+  border: 2px solid #ffc24b;
+  border-radius: 12px;
+  background: #1b2233;
+  color: #ffc24b;
+  font: 700 13px/18px system-ui, sans-serif;
+  text-align: center;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}

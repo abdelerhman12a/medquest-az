@@ -7,6 +7,7 @@ import { boneKey } from './characterPose.js'
 // Paint colour of each decal cue, as rgb. Kept close to how the sign looks on a real body.
 const DECAL_RGB = {
   roseSpots: '200,72,82',
+  flush: '222,88,80',
   purpura: '96,44,118',
   sweat: '236,246,252',
   sunkenEyes: '74,58,72',

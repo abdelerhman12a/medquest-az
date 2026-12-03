@@ -10,6 +10,7 @@
 import { Component, useEffect, useMemo } from 'react'
 import * as THREE from 'three'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
+import { Line } from '@react-three/drei'
 import {
   figureMarkerPosition, characterMarkerPosition, characterHeightScale, decalPlan, posturePlan, PROCEDURAL_BUILT_IN,
 } from '../src/engine/body.js'
@@ -51,6 +52,9 @@ function fullFrame(child) {
   return { targetY: 0, distance: child ? 5.3 : 8.2 }
 }
 
+// Lowest flat-figure y (200 x 420 space) that the upper frame still shows; markers below it need the whole body.
+const UPPER_FRAME_MAX_FLAT_Y = 195
+
 // Camera for a character when a leg sign is showing: the whole figure, feet to crown.
 function fullCharacterFrame() {
   return { targetY: 0, distance: 2.2 * CHARACTER_HEIGHT }
@@ -60,7 +64,7 @@ function fullCharacterFrame() {
 // Turned about 35 degrees and raised a little, so the thighs run across the frame instead of straight at the
 // lens. Seen from the front, the seated legs foreshorten into the body and the figure reads as standing.
 function seatedFrame() {
-  return { targetY: -0.2, distance: 6.6, azimuth: 0.6, lift: 1.2 }
+  return { targetY: -0.2, distance: 5.7, azimuth: 0.6, lift: 1.2 }
 }
 
 // Camera position for a frame: on a circle about the aim point, at the frame's azimuth and lift.
@@ -82,6 +86,112 @@ function CameraFrame({ targetY, distance, azimuth = 0, lift = 0 }) {
   return null
 }
 
+// Test hook, only with ?audit=1 in the URL: where each marker lands on the canvas, whether the body hides
+// it, how much of the frame the figure fills, and the posture in use. The presentation auditor reads it.
+function auditRequested() {
+  return typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('audit')
+}
+
+function publishAudit(state, built, character, placed, pose, cues, seq) {
+  seq.n += 1
+  if (seq.n % 10 !== 1) return
+  const { camera, size, raycaster } = state
+  const w = size.width
+  const h = size.height
+  const target = character || built.body
+  target.updateMatrixWorld(true)
+  const toScreen = (x, y, z) => {
+    const v = new THREE.Vector3(x, y, z).project(camera)
+    return { x: Math.round(((v.x + 1) * w) / 2), y: Math.round(((1 - v.y) * h) / 2) }
+  }
+  const markers = placed.map(({ id, number, label, text, p }) => {
+    const at = new THREE.Vector3(p.x, p.y, p.z)
+    const dist = camera.position.distanceTo(at)
+    raycaster.set(camera.position, at.clone().sub(camera.position).normalize())
+    const hit = raycaster.intersectObject(target, true)[0]
+    const s = toScreen(p.x, p.y, p.z)
+    return {
+      id, number, label, text, x: s.x, y: s.y,
+      inView: s.x >= 0 && s.x <= w && s.y >= 0 && s.y <= h,
+      occluded: Boolean(hit && hit.distance < dist - 0.03),
+    }
+  })
+  // The figure's extent on screen. A character is measured from its skeleton joints, padded by a
+  // head-top and sole allowance (the joints sit inside the outline); the procedural body by its box.
+  const xs = []
+  const ys = []
+  const bones = []
+  target.traverse(o => { if (o.isSkinnedMesh && o.skeleton) bones.push(...o.skeleton.bones) })
+  if (bones.length) {
+    for (const b of bones) {
+      const v = new THREE.Vector3().setFromMatrixPosition(b.matrixWorld)
+      for (const dy of [-0.12, 0.12]) {
+        const s = toScreen(v.x, v.y + dy, v.z)
+        xs.push(s.x)
+        ys.push(s.y)
+      }
+    }
+  } else {
+    const box = new THREE.Box3().setFromObject(target)
+    for (const x of [box.min.x, box.max.x]) {
+      for (const y of [box.min.y, box.max.y]) {
+        for (const z of [box.min.z, box.max.z]) {
+          const s = toScreen(x, y, z)
+          xs.push(s.x)
+          ys.push(s.y)
+        }
+      }
+    }
+  }
+  window.__causalAudit = {
+    width: w,
+    height: h,
+    character: Boolean(character),
+    cues: [...cues],
+    pose: { ...pose },
+    markers,
+    coverage: { height: (Math.max(...ys) - Math.min(...ys)) / h, width: (Math.max(...xs) - Math.min(...xs)) / w, source: bones.length ? 'skeleton' : 'box' },
+    frames: seq.n,
+  }
+}
+
+// Numbered badges are plain DOM chips placed each frame at the projected position of their marker's
+// badge point. One host element and one chip per sign; chips for signs no longer shown are removed.
+function placeBadges(state, placed, chips) {
+  const host = state.gl.domElement.parentNode
+  if (!host) return
+  const { width, height } = state.size
+  const live = new Set()
+  for (const { id, number, badge } of placed) {
+    live.add(id)
+    let el = chips.get(id)
+    if (!el) {
+      el = document.createElement('span')
+      el.className = 'causal-badge'
+      el.setAttribute('aria-hidden', 'true')
+      el.style.position = 'absolute'
+      el.style.left = '0px'
+      el.style.top = '0px'
+      el.style.pointerEvents = 'none'
+      el.style.zIndex = '20'
+      host.appendChild(el)
+      chips.set(id, el)
+    }
+    if (el.textContent !== String(number)) el.textContent = String(number)
+    const v = new THREE.Vector3(badge[0], badge[1], badge[2]).project(state.camera)
+    const x = (v.x + 1) / 2 * width
+    const y = (1 - v.y) / 2 * height
+    el.style.display = v.z > 1 ? 'none' : ''
+    el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -50%)`
+  }
+  for (const [id, el] of chips) {
+    if (!live.has(id)) {
+      el.remove()
+      chips.delete(id)
+    }
+  }
+}
+
 function Figure({ markers, breathingPeriod, sex, child, cues, reduceMotion, character, heightScale, severity, seated = false }) {
   const cueKey = cues.join(',')
   const built = useMemo(() => {
@@ -95,6 +205,10 @@ function Figure({ markers, breathingPeriod, sex, child, cues, reduceMotion, char
   // shapes, so those are skipped there; a character has none of those shapes and gets every decal.
   const decalKey = JSON.stringify(decalPlan(cues.filter(c => character || !PROCEDURAL_BUILT_IN.includes(c)), severity))
   const pose = useMemo(() => posturePlan(cues, severity), [cueKey, severity]) // eslint-disable-line react-hooks/exhaustive-deps
+  const audit = useMemo(() => auditRequested(), [])
+  const seq = useMemo(() => ({ n: 0 }), [])
+  const chips = useMemo(() => new Map(), [])
+  useEffect(() => () => { for (const el of chips.values()) el.remove(); chips.clear() }, [chips])
 
   useEffect(() => () => {
     disposeFigure(built)
@@ -142,10 +256,12 @@ function Figure({ markers, breathingPeriod, sex, child, cues, reduceMotion, char
   }, [built, character, heightScale, decalKey, sex, child, seated, characterDrop, characterShiftZ]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const placed = useMemo(
-    () => markers.map(m => ({
-      id: m.id,
-      p: character ? characterMarkerPosition(m.x, m.y, heightScale, characterDrop, characterShiftZ) : figureMarkerPosition(m.x, m.y, { sex, child }, seated),
-    })),
+    () => markers.map(m => {
+      const p = character ? characterMarkerPosition(m.x, m.y, heightScale, characterDrop, characterShiftZ) : figureMarkerPosition(m.x, m.y, { sex, child }, seated)
+      // the badge sits beside the marker, on the side of the body the marker is on
+      const side = p.x >= 0 ? 1 : -1
+      return { id: m.id, number: m.number, label: m.label, text: m.text, p, badge: [p.x + side * 0.42, p.y + 0.28, p.z + 0.1] }
+    }),
     [markers, sex, child, character, heightScale, seated, characterDrop, characterShiftZ],
   )
 
@@ -181,17 +297,23 @@ function Figure({ markers, breathingPeriod, sex, child, cues, reduceMotion, char
     }
     poseArms(built, pose.arms, t, reduceMotion)
     built.head.rotation.x += pose.slump
+    placeBadges(state, placed, chips)
+    if (audit) publishAudit(state, built, character, placed, pose, cues, seq)
   })
 
   return (
     <group>
       <primitive object={built.root} />
       {/* one marker per visible sign, placed in front of the body */}
-      {placed.map(({ id, p }) => (
-        <mesh key={id} position={[p.x, p.y, p.z]} name={`sign-${id}`} castShadow={false}>
-          <sphereGeometry args={[0.03, 14, 10]} />
-          <meshStandardMaterial color={MARK} emissive={MARK} emissiveIntensity={0.6} />
-        </mesh>
+      {/* each marker has a numbered badge (the same number as the list under the figure) on a leader line */}
+      {placed.map(({ id, p, badge }) => (
+        <group key={id}>
+          <mesh position={[p.x, p.y, p.z]} name={`sign-${id}`} castShadow={false}>
+            <sphereGeometry args={[0.03, 14, 10]} />
+            <meshStandardMaterial color={MARK} emissive={MARK} emissiveIntensity={0.6} />
+          </mesh>
+          <Line points={[[p.x, p.y, p.z], badge]} color={MARK} lineWidth={1.5} />
+        </group>
       ))}
     </group>
   )
@@ -200,7 +322,9 @@ function Figure({ markers, breathingPeriod, sex, child, cues, reduceMotion, char
 export function BodyCanvas({ markers, breathingPeriod, sex, child, cues = [], reduceMotion, character, heightScale = 1, fullBody = false, severity = 0.5, seated = false }) {
   // With a character the camera frames the face and upper body, or the whole body when a leg sign
   // shows, or the seated figure on the couch; without one, the whole body.
-  const frame = seated ? seatedFrame() : character ? (fullBody ? fullCharacterFrame() : upperFrame(heightScale)) : fullFrame(child)
+  // A sign below the waist (forearm, skin, burn, leg) is out of the upper frame, so the whole body is framed then.
+  const wide = fullBody || (character && markers.some(m => m.y > UPPER_FRAME_MAX_FLAT_Y))
+  const frame = seated ? seatedFrame() : character ? (wide ? fullCharacterFrame() : upperFrame(heightScale)) : fullFrame(child)
   return (
     <Canvas
       shadows

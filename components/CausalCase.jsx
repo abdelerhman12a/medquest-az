@@ -46,6 +46,11 @@ function BodyFigure({ markers }) {
 // Signs in these regions put the 3D figure on the exam couch (seated). Leg signs keep it standing.
 const SEATED_REGIONS = ['chest', 'abdomen', 'neck']
 
+// Test hooks, only with URL flags: ?audit=1 holds the 3D body still; ?nocues=1 turns the body cues off.
+function auditFlag(name) {
+  return typeof window !== 'undefined' && new URLSearchParams(window.location.search).has(name)
+}
+
 function BodyView({ markers, breathingPeriod, variant, cues, reduceMotion, severity, fullBody, seated }) {
   const [view, setView] = useState('flat')
   const [webgl, setWebgl] = useState(false)
@@ -111,7 +116,8 @@ export function CausalCase({ caseId, seed = 1 }) {
   const body = useMemo(() => (run ? bodySignState(run) : null), [run])
   const markers = useMemo(() => (body ? markerPlacements(body.visible) : []), [body])
   // Visual cues for the 3D body (pale, sweaty, spots...) come from the visible sign wording.
-  const cues = useMemo(() => (body ? bodyCues(body.visible) : []), [body])
+  // ?nocues=1 (test hook for the presentation auditor) keeps the markers but turns off the body cues.
+  const cues = useMemo(() => (body && !auditFlag('nocues') ? bodyCues(body.visible) : []), [body])
   // How strong the visible signs look follows the run's illness value (0.5 when the case hides it).
   const severity = useMemo(() => severityLevel(body ? body.illness : undefined), [body])
   // Leg signs need the whole figure in view; otherwise the camera stays on the upper body.
@@ -121,7 +127,8 @@ export function CausalCase({ caseId, seed = 1 }) {
   // Legend: each mark's sign name next to the effect it has on the body.
   const legend = useMemo(() => (body ? signLegend(body.visible, markers) : []), [body, markers])
   // Reduced motion: no breathing animation in the 3D body (the rate is still shown as a number).
-  const reduceMotion = typeof window !== 'undefined' && Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  // ?audit=1 (test hook) also holds the body still, so two screenshots differ only by the cues.
+  const reduceMotion = (typeof window !== 'undefined' && Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) || auditFlag('audit')
   const breathingPeriod = !reduceMotion && body && body.vitals ? breathingPeriodSeconds(body.vitals.rr) : null
   // Age and sex are not fields of the causal schema, so the figure reads them from the vignette.
   const variant = useMemo(() => {
@@ -200,7 +207,7 @@ export function CausalCase({ caseId, seed = 1 }) {
                 {actions.map(a => {
                   const done = taken.includes(a.id)
                   return (
-                    <button key={a.id} className="opt" disabled={done || finished} onClick={() => act(a.id)}>
+                    <button key={a.id} className="opt" data-action={a.id} disabled={done || finished} onClick={() => act(a.id)}>
                       {a.label} <span className="small">({a.minutes} min){done ? ' - done' : ''}</span>
                     </button>
                   )
