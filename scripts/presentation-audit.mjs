@@ -70,11 +70,12 @@ async function session(browser, caseId, { nocues, female }) {
     await page.addStyleTag({ content: '.edu-footer { display: none !important; }' })
     await page.waitForFunction(() => Boolean(window.__causalAudit), { timeout: 120000 })
     if (female) {
-      const offered = await page.evaluate(label => {
+      // The switch button renders a moment after the scene is ready, so wait for it before clicking.
+      const offered = await page.waitForFunction(label => {
         const b = Array.from(document.querySelectorAll('button')).find(x => x.textContent.includes(label))
         if (b) b.click()
         return Boolean(b)
-      }, SHANNON)
+      }, { timeout: 60000 }, SHANNON).then(h => h.jsonValue()).catch(() => false)
       if (!offered) return { error: 'Shannon is not offered on this page' }
       await page.waitForFunction(() => Boolean(window.__causalAudit && window.__causalAudit.character === true), { timeout: 120000 })
       await sleep(2000)

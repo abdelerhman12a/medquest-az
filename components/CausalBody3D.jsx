@@ -258,9 +258,12 @@ function Figure({ markers, breathingPeriod, sex, child, cues, reduceMotion, char
   const placed = useMemo(
     () => markers.map(m => {
       const p = character ? characterMarkerPosition(m.x, m.y, heightScale, characterDrop, characterShiftZ) : figureMarkerPosition(m.x, m.y, { sex, child }, seated)
-      // the badge sits beside the marker, on the side of the body the marker is on
+      // the badge sits beside the marker, on the side of the body the marker is on;
+      // head markers (flat y above the chin) push the badge further out and up so it never covers the face
       const side = p.x >= 0 ? 1 : -1
-      return { id: m.id, number: m.number, label: m.label, text: m.text, p, badge: [p.x + side * 0.42, p.y + 0.28, p.z + 0.1] }
+      const head = m.y < 80
+      const badge = head ? [p.x + side * 0.56, p.y + 0.4, p.z + 0.12] : [p.x + side * 0.46, p.y + 0.28, p.z + 0.1]
+      return { id: m.id, number: m.number, label: m.label, text: m.text, p, badge }
     }),
     [markers, sex, child, character, heightScale, seated, characterDrop, characterShiftZ],
   )
@@ -340,7 +343,7 @@ export function BodyCanvas({ markers, breathingPeriod, sex, child, cues = [], re
     >
       {/* three-point light: a warm key from the upper front with a soft shadow, a cool fill from
           the left, a cyan rim from behind, and a soft sky and ground light */}
-      <hemisphereLight args={['#dbe9ff', '#1a2440', 0.7]} />
+      <hemisphereLight args={['#dbe9ff', '#1a2440', 0.8]} />
       <directionalLight
         position={[0.9, 4.6, 3.4]}
         intensity={1.5}
@@ -357,8 +360,8 @@ export function BodyCanvas({ markers, breathingPeriod, sex, child, cues = [], re
         shadow-bias={-0.0008}
         shadow-radius={4}
       />
-      <directionalLight position={[-3, 1.5, 3]} intensity={0.55} color="#a8c8ff" />
-      <directionalLight position={[0, 2.5, -4]} intensity={1.1} color="#7fe7ff" />
+      <directionalLight position={[-3, 1.5, 3]} intensity={0.7} color="#a8c8ff" />
+      <directionalLight position={[0, 2.5, -4]} intensity={1.2} color="#7fe7ff" />
       <CameraFrame targetY={frame.targetY} distance={frame.distance} azimuth={frame.azimuth} lift={frame.lift} />
       <Figure
         markers={markers}

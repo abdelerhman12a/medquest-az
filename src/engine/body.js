@@ -18,15 +18,19 @@ export function markerPlacements(visibleSigns) {
   for (const s of visibleSigns) {
     const group = groups[s.region]
     const k = group.indexOf(s)
-    const anchor = anchorFor(s.region)
+    // A burn marker sits beside the forearm, off the body, so it does not cover the burn patch.
+    const at = signCues(s).includes('burn') ? BURN_MARKER_AT : anchorFor(s.region)
     const dx = (k - (group.length - 1) / 2) * FIGURE.spread
-    const x = clamp(anchor.x + dx, FIGURE.margin, FIGURE.width - FIGURE.margin)
-    const y = clamp(anchor.y, FIGURE.margin, FIGURE.height - FIGURE.margin)
+    const x = clamp(at.x + dx, FIGURE.margin, FIGURE.width - FIGURE.margin)
+    const y = clamp(at.y, FIGURE.margin, FIGURE.height - FIGURE.margin)
     number += 1
     out.push({ id: s.id, number, region: s.region, label: s.label, text: s.text, x, y })
   }
   return out
 }
+
+// Flat-figure point of the burn marker: outside the patient's right forearm, level with the patch.
+export const BURN_MARKER_AT = Object.freeze({ x: 16, y: 206 })
 
 // Map a flat-figure point to 3D world units, centred on the body, y up.
 export function figurePointTo3D(x, y) {
@@ -275,7 +279,8 @@ const DECAL_POINTS = Object.freeze({
   bullNeck: { size: 0.2, points: [[86, 96], [114, 96]] },
   mottle: { size: 0.3, points: [[70, 120], [128, 128], [62, 160], [138, 176], [92, 112], [110, 196]] },
   // On the forearm (the arm marker sits on the hand side of it).
-  burn: { size: 0.16, points: [[36, 212], [40, 200]] },
+  // A larger patch over the upper forearm; its marker sits beside the arm (see BURN_MARKER_AT), not on the patch.
+  burn: { size: 0.22, points: [[38, 204], [43, 190], [34, 212], [44, 214]] },
   discharge: { size: 0.1, points: [[38, 228], [32, 218], [42, 236]] },
   redPatch: { size: 0.14, points: [[36, 206], [36, 222], [38, 214]] },
   tent: { size: 0.14, points: [[50, 262]] },

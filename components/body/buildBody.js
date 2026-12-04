@@ -8,6 +8,7 @@
 // spots, sunken eyes, neck nodes, bull neck) through the `cues` option; see bodyCues() in
 // src/engine/body.js. swapCharacter() lets a character loaded by the caller replace the body.
 import * as THREE from 'three'
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import { figureProportions, ADULT_BODY, proceduralSeatDrop, SEAT_TOP_Y } from '../../src/engine/body.js'
 
 export const PALETTE = Object.freeze({
@@ -205,6 +206,8 @@ function materials(P, cues, skinTex) {
     sheen: 0.35,
     sheenRoughness: 0.45,
     sheenColor: new THREE.Color('#ffc9ae'),
+    clearcoat: 0.12,
+    clearcoatRoughness: 0.5,
     emissive: new THREE.Color('#2a1008'),
     emissiveIntensity: 0.12,
   })
@@ -232,9 +235,9 @@ function materials(P, cues, skinTex) {
     gown: std(PALETTE.gown, 0.85),
     trousers: std(PALETTE.trousers, 0.85),
     shoe: std(PALETTE.shoe, 0.45),
-    couch: std('#9aa4ad', 0.4, { metalness: 0.3 }),
-    vinyl: std('#3f7fb8', 0.55),
-    paper: std('#f4f7fa', 0.9),
+    couch: std('#8d98a4', 0.32, { metalness: 0.65 }),
+    vinyl: std('#3576ad', 0.38, { metalness: 0.02 }),
+    paper: std('#f4f7fa', 0.85),
     sclera: eyeSclera,
     iris,
     pupil: std(PALETTE.pupil, 0.2),
@@ -297,33 +300,51 @@ function seatedShinRings(side) {
   ]
 }
 
-// The exam couch the seated figure sits on: a blue vinyl mattress with a white paper sheet and a pillow
-// at the head end, on a grey steel base with four legs to the floor. Boxes and cylinders only, so it
-// stays cheap to draw. The mattress top is SEAT_TOP_Y, where the hips rest.
-function couch(m, P) {
+// The exam couch the seated figure sits on: a padded blue vinyl mattress with a white paper sheet and a
+// pillow at the head end, on a grey steel base with a steel rail along each side and four legs with feet.
+// Rounded boxes and cylinders only, so it stays cheap to draw. The mattress top is SEAT_TOP_Y, where the
+// hips rest. With a shadow texture, a soft contact shadow sits on the floor under the couch.
+function couch(m, P, shadowTexture) {
   const top = SEAT_TOP_Y
   const floor = ADULT_BODY.feetY
   const frontZ = 0.72
   const backZ = -0.48
   const len = frontZ - backZ
   const cz = (frontZ + backZ) / 2
-  const mattressH = 0.16
-  const baseH = 0.14
+  const mattressH = 0.2
+  const baseH = 0.1
   const legTop = top - mattressH - baseH
   const at = (obj, x, y, z) => { obj.position.set(x, y, z); return obj }
   const group = new THREE.Group()
   group.name = 'couch'
-  group.add(at(mesh(new THREE.BoxGeometry(1.5, baseH, len - 0.12), m.couch, 'couch-base'), 0, legTop + baseH / 2, cz))
+  const baseY = legTop + baseH / 2
+  // steel base and the rails that frame it
+  group.add(at(mesh(new THREE.BoxGeometry(1.42, baseH, len - 0.12), m.couch, 'couch-base'), 0, baseY, cz))
+  for (const x of [-0.73, 0.73]) {
+    group.add(at(mesh(new THREE.BoxGeometry(0.05, baseH + 0.04, len), m.couch, 'couch-rail'), x, baseY + 0.02, cz))
+  }
   const legH = legTop - floor
   for (const x of [-0.62, 0.62]) {
     for (const z of [frontZ - 0.14, backZ + 0.14]) {
-      group.add(at(mesh(new THREE.CylinderGeometry(0.035, 0.035, legH, 8), m.couch, 'couch-leg'), x, floor + legH / 2, z))
+      group.add(at(mesh(new THREE.CylinderGeometry(0.03, 0.03, legH, 8), m.couch, 'couch-leg'), x, floor + legH / 2, z))
+      group.add(at(mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.02, 10), m.couch, 'couch-foot'), x, floor + 0.01, z))
     }
   }
-  group.add(at(mesh(new THREE.BoxGeometry(1.56, mattressH, len - 0.06), m.vinyl, 'couch-mattress'), 0, top - mattressH / 2, cz))
-  group.add(at(mesh(new THREE.BoxGeometry(1.5, 0.012, len - 0.24), m.paper, 'couch-sheet'), 0, top + 0.006, cz))
-  group.add(at(mesh(new THREE.BoxGeometry(0.6, 0.14, 0.34), m.paper, 'couch-pillow'), 0, top + 0.082, backZ + 0.24))
-  group.traverse(o => { if (o.isMesh) o.receiveShadow = true })
+  // padded mattress: rounded vinyl, then a paper sheet laid over the top and a pillow at the head end
+  group.add(at(mesh(new RoundedBoxGeometry(1.5, mattressH, len - 0.06, 1, 0.07), m.vinyl, 'couch-mattress'), 0, top - mattressH / 2, cz))
+  group.add(at(mesh(new THREE.BoxGeometry(1.44, 0.014, len - 0.26), m.paper, 'couch-sheet'), 0, top + 0.008, cz + 0.02))
+  group.add(at(mesh(new RoundedBoxGeometry(0.56, 0.12, 0.3, 1, 0.05), m.paper, 'couch-pillow'), 0, top + 0.09, backZ + 0.24))
+  if (shadowTexture) {
+    const shade = new THREE.Mesh(
+      new THREE.PlaneGeometry(2.1, 1.35),
+      new THREE.MeshBasicMaterial({ map: shadowTexture, transparent: true, depthWrite: false, opacity: 0.6 }),
+    )
+    shade.rotation.x = -Math.PI / 2
+    shade.position.set(0, floor + 0.006, cz)
+    shade.name = 'contact-shadow'
+    group.add(shade)
+  }
+  group.traverse(o => { if (o.isMesh && o.name !== 'contact-shadow') o.receiveShadow = true })
   return group
 }
 
@@ -526,7 +547,7 @@ export function buildFigure(variant = {}, extras = {}) {
   body.scale.setScalar(P.scale)
   body.position.y = -P.centerY + (seated ? proceduralSeatDrop(variant) : 0)
   root.add(body)
-  if (seated) root.add(couch(m, P))
+  if (seated) root.add(couch(m, P, extras.shadowTexture))
 
   // Lower body: trousers from the hips down, shoes and ankles. Stays still.
   const pelvis = torsoRings(P).filter(r => r.y <= 0.06)
