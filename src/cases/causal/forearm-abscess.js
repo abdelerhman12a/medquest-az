@@ -33,6 +33,7 @@ export const forearmAbscess = parseCase({
   signs: [
     {
       id: 'forearm-swelling', label: 'Swollen, red forearm', region: 'arm',
+      ontology: { hpo: ['HP:0025615'], match: 'partial', note: 'Abscess names a diagnosis. HPO has no term for a swollen red forearm.' },
       visibleWhen: { variable: 'abscess', atLeast: 0.3, paramStatus: 'illustrative_needs_review' },
       text: 'Red, warm, swollen area on the forearm (draft).',
       provenance: prov('forearm-swelling'),

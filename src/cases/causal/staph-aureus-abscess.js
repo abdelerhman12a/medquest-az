@@ -66,6 +66,7 @@ export const staphAureusAbscess = parseCase({
   "signs": [
     {
       "id": "staph-aureus-abscess-sign-1",
+      "ontology": { "hpo": ['HP:0025615'], "match": "partial", "note": "Abscess names the finding behind the swelling. The pointing pus head has no separate term." },
       "label": "Swelling on the forearm",
       "region": "arm",
       "visibleWhen": {
@@ -83,6 +84,7 @@ export const staphAureusAbscess = parseCase({
     },
     {
       "id": "staph-aureus-abscess-sign-2",
+      "ontology": { "hpo": ['HP:0001041', 'HP:0001945'], "match": "direct", "note": "Facial erythema is the flushed face. Fever is the related term." },
       "label": "Flushed, feverish face",
       "region": "face",
       "visibleWhen": {

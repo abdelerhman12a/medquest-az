@@ -67,6 +67,7 @@ export const tuberculosis = parseCase({
   "signs": [
     {
       "id": "tuberculosis-sign-1",
+      "ontology": { "hpo": ['HP:0001824'], "match": "direct", "note": "Weight loss is the direct term." },
       "label": "Marked weight loss",
       "region": "general",
       "visibleWhen": {
@@ -85,6 +86,7 @@ export const tuberculosis = parseCase({
     },
     {
       "id": "tuberculosis-sign-2",
+      "ontology": { "hpo": ['HP:0000980', 'HP:0000975'], "match": "direct", "note": "Pallor is the pale skin. Hyperhidrosis is the forehead sweat." },
       "label": "Pale skin with forehead sweat",
       "region": "face",
       "visibleWhen": {

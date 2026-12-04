@@ -216,7 +216,7 @@ function sourceUrlProblem(prov) {
 // Builds the rows (one per claim) for a case.
 export function caseRows(c) {
   const rows = []
-  for (const s of c.signs) rows.push({ kind: 'sign', id: s.id, label: s.label, claim: s.text, prov: s.provenance, region: s.region })
+  for (const s of c.signs) rows.push({ kind: 'sign', id: s.id, label: s.label, claim: s.text, prov: s.provenance, region: s.region, ontology: s.ontology || null })
   for (const a of c.actions) rows.push({ kind: 'action', id: a.id, label: a.label, claim: a.debrief, prov: a.provenance, phase: a.phase, commits: a.commits, preferred: c.preferredPath.includes(a.id) })
   for (const a of c.actions) for (const k of a.complications) {
     rows.push({ kind: 'complication', id: k.id, label: k.label, claim: k.text, prov: k.provenance, probability: k.probability, parent: a.id })
@@ -404,6 +404,13 @@ function citeText(row) {
   return `${grade}: ${row.prov.source.slice(0, 80)}`
 }
 
+function ontologyText(row) {
+  if (row.kind !== 'sign') return '-'
+  if (!row.ontology) return 'not checked'
+  const ids = row.ontology.hpo.length ? row.ontology.hpo.join(', ') : 'no HPO term'
+  return `${row.ontology.match}: ${ids}`.replace(/\|/g, '/')
+}
+
 function chipClass(status) {
   return status === 'Verified-in-book' ? 'ok' : status === 'Issue' ? 'bad' : 'warn'
 }
@@ -457,12 +464,12 @@ export function renderMarkdown(review) {
       for (const f of c.caseFindings) L.push(`- [${f.sev === 'issue' ? 'Issue' : 'Needs doctor'}] ${f.text}`)
       L.push('')
     }
-    L.push('| # | Item | Claim | Source and pages | Key terms found | Status | Findings | Doctor decision |')
-    L.push('|---|---|---|---|---|---|---|---|')
+    L.push('| # | Item | Claim | Source and pages | Key terms found | HPO cross-check | Status | Findings | Doctor decision |')
+    L.push('|---|---|---|---|---|---|---|---|---|')
     c.rows.forEach((r, i) => {
       const terms = r.citation.terms && r.citation.terms.length ? `${r.citation.found.length}/${r.citation.terms.length} (${pct(r.citation.confidence)})` : '-'
       const findings = r.findings.map(f => f.text).join('; ') || '-'
-      L.push(`| ${i + 1} | ${String(r.label).replace(/\|/g, '/')} (${r.id}) | ${String(r.claim).replace(/\|/g, '/')} | ${citeText(r).replace(/\|/g, '/')} | ${terms} | ${r.status} | ${findings.replace(/\|/g, '/')} | [ ] agree [ ] change [ ] comment |`)
+      L.push(`| ${i + 1} | ${String(r.label).replace(/\|/g, '/')} (${r.id}) | ${String(r.claim).replace(/\|/g, '/')} | ${citeText(r).replace(/\|/g, '/')} | ${terms} | ${ontologyText(r)} | ${r.status} | ${findings.replace(/\|/g, '/')} | [ ] agree [ ] change [ ] comment |`)
     })
     L.push('')
   }

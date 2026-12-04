@@ -119,3 +119,7 @@ files are in git. Some model and texture files in a local, git-ignored
 
 MIT (see `LICENSE`). Project-authored content only. Third-party textbooks and
 guidelines are cited, not distributed.
+
+## Ontology cross-check
+
+Each sign in the causal cases can carry a Human Phenotype Ontology (HPO) term id and a match level (direct, partial or none). It is a teaching cross-check of wording, not a clinical code. The `npm run review` report shows the result in its "HPO cross-check" column. Sources and licences are listed in `ASSET-LICENSES.md`, section 8.

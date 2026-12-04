@@ -66,6 +66,7 @@ export const strepPharyngitis = parseCase({
   "signs": [
     {
       "id": "strep-pharyngitis-sign-1",
+      "ontology": { "hpo": ['HP:0001041'], "match": "direct", "note": "Facial erythema is the flushed cheek." },
       "label": "Flushed cheeks",
       "region": "face",
       "visibleWhen": {
@@ -83,6 +84,7 @@ export const strepPharyngitis = parseCase({
     },
     {
       "id": "strep-pharyngitis-sign-2",
+      "ontology": { "hpo": ['HP:0025289'], "match": "direct", "note": "Cervical lymphadenopathy is the tender neck nodes." },
       "label": "Tender neck lymph nodes",
       "region": "neck",
       "visibleWhen": {

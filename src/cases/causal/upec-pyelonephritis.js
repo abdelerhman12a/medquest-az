@@ -67,6 +67,7 @@ export const upecPyelonephritis = parseCase({
   "signs": [
     {
       "id": "upec-pyelonephritis-sign-1",
+      "ontology": { "hpo": ['HP:0025145'], "match": "direct", "note": "Rigors are the shivering attacks." },
       "label": "Shivering with rigors",
       "region": "general",
       "visibleWhen": {
@@ -85,6 +86,7 @@ export const upecPyelonephritis = parseCase({
     },
     {
       "id": "upec-pyelonephritis-sign-2",
+      "ontology": { "hpo": ['HP:0030157'], "match": "partial", "note": "Flank pain is the cause. Guarding is the behaviour and has no HPO term." },
       "label": "Guarding the right flank",
       "region": "flank",
       "visibleWhen": {
@@ -103,6 +105,7 @@ export const upecPyelonephritis = parseCase({
     },
     {
       "id": "upec-pyelonephritis-sign-3",
+      "ontology": { "hpo": ['HP:0001041', 'HP:0001945'], "match": "direct", "note": "Facial erythema is the flushed face. Fever is the related term." },
       "label": "Flushed and feverish",
       "region": "face",
       "visibleWhen": {

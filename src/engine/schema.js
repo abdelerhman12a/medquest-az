@@ -78,6 +78,13 @@ export const Sign = z.object({
   }).strict(),
   text: z.string().min(1),
   provenance: Provenance,
+  // Optional ontology cross-check (HPO). match says how closely the HPO term fits the sign;
+  // 'none' means no HPO term describes the sign. Teaching aid only, never a clinical code.
+  ontology: z.object({
+    hpo: z.array(z.string().regex(/^HP:\d{7}$/)).default([]),
+    match: z.enum(['direct', 'partial', 'none']),
+    note: z.string().min(1).optional(),
+  }).strict().optional(),
 }).strict()
 
 // Each anchor set may be empty for a draft case: then no vitals are shown.

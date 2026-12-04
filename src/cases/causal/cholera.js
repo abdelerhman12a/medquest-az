@@ -66,6 +66,7 @@ export const cholera = parseCase({
   "signs": [
     {
       "id": "cholera-sign-1",
+      "ontology": { "hpo": [], "match": "none", "note": "No HPO term for sunken eyes. The DisMech label Sunken Eyes linked to HP:0000490 Deeply set eye is a label mismatch and is not used." },
       "label": "Sunken eyes",
       "region": "face",
       "visibleWhen": {
@@ -84,6 +85,7 @@ export const cholera = parseCase({
     },
     {
       "id": "cholera-sign-2",
+      "ontology": { "hpo": ['HP:0001944'], "match": "partial", "note": "Dehydration is the related term. HPO has no term for skin turgor." },
       "label": "Skin stays tented on the forearm",
       "region": "arm",
       "visibleWhen": {
@@ -102,6 +104,7 @@ export const cholera = parseCase({
     },
     {
       "id": "cholera-sign-3",
+      "ontology": { "hpo": ['HP:0000980'], "match": "direct", "note": "Pallor is the pale skin." },
       "label": "Pale, ashen skin",
       "region": "skin",
       "visibleWhen": {

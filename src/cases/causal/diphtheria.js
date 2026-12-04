@@ -66,6 +66,7 @@ export const diphtheria = parseCase({
   "signs": [
     {
       "id": "diphtheria-sign-1",
+      "ontology": { "hpo": ['HP:0000961'], "match": "partial", "note": "Cyanosis is the dusky colour. A toxic look has no single HPO term." },
       "label": "Toxic, dusky-looking child",
       "region": "general",
       "visibleWhen": {
@@ -84,6 +85,7 @@ export const diphtheria = parseCase({
     },
     {
       "id": "diphtheria-sign-2",
+      "ontology": { "hpo": ['HP:6000176'], "match": "direct", "note": "Anterior neck swelling is the bull neck." },
       "label": "Swollen neck",
       "region": "neck",
       "visibleWhen": {
@@ -102,6 +104,7 @@ export const diphtheria = parseCase({
     },
     {
       "id": "diphtheria-sign-3",
+      "ontology": { "hpo": ['HP:0034035'], "match": "direct", "note": "Pharyngeal exudate is the grey membrane." },
       "label": "Grey membrane in the throat",
       "region": "face",
       "visibleWhen": {

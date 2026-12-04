@@ -91,3 +91,12 @@ Nothing was downloaded in this review. Names below come from a web search on 202
 - File headers of each `public/` GLB and glTF (generator, copyright, extras), read without changing the files.
 - A search of `app/`, `components/`, `lib/`, `src/`, `scripts/` and `tests/` for each file name and for the `/public/` paths.
 - Web checks on 2026-12-02: the Mixamo terms (forum posts only, no official page reached), the Quaternius and Kenney CC0 pages, and the grab3d home page (CC0 1.0 in its FAQ).
+
+## 8. Ontology sources for the causal-case cross-check
+
+Used only to check the wording of signs (each sign in `src/cases/causal/*.js` carries an optional `ontology` note with its Human Phenotype Ontology (HPO) term ids and a match level). No ontology file is shipped in the app or the public preview; the working copies sit in `refs/clinical-ontologies/` outside the repo.
+
+- **Human Phenotype Ontology (hp.obo, release 2026-09-01)**: licence and terms at https://hpo.jax.org/app/license. Cite as the HPO project.
+- **HPO disease annotations (phenotype.hpoa, version 2026-09-02)**: HPO annotations drawn from OMIM, DECIPHER and Orphanet. Their own database licences apply; the HPO licence page above governs the file as distributed.
+- **Disease Ontology (doid.obo)**: CC0 1.0 Universal, https://creativecommons.org/publicdomain/zero/1.0/
+- **DisMech disease descriptions (dismech/*.yaml)**: the copy in `refs/` states no licence. Check the upstream project before any public use of its text.

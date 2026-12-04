@@ -46,18 +46,21 @@ export const ehecHus = parseCase({
   signs: [
     {
       id: 'pale-tired', label: 'Pale and tired', region: 'general',
+      ontology: { hpo: ['HP:0000980', 'HP:0012378'], match: 'direct', note: 'Pallor is the direct term. Fatigue is the related term.' },
       visibleWhen: { variable: 'illness', atLeast: 0.4, paramStatus: 'illustrative_needs_review' },
       text: 'Pale, tired child on examination.',
       provenance: prov(SRC_TEXT, 'pp. 57-60 (case presentation)'),
     },
     {
       id: 'holding-abdomen', label: 'Holding the abdomen', region: 'abdomen',
+      ontology: { hpo: ['HP:0002027'], match: 'partial', note: 'Abdominal pain names the cause of the posture, not the posture itself.' },
       visibleWhen: { variable: 'illness', atLeast: 0.4, paramStatus: 'illustrative_needs_review' },
       text: 'Holds both hands over the abdomen.',
       provenance: prov(SRC_TEXT, 'pp. 57-60 (case presentation)'),
     },
     {
       id: 'dry-mucosa', label: 'Dry mucous membranes', region: 'face',
+      ontology: { hpo: ['HP:0001944'], match: 'partial', note: 'Dehydration is the related term. HPO has no term for dry mucous membranes.' },
       visibleWhen: { variable: 'illness', atLeast: 0.4, paramStatus: 'illustrative_needs_review' },
       text: 'Dry mucous membranes on examination.',
       provenance: prov(SRC_TEXT, 'pp. 57-60 (case presentation)'),

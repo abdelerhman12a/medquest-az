@@ -73,6 +73,7 @@ export const meningococcemia = parseCase({
   "signs": [
     {
       "id": "meningococcemia-sign-1",
+      "ontology": { "hpo": ['HP:0000965', 'HP:0000961'], "match": "partial", "note": "Cutis marmorata is mottled skin. Cyanosis is the related dusky colour." },
       "label": "Mottled, dusky skin",
       "region": "skin",
       "visibleWhen": {
@@ -90,6 +91,7 @@ export const meningococcemia = parseCase({
     },
     {
       "id": "meningococcemia-sign-2",
+      "ontology": { "hpo": ['HP:0000979', 'HP:0000967'], "match": "direct", "note": "Purpura and petechiae are the purpuric spots." },
       "label": "Purple spots on the legs",
       "region": "leg",
       "visibleWhen": {

@@ -66,6 +66,7 @@ export const pseudomonasBurn = parseCase({
   "signs": [
     {
       "id": "pseudomonas-burn-sign-1",
+      "ontology": { "hpo": [], "match": "none", "note": "No HPO term for wound discharge of this colour." },
       "label": "Burn with blue-green discharge",
       "region": "arm",
       "visibleWhen": {
@@ -84,6 +85,7 @@ export const pseudomonasBurn = parseCase({
     },
     {
       "id": "pseudomonas-burn-sign-2",
+      "ontology": { "hpo": ['HP:0001945', 'HP:0001041'], "match": "direct", "note": "Fever is the spiking fever. Facial erythema is the flush." },
       "label": "Flushed, spiking fever",
       "region": "general",
       "visibleWhen": {

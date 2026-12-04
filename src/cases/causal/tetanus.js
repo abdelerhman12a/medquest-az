@@ -66,6 +66,7 @@ export const tetanus = parseCase({
   "signs": [
     {
       "id": "tetanus-sign-1",
+      "ontology": { "hpo": ['HP:0000211'], "match": "partial", "note": "Trismus is the locked jaw. The drawn-back grin (risus sardonicus) has no HPO term." },
       "label": "Jaw locked in a grin",
       "region": "face",
       "visibleWhen": {
@@ -84,6 +85,7 @@ export const tetanus = parseCase({
     },
     {
       "id": "tetanus-sign-2",
+      "ontology": { "hpo": ['HP:0002179', 'HP:0003394'], "match": "direct", "note": "Opisthotonus is the arched back. Muscle spasm is the related term." },
       "label": "Back arches in spasms",
       "region": "back",
       "visibleWhen": {
@@ -102,6 +104,7 @@ export const tetanus = parseCase({
     },
     {
       "id": "tetanus-sign-3",
+      "ontology": { "hpo": ['HP:0000975'], "match": "direct", "note": "Hyperhidrosis is sweating." },
       "label": "Sweating during spasms",
       "region": "skin",
       "visibleWhen": {

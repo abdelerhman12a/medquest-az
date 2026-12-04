@@ -65,6 +65,7 @@ export const typhoid = parseCase({
   "signs": [
     {
       "id": "typhoid-sign-1",
+      "ontology": { "hpo": ['HP:0000988'], "match": "partial", "note": "Skin rash is the broad term. Rose spots have no specific HPO term." },
       "label": "Rose spots on the trunk",
       "region": "abdomen",
       "visibleWhen": {
