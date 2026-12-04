@@ -18,7 +18,7 @@ import { bodySignState } from '../src/engine/signs.js'
 import { bodyCues } from '../src/engine/body.js'
 import {
   THRESHOLDS, markerChecks, signSetChecks, badgeChecks, coverageChecks, postureChecks, cueChecks,
-  changedPixels, effectCheck, verdict,
+  changedPixels, changedColourGroups, effectCheck, zoneCheck, verdict,
 } from './presentation/checks.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
@@ -105,7 +105,8 @@ async function changedAt(normalPng, plainPng, payload, m) {
   const b = await sharp(plainPng).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
   const sx = a.info.width / payload.width
   const sy = a.info.height / payload.height
-  return changedPixels(a.data, b.data, a.info.width, a.info.height, m.x * sx, m.y * sy, THRESHOLDS.regionPx * sx)
+  const at = [a.data, b.data, a.info.width, a.info.height, m.x * sx, m.y * sy, THRESHOLDS.regionPx * sx]
+  return { changed: changedPixels(...at), groups: changedColourGroups(...at) }
 }
 
 // Every check for one step of one character.
@@ -132,7 +133,9 @@ async function evaluateStep(caseFile, who, label, snap, plain) {
         notes.push(`${label}: sign ${m.number} (${m.label}) has no body cue, so it is checked by its marker only`)
         continue
       }
-      reasons.push(...effectCheck(await changedAt(snap.png, plain.png, p, m), m.label))
+      const diff = await changedAt(snap.png, plain.png, p, m)
+      reasons.push(...effectCheck(diff.changed, m.label))
+      if (cues.includes('burn')) reasons.push(...zoneCheck(diff.groups, m.label))
     }
   } else {
     reasons.push('no matching run with the cues off, so the visible change could not be checked')
@@ -172,6 +175,7 @@ function docFor(rows, caseIds) {
   lines.push('- The posture (arched back, leaning forward, hand on the flank, hands on the belly, shaking) matches the wording of the signs, both ways.')
   lines.push('- The body cues on the figure are the ones the case signs give.')
   lines.push(`- For each sign with a body cue, the picture changes in a ${2 * THRESHOLDS.regionPx}px square around its marker when the cue is on (cues on against cues off; at least ${THRESHOLDS.changedPixels} pixels change by more than ${THRESHOLDS.diffLevel} in one colour channel).`)
+  lines.push(`- A burn sign's area shows at least ${THRESHOLDS.burnColourGroups} distinct colour zones when its cue is on (heat redness, blister, dead skin), so it does not read as one flat patch.`)
   lines.push('')
   lines.push('Contact sheets, left to right: Remy default, Remy later, Shannon default, Shannon later.')
   lines.push('')

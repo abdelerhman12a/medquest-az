@@ -108,3 +108,13 @@ test('a sign with a body cue gives that cue (strep: flush and neck nodes)', () =
   assert.ok(cues.includes('flush'))
   assert.ok(cues.includes('neckNodes'))
 })
+
+test('a burn needs several colour zones in its area; one flat colour fails', async () => {
+  const { zoneCheck, changedColourGroups } = await import('../scripts/presentation/checks.mjs')
+  assert.deepEqual(zoneCheck(5, 'burn'), [])
+  assert.equal(zoneCheck(1, 'burn').length, 1)
+  // A 4x1 strip of pixels changed to two colours: one group of colour per distinct colour.
+  const a = new Uint8ClampedArray([200, 40, 40, 255, 240, 226, 180, 255, 22, 16, 16, 255, 200, 40, 40, 255])
+  const b = new Uint8ClampedArray([80, 80, 80, 255, 80, 80, 80, 255, 80, 80, 80, 255, 80, 80, 80, 255])
+  assert.equal(changedColourGroups(a, b, 4, 1, 2, 0, 3), 3)
+})

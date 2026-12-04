@@ -13,7 +13,7 @@ import { CAUSAL_CASES } from '../src/cases/causal/index.js'
 import { ehecHus } from '../src/cases/causal/ehec-hus.js'
 import { cholera } from '../src/cases/causal/cholera.js'
 import { tetanus } from '../src/cases/causal/tetanus.js'
-import { buildDecals, surfaceAt, decalTexture, applyCharacterPosture, trunkAngle, shiverOffset } from '../components/body/visualEffects.js'
+import { buildDecals, decalLayers, surfaceAt, decalTexture, applyCharacterPosture, trunkAngle, shiverOffset } from '../components/body/visualEffects.js'
 
 const sign = (label, text, region = 'general') => ({ id: label, label, text, region, visible: true })
 
@@ -136,4 +136,25 @@ test('an arch and a slump are applied to the character bones', () => {
 test('shivering moves the body a little and only when asked', () => {
   assert.equal(shiverOffset(posturePlan([], 0.5), 1), 0)
   assert.ok(Math.abs(shiverOffset(posturePlan(['shiver'], 0.5), 0.3)) <= posturePlan(['shiver'], 0.5).shiver)
+})
+
+test('a burn is several matte zones per point (heat, blister, dead skin), with no gloss, and the same layout each time', () => {
+  const layers = decalLayers('burn')
+  assert.ok(layers.length >= 5, 'a burn has several zones')
+  const colours = new Set(layers.map(l => l.c))
+  assert.ok(colours.size >= 5, 'the zones are different colours')
+  assert.ok(layers.every(l => l.matte), 'every burn zone is matte')
+  const box = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1))
+  box.updateMatrixWorld(true)
+  const plan = decalPlan(['burn'], 0.5)
+  const point = (x, y) => ({ x: (x - 100) / 200, y: (y - 200) / 200 })
+  const a = buildDecals(box, plan, point)
+  const b = buildDecals(box, plan, point)
+  assert.equal(a.group.children.length, plan[0].points.length)
+  assert.equal(a.group.children[0].children.length, layers.length)
+  assert.ok(a.group.children[0].children.every(m => m.material.isMeshStandardMaterial))
+  const sig = g => g.children.map(h => h.children.map(m => m.geometry.attributes.position.array.join(',')).join('|')).join('#')
+  assert.equal(sig(a.group), sig(b.group), 'same case, same layout')
+  a.dispose()
+  b.dispose()
 })

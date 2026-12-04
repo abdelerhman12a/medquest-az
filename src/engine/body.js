@@ -227,8 +227,8 @@ export const EFFECT_TEXT = Object.freeze({
   neckNodes: 'bumps on the sides of the neck',
   bullNeck: 'thickened neck',
   mottle: 'blotchy, marbled patches on the skin',
-  burn: 'dark burn patch on the forearm',
-  discharge: 'blue-green discharge from the burn',
+  burn: 'burn on the forearm: red skin, blisters and dark dead skin',
+  discharge: 'blue-green wet discharge from the burn',
   redPatch: 'red, hot swelling on the arm',
   tent: 'pinched skin stays up on the forearm',
   grin: 'tight, fixed grin',
@@ -279,9 +279,11 @@ const DECAL_POINTS = Object.freeze({
   bullNeck: { size: 0.2, points: [[86, 96], [114, 96]] },
   mottle: { size: 0.3, points: [[70, 120], [128, 128], [62, 160], [138, 176], [92, 112], [110, 196]] },
   // On the forearm (the arm marker sits on the hand side of it).
-  // A larger patch over the upper forearm; its marker sits beside the arm (see BURN_MARKER_AT), not on the patch.
-  burn: { size: 0.22, points: [[38, 204], [43, 190], [34, 212], [44, 214]] },
-  discharge: { size: 0.1, points: [[38, 228], [32, 218], [42, 236]] },
+  // A burn across the forearm: several small matte zones (red heat, blister, dead skin) along the arm. Its
+  // marker sits beside the arm (see BURN_MARKER_AT), not on the patch.
+  burn: { size: 0.065, points: [[40, 160], [43, 172], [38, 184], [42, 192]] },
+  // Wet blue-green discharge spots inside the burn.
+  discharge: { size: 0.04, points: [[42, 166], [38, 178], [43, 188]] },
   redPatch: { size: 0.14, points: [[36, 206], [36, 222], [38, 214]] },
   tent: { size: 0.14, points: [[50, 262]] },
   grin: { size: 0.14, points: [[100, 60]] },

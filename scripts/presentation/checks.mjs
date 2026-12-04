@@ -11,6 +11,8 @@ export const THRESHOLDS = Object.freeze({
   diffLevel: 18,
   // Changed pixels needed in the region for the cue to count as visible.
   changedPixels: 40,
+  // Distinct colour zones needed in a burn's area (the burn is drawn as several matte zones).
+  burnColourGroups: 4,
 })
 
 // Posture the case text asks for, and the check the figure's posture must pass. Each rule reads the case
@@ -95,6 +97,30 @@ export function changedPixels(a, b, width, height, x, y, r, level = THRESHOLDS.d
     }
   }
   return changed
+}
+
+// Distinct colours among the changed pixels in a region (each channel grouped to 8 steps). A burn is
+// drawn as several zones of different colours, so its area must show more than one colour group.
+export function changedColourGroups(a, b, width, height, x, y, r, level = THRESHOLDS.diffLevel) {
+  const groups = new Set()
+  const x0 = Math.max(0, Math.floor(x - r))
+  const x1 = Math.min(width, Math.ceil(x + r))
+  const y0 = Math.max(0, Math.floor(y - r))
+  const y1 = Math.min(height, Math.ceil(y + r))
+  for (let j = y0; j < y1; j++) {
+    for (let i = x0; i < x1; i++) {
+      const k = (j * width + i) * 4
+      const d = Math.max(Math.abs(a[k] - b[k]), Math.abs(a[k + 1] - b[k + 1]), Math.abs(a[k + 2] - b[k + 2]))
+      if (d > level) groups.add(`${a[k] >> 5},${a[k + 1] >> 5},${a[k + 2] >> 5}`)
+    }
+  }
+  return groups.size
+}
+
+// A burn must show several zones (heat, blister, dead skin), not one flat colour.
+export function zoneCheck(groups, label, need = THRESHOLDS.burnColourGroups) {
+  if (groups >= need) return []
+  return [`"${label}" shows only ${groups} colour zone(s), needs ${need}: it should look like a burn, not one flat patch`]
 }
 
 // The body cue of a sign must show as a change in the sign's area when the cue is on.

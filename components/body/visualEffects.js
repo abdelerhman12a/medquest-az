@@ -16,10 +16,22 @@ const LAYERS = {
   sweat: [{ r: 1, o: 0.45, c: 0xbfe6f7 }, { r: 0.6, o: 0.9, c: 0xf4fbff }, { r: 0.2, o: 1, c: 0xffffff, dx: -0.18, dy: 0.2 }],
   // Shivering: pale vibration lines (three short bars stacked), drawn over the chest and neck.
   shiver: [{ w: 3.4, h: 0.42, dy: -0.9, c: 0xa8dcff, o: 0.95 }, { w: 3.4, h: 0.42, dy: 0, c: 0xd8f0ff, o: 0.95 }, { w: 3.4, h: 0.42, dy: 0.9, c: 0xa8dcff, o: 0.95 }],
-  // Dark burn: a near-black patch with a ragged, bigger outer part.
-  burn: [{ r: 1, o: 0.9, c: 0x1c120e }, { r: 0.72, o: 0.95, c: 0x2e1d15 }],
-  // Blue-green to yellow-green discharge on the burn, with a glossy highlight.
-  discharge: [{ r: 1, o: 0.8, c: 0xa0cf2c }, { r: 0.72, o: 0.9, c: 0xbde63e }, { r: 0.3, o: 0.95, c: 0xf2ffb4, dx: -0.25, dy: 0.25 }],
+  // A burn, drawn as several matte zones inside one irregular patch: a red heat flush around it, a
+  // blister (a darker rim with a pale fluid centre), dead skin (dark brown and charred black), and a
+  // pale peeling flake. Each zone has its own ragged outline. Each point gets its own seeded turn.
+  burn: [
+    { r: 1, o: 0.7, c: 0xb8392f, blob: true, matte: true },
+    { r: 0.42, o: 0.95, c: 0xc98f5c, dx: -0.4, dy: 0.3, blob: true, matte: true },
+    { r: 0.32, o: 0.95, c: 0xf0e2b4, dx: -0.4, dy: 0.3, blob: true, matte: true },
+    { r: 0.4, o: 0.95, c: 0x3a2619, dx: 0.4, dy: -0.25, blob: true, matte: true },
+    { r: 0.22, o: 0.98, c: 0x161010, dx: 0.45, dy: -0.3, blob: true, matte: true },
+    { r: 0.2, o: 0.85, c: 0xdcc6a8, dx: 0, dy: -0.6, blob: true, matte: true },
+  ],
+  // Blue-green wet discharge (weeping) on the burn: a teal spot with a darker centre.
+  discharge: [
+    { r: 0.5, o: 0.75, c: 0x6aa89a, blob: true, matte: true },
+    { r: 0.28, o: 0.9, c: 0x2f6f6a, dx: 0.1, dy: 0.1, blob: true, matte: true },
+  ],
   // Hot red swelling on the arm.
   redPatch: [{ r: 1, o: 0.7, c: 0xc8282a }, { r: 0.6, o: 0.85, c: 0xe0383a }],
   roseSpots: [{ r: 1, o: 0.9, c: 0xd0485a }, { r: 0.55, o: 0.95, c: 0xe8707c }],
@@ -32,10 +44,60 @@ const LAYERS = {
   grin: [{ r: 1, o: 0.8, c: 0x5c3434 }],
 }
 
+// A small seeded random number source (mulberry32), so the same case always gets the same patch.
+function seededRandom(seed) {
+  let a = seed >>> 0
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0
+    let t = a
+    t = Math.imul(t ^ (t >>> 15), t | 1)
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61)
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+}
+
+// A ragged, irregular outline of radius r: ten points around the circle, each pulled in or out a little.
+function blobGeometry(r, rnd) {
+  const shape = new THREE.Shape()
+  const n = 10
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2
+    const k = r * (0.76 + 0.3 * rnd())
+    if (i === 0) shape.moveTo(Math.cos(a) * k, Math.sin(a) * k)
+    else shape.lineTo(Math.cos(a) * k, Math.sin(a) * k)
+  }
+  shape.closePath()
+  return new THREE.ShapeGeometry(shape)
+}
+
 // Radius of a disc layer and the size of a bar layer, in world units for a cue of the given size.
-function layerGeometry(layer, size) {
+function layerGeometry(layer, size, rnd) {
   if (layer.w) return new THREE.PlaneGeometry(layer.w * size, layer.h * size)
+  if (layer.blob) return blobGeometry(layer.r * size, rnd)
   return new THREE.CircleGeometry(layer.r * size, 24)
+}
+
+// A matte layer is lit like the skin and has no shine. Other layers are flat colour, as before.
+function layerMaterial(layer, opacity, polygonOffset) {
+  const common = {
+    color: layer.c,
+    transparent: true,
+    opacity,
+    depthWrite: false,
+    polygonOffset: true,
+    polygonOffsetFactor: polygonOffset,
+    polygonOffsetUnits: polygonOffset,
+    side: THREE.DoubleSide,
+  }
+  if (layer.matte) return new THREE.MeshStandardMaterial({ ...common, roughness: 1, metalness: 0 })
+  return new THREE.MeshBasicMaterial(common)
+}
+
+// A stable number from a text, used to seed each decal's layout.
+function hashText(text) {
+  let h = 2166136261
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619)
+  return h >>> 0
 }
 
 // Solid-colour decal for a kind, as a list of layers. Unknown kinds give nothing.
@@ -74,36 +136,31 @@ export function buildDecals(target, plan, markerPoint) {
   for (const item of plan) {
     const layers = decalLayers(item.kind)
     if (!layers.length) continue
-    for (const [x, y] of item.points) {
+    const seed = hashText(item.kind)
+    item.points.forEach(([x, y], index) => {
       const p = markerPoint(x, y)
       const hit = surfaceAt(target, p.x, p.y)
-      if (!hit) continue
+      if (!hit) return
       const normal = hit.face
         ? hit.face.normal.clone().transformDirection(hit.object.matrixWorld)
         : new THREE.Vector3(0, 0, 1)
+      // Each point gets its own seeded layout: the outlines and a turn of the whole patch differ from point to point.
+      const rnd = seededRandom((seed + index * 7919) >>> 0)
       // Each point is a small holder at the skin, facing out. Its layers sit a hair apart in front of it.
       const holder = new THREE.Group()
       holder.name = `decal-${item.kind}`
       holder.position.copy(hit.point).addScaledVector(normal, 0.006)
       holder.lookAt(hit.point.clone().add(normal))
+      holder.rotateZ(rnd() * Math.PI * 2)
       layers.forEach((layer, i) => {
-        const mat = new THREE.MeshBasicMaterial({
-          color: layer.c,
-          transparent: true,
-          opacity: Math.min(1, layer.o * item.opacity + 0.15),
-          depthWrite: false,
-          polygonOffset: true,
-          polygonOffsetFactor: -4 - 2 * i,
-          polygonOffsetUnits: -4 - 2 * i,
-          side: THREE.DoubleSide,
-        })
-        const mesh = new THREE.Mesh(layerGeometry(layer, item.size), mat)
+        const mat = layerMaterial(layer, Math.min(1, layer.o * item.opacity + 0.15), -4 - 2 * i)
+        const mesh = new THREE.Mesh(layerGeometry(layer, item.size, rnd), mat)
         mesh.position.set((layer.dx || 0) * item.size, (layer.dy || 0) * item.size, 0.001 * i)
         mesh.renderOrder = 10 + i
         holder.add(mesh)
       })
       group.add(holder)
-    }
+    })
   }
   const dispose = () => {
     group.traverse(o => { if (o.isMesh) { o.geometry.dispose(); o.material.dispose() } })
