@@ -151,7 +151,8 @@ export function buildDecals(target, plan, markerPoint) {
       holder.name = `decal-${item.kind}`
       holder.position.copy(hit.point).addScaledVector(normal, 0.006)
       holder.lookAt(hit.point.clone().add(normal))
-      holder.rotateZ(rnd() * Math.PI * 2)
+      // Only the ragged patches are turned, so the flat marks (flush, shiver bars) keep their set orientation.
+      if (layers.some(l => l.blob)) holder.rotateZ(rnd() * Math.PI * 2)
       layers.forEach((layer, i) => {
         const mat = layerMaterial(layer, Math.min(1, layer.o * item.opacity + 0.15), -4 - 2 * i)
         const mesh = new THREE.Mesh(layerGeometry(layer, item.size, rnd), mat)
