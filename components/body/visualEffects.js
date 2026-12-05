@@ -9,11 +9,16 @@ import { boneKey } from './characterPose.js'
 // { w, h, dy } for a thin bar (width w and height h as shares of the size, dy moves it down). dx and dy
 // on a disc move it across the cue, as shares of the size: used for a gloss highlight. Solid layers
 // are bold on purpose, so a cue reads at a glance on the small figure.
+// One matte, ragged zone of a non-burn cue: radius r, opacity o, colour c, moved by dx and dy (shares of the size).
+function zone(r, o, c, dx = 0, dy = 0) {
+  return { r, o, c, dx, dy, blob: true, matte: true }
+}
+
 const LAYERS = {
-  // Two soft red discs on the cheeks: a deep red core inside a wider, paler flush.
-  flush: [{ r: 1, o: 0.4, c: 0xe2453e }, { r: 0.7, o: 0.55, c: 0xe8584f }, { r: 0.42, o: 0.65, c: 0xf26a5e }],
-  // Bright sweat droplets: a pale halo, a white bead, and a glossy highlight.
-  sweat: [{ r: 1, o: 0.45, c: 0xbfe6f7 }, { r: 0.6, o: 0.9, c: 0xf4fbff }, { r: 0.2, o: 1, c: 0xffffff, dx: -0.18, dy: 0.2 }],
+  // Cheek flush: a pale outer flush, a deeper red zone and a darker core, each with its own ragged edge.
+  flush: [zone(1, 0.42, 0xec8a80), zone(0.7, 0.55, 0xe2453e, 0.08, -0.04), zone(0.42, 0.62, 0xc8322c, -0.1, 0.05)],
+  // Sweat beads: a pale wet halo, a white matte bead and a smaller bead beside it. No shine.
+  sweat: [zone(1, 0.5, 0xa9d9ee), zone(0.6, 0.9, 0xe9f7ff), zone(0.3, 0.95, 0xffffff, -0.12, 0.15)],
   // Shivering: pale vibration lines (three short bars stacked), drawn over the chest and neck.
   shiver: [{ w: 3.4, h: 0.42, dy: -0.9, c: 0xa8dcff, o: 0.95 }, { w: 3.4, h: 0.42, dy: 0, c: 0xd8f0ff, o: 0.95 }, { w: 3.4, h: 0.42, dy: 0.9, c: 0xa8dcff, o: 0.95 }],
   // A burn, drawn as several matte zones inside one irregular patch: a red heat flush around it, a
@@ -32,16 +37,31 @@ const LAYERS = {
     { r: 0.5, o: 0.75, c: 0x6aa89a, blob: true, matte: true },
     { r: 0.28, o: 0.9, c: 0x2f6f6a, dx: 0.1, dy: 0.1, blob: true, matte: true },
   ],
-  // Hot red swelling on the arm.
-  redPatch: [{ r: 1, o: 0.7, c: 0xc8282a }, { r: 0.6, o: 0.85, c: 0xe0383a }],
-  roseSpots: [{ r: 1, o: 0.9, c: 0xd0485a }, { r: 0.55, o: 0.95, c: 0xe8707c }],
-  purpura: [{ r: 1, o: 0.9, c: 0x5e2c7a }, { r: 0.5, o: 0.95, c: 0x7a3e9a }],
-  sunkenEyes: [{ r: 1, o: 0.6, c: 0x3e2e44 }, { r: 0.6, o: 0.75, c: 0x4a3a52 }],
-  neckNodes: [{ r: 1, o: 0.8, c: 0x7a4c40 }, { r: 0.6, o: 0.9, c: 0x946052 }],
-  bullNeck: [{ r: 1, o: 0.5, c: 0x8c5c50 }, { r: 0.7, o: 0.6, c: 0xa0706a }],
-  mottle: [{ r: 1, o: 0.35, c: 0x3e5f9a }, { r: 0.55, o: 0.45, c: 0x5a7cb8 }],
-  tent: [{ r: 1, o: 0.7, c: 0x7a5246 }, { r: 0.5, o: 0.85, c: 0x5e3c32 }],
-  grin: [{ r: 1, o: 0.8, c: 0x5c3434 }],
+  // Hot red swelling on the arm: a dome with a darker rim, a brighter top and a lighter crown.
+  redPatch: [zone(1, 0.78, 0x9e1f22), zone(0.8, 0.85, 0xc8282a, 0, 0.04), zone(0.5, 0.9, 0xe0453f, 0.05, 0.08)],
+  // The pus head of an abscess: a pale yellow-white centre drawn over the red dome.
+  pusHead: [zone(0.34, 0.95, 0xf2e6a0), zone(0.16, 0.98, 0xf5d24a, 0.05, 0.05)],
+  // Rose spots: small pink-red spots with a paler centre.
+  roseSpots: [zone(1, 0.9, 0xd0485a), zone(0.55, 0.95, 0xf0939c, -0.15, 0.12)],
+  // Purpura: a larger dark bruise (ecchymosis) with scattered pinpoint petechiae around it. Solid purple-red, no shine.
+  purpura: [
+    zone(1.1, 0.35, 0x7a3e8a),
+    zone(0.55, 0.8, 0x5e2c7a, -0.5, 0.2),
+    zone(0.3, 0.95, 0x4a1f63, 0.45, -0.35),
+    zone(0.22, 0.95, 0x4a1f63, -0.3, -0.55),
+    zone(0.2, 0.95, 0x4a1f63, 0.55, 0.5),
+  ],
+  // Dark hollows under the eyes: a wide dark shadow with a deeper core.
+  sunkenEyes: [zone(1, 0.6, 0x5a4658), zone(0.6, 0.78, 0x3e2e44, 0.1, -0.08), zone(0.3, 0.8, 0x2a1f30, -0.05, -0.1)],
+  neckNodes: [zone(1, 0.78, 0x7a4c40), zone(0.6, 0.9, 0x946052, 0.1, 0.1)],
+  bullNeck: [zone(1, 0.5, 0x8c5c50), zone(0.7, 0.6, 0xa0706a, 0, 0.1)],
+  // Blotchy, marbled skin: patches of blue-grey and mauve, each a different size.
+  mottle: [zone(1, 0.35, 0x4d6aa0), zone(0.55, 0.45, 0x5a7cb8, 0.25, -0.1), zone(0.4, 0.4, 0x6b4e9a, -0.3, 0.2)],
+  tent: [zone(1, 0.7, 0x7a5246), zone(0.5, 0.85, 0x5e3c32, 0.05, -0.05)],
+  // A fixed grin: a dark, drawn-back mouth with pale teeth on the lower edge.
+  grin: [zone(1, 0.8, 0x5c3434), zone(0.5, 0.9, 0xe9e2d0, 0, 0.18)],
+  // A grey membrane across the back of the throat, seen with the mouth open: a grey-white patch with a darker edge.
+  membrane: [zone(1, 0.85, 0xb9b6aa), zone(0.6, 0.9, 0x8e8a80, 0.1, -0.1)],
 }
 
 // A small seeded random number source (mulberry32), so the same case always gets the same patch.
@@ -133,9 +153,9 @@ export function buildDecals(target, plan, markerPoint) {
   // A skinned mesh only has its bone matrices after the skeleton is updated (a render does it). The
   // ray test reads those matrices, so update them here, or the character takes no hits before the first frame.
   target.traverse(o => { if (o.isSkinnedMesh && o.skeleton) { o.skeleton.update(); o.computeBoundingBox(); o.computeBoundingSphere() } })
-  for (const item of plan) {
+  plan.forEach((item, order) => {
     const layers = decalLayers(item.kind)
-    if (!layers.length) continue
+    if (!layers.length) return
     const seed = hashText(item.kind)
     item.points.forEach(([x, y], index) => {
       const p = markerPoint(x, y)
@@ -153,16 +173,17 @@ export function buildDecals(target, plan, markerPoint) {
       holder.lookAt(hit.point.clone().add(normal))
       // Only the ragged patches are turned, so the flat marks (flush, shiver bars) keep their set orientation.
       if (layers.some(l => l.blob)) holder.rotateZ(rnd() * Math.PI * 2)
+      // A later cue in the plan sits on top of an earlier one at the same point (a pus head on a swelling).
       layers.forEach((layer, i) => {
-        const mat = layerMaterial(layer, Math.min(1, layer.o * item.opacity + 0.15), -4 - 2 * i)
+        const mat = layerMaterial(layer, Math.min(1, layer.o * item.opacity + 0.15), -4 - 2 * i - 3 * order)
         const mesh = new THREE.Mesh(layerGeometry(layer, item.size, rnd), mat)
         mesh.position.set((layer.dx || 0) * item.size, (layer.dy || 0) * item.size, 0.001 * i)
-        mesh.renderOrder = 10 + i
+        mesh.renderOrder = 10 + 8 * order + i
         holder.add(mesh)
       })
       group.add(holder)
     })
-  }
+  })
   const dispose = () => {
     group.traverse(o => { if (o.isMesh) { o.geometry.dispose(); o.material.dispose() } })
     group.removeFromParent()

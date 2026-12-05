@@ -181,7 +181,7 @@ export function characterMarkerPosition(x, y, heightScale = 1, dy = 0, dz = 0) {
 // extra data. Only signs that are visible now count. Returns a sorted list of cue names.
 export const BODY_CUES = Object.freeze([
   'pallor', 'flush', 'sweat', 'cyanosis', 'jaundice', 'roseSpots', 'purpura', 'sunkenEyes', 'neckNodes', 'bullNeck',
-  'mottle', 'burn', 'discharge', 'redPatch', 'tent', 'grin', 'arch', 'shiver', 'slump', 'guard', 'handsBelly', 'flankHand',
+  'mottle', 'burn', 'discharge', 'redPatch', 'pusHead', 'membrane', 'tent', 'grin', 'arch', 'shiver', 'slump', 'guard', 'handsBelly', 'flankHand',
 ])
 
 // Each rule says when a visible sign asks for a visual cue. Rules read the sign wording (label and
@@ -202,6 +202,13 @@ const CUE_RULES = {
   burn: s => /\bburns?\b/.test(wordsOf(s)),
   discharge: s => /\bdischarg/.test(wordsOf(s)) && s.region === 'arm',
   redPatch: s => /\bswol|\bswell/.test(wordsOf(s)) && (s.region === 'arm' || s.region === 'leg'),
+  // The pale centre of an abscess on a red swelling: "a pointing pus head", "fluctuant", or "red ... swollen".
+  pusHead: s => {
+    const w = wordsOf(s)
+    return (/\b(pus|pointing|fluctuant)\b/.test(w) || (/\bred\b/.test(w) && /\bswollen\b/.test(w))) && (s.region === 'arm' || s.region === 'leg')
+  },
+  // A grey membrane over the tonsils or throat, seen with the mouth held open.
+  membrane: s => /\bmembrane\b/.test(wordsOf(s)),
   tent: s => /\btent(ed|s)?\b/.test(wordsOf(s)),
   grin: s => /\b(grin|jaw locked|clench)/.test(wordsOf(s)),
   arch: s => /\barch/.test(wordsOf(s)) && s.region === 'back',
@@ -230,6 +237,8 @@ export const EFFECT_TEXT = Object.freeze({
   burn: 'burn on the forearm: red skin, blisters and dark dead skin',
   discharge: 'blue-green wet discharge from the burn',
   redPatch: 'red, hot swelling on the arm',
+  pusHead: 'pale yellow centre on the red swelling',
+  membrane: 'grey membrane at the back of the mouth and throat',
   tent: 'pinched skin stays up on the forearm',
   grin: 'tight, fixed grin',
   arch: 'back arched backwards',
@@ -285,6 +294,10 @@ const DECAL_POINTS = Object.freeze({
   // Wet blue-green discharge spots inside the burn.
   discharge: { size: 0.04, points: [[42, 166], [38, 178], [43, 188]] },
   redPatch: { size: 0.14, points: [[36, 206], [36, 222], [38, 214]] },
+  // The pale centre sits on the same points as the swelling, just smaller.
+  pusHead: { size: 0.09, points: [[36, 206], [36, 222], [38, 214]] },
+  // The grey membrane across the open mouth (the mouth is at y about 60 on the flat figure).
+  membrane: { size: 0.07, points: [[96, 64], [104, 64]] },
   tent: { size: 0.14, points: [[50, 262]] },
   grin: { size: 0.14, points: [[100, 60]] },
 })

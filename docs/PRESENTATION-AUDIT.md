@@ -1,6 +1,6 @@
 # Presentation audit
 
-Run on 2026-12-03 at 390x844. Command: `npm run presentation-audit`. The auditor is `scripts/presentation-audit.mjs`, the pure checks are in `scripts/presentation/checks.mjs`.
+Run on 2026-12-03 at 360x640. Command: `npm run presentation-audit`. The auditor is `scripts/presentation-audit.mjs`, the pure checks are in `scripts/presentation/checks.mjs`.
 
 ## What is checked
 
@@ -48,8 +48,6 @@ These signs have no change on the body, so they are checked by their marker only
 - later: sign 1 (Swollen, red forearm) has no body cue, so it is checked by its marker only
 - default: sign 1 (Swelling on the forearm) has no body cue, so it is checked by its marker only
 - later: sign 1 (Swelling on the forearm) has no body cue, so it is checked by its marker only
-- default: sign 3 (Grey membrane in the throat) has no body cue, so it is checked by its marker only
-- later: sign 3 (Grey membrane in the throat) has no body cue, so it is checked by its marker only
 - default: sign 2 (Back arches in spasms) has no body cue, so it is checked by its marker only
 - later: sign 2 (Back arches in spasms) has no body cue, so it is checked by its marker only
 - default: sign 2 (Guarding the right flank) has no body cue, so it is checked by its marker only

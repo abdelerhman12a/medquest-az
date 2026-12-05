@@ -11,11 +11,21 @@ import { createRun } from '../src/engine/run.js'
 import { bodySignState } from '../src/engine/signs.js'
 import { CAUSAL_CASES } from '../src/cases/causal/index.js'
 import { ehecHus } from '../src/cases/causal/ehec-hus.js'
+import { forearmAbscess } from '../src/cases/causal/forearm-abscess.js'
+import { staphAureusAbscess as staphAbscess } from '../src/cases/causal/staph-aureus-abscess.js'
+import { strepPharyngitis } from '../src/cases/causal/strep-pharyngitis.js'
+import { meningococcemia } from '../src/cases/causal/meningococcemia.js'
+import { tuberculosis } from '../src/cases/causal/tuberculosis.js'
+import { diphtheria } from '../src/cases/causal/diphtheria.js'
+import { upecPyelonephritis } from '../src/cases/causal/upec-pyelonephritis.js'
+import { typhoid } from '../src/cases/causal/typhoid.js'
 import { cholera } from '../src/cases/causal/cholera.js'
 import { tetanus } from '../src/cases/causal/tetanus.js'
 import { buildDecals, decalLayers, surfaceAt, decalTexture, applyCharacterPosture, trunkAngle, shiverOffset } from '../components/body/visualEffects.js'
 
 const sign = (label, text, region = 'general') => ({ id: label, label, text, region, visible: true })
+// The cues drawn for a case at its start (seed 1), from the signs the body shows.
+const realCues = c => bodyCues(bodySignState(createRun(c, 1)).visible)
 
 test('every cue has a plain-words legend entry', () => {
   for (const cue of BODY_CUES) assert.ok(EFFECT_TEXT[cue], `missing legend text for ${cue}`)
@@ -35,7 +45,8 @@ test('guarding, arching and shivering wording maps to its visual cue', () => {
 
 test('a sign with no visual wording draws nothing', () => {
   assert.deepEqual(signCues(sign('Marked weight loss', 'Weight loss', 'general')), [])
-  assert.deepEqual(bodyCues([sign('Grey membrane in the throat', 'Membrane', 'face')]), [])
+  assert.deepEqual(bodyCues([sign('Marked weight loss', 'Weight loss', 'general')]), [])
+  assert.deepEqual(bodyCues([sign('Grey membrane in the throat', 'Membrane', 'face')]), ['membrane'])
 })
 
 test('severity follows the illness value and stays between 0 and 1', () => {
@@ -157,4 +168,61 @@ test('a burn is several matte zones per point (heat, blister, dead skin), with n
   assert.equal(sig(a.group), sig(b.group), 'same case, same layout')
   a.dispose()
   b.dispose()
+})
+
+test('the abscess cues: a red swelling gets a pale centre, a pointing pus head too', () => {
+  assert.deepEqual(signCues(sign('Swollen, red forearm', 'Red, warm, swollen area on the forearm', 'arm')), ['redPatch', 'pusHead'])
+  assert.deepEqual(signCues(sign('Swelling on the forearm', 'Red, hot, fluctuant swelling with a pointing pus head', 'arm')), ['redPatch', 'pusHead'])
+  assert.deepEqual(signCues(sign('Red swollen forearm', 'Red and swollen', 'face')), [])
+  assert.ok(realCues(forearmAbscess).includes('redPatch'))
+  assert.ok(realCues(forearmAbscess).includes('pusHead'))
+  assert.ok(realCues(staphAbscess).includes('pusHead'))
+})
+
+test('the real cases show the cues each one needs', () => {
+  const cue = realCues
+  assert.ok(cue(strepPharyngitis).includes('flush'))
+  assert.ok(cue(meningococcemia).includes('purpura'))
+  assert.ok(cue(tuberculosis).includes('pallor'))
+  assert.ok(cue(tuberculosis).includes('sweat'))
+  assert.ok(cue(diphtheria).includes('bullNeck'))
+  assert.ok(cue(ehecHus).includes('pallor'))
+  assert.ok(cue(upecPyelonephritis).includes('flush'))
+  assert.ok(cue(upecPyelonephritis).includes('shiver'))
+  assert.ok(cue(upecPyelonephritis).includes('flankHand'))
+  assert.ok(cue(typhoid).includes('roseSpots'))
+})
+
+test('every visible-sign cue is matte or flat: no shine, no clear coat, on any decal', () => {
+  const box = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1))
+  box.updateMatrixWorld(true)
+  const point = (x, y) => ({ x: (x - 100) / 200, y: (y - 200) / 200 })
+  for (const kind of BODY_CUES) {
+    if (!decalLayers(kind).length) continue
+    const d = buildDecals(box, decalPlan([kind], 1), point)
+    d.group.traverse(o => {
+      if (!o.isMesh) return
+      const m = o.material
+      const flat = m.isMeshBasicMaterial
+      const matte = m.isMeshStandardMaterial && m.roughness === 1 && m.metalness === 0 && !m.isMeshPhysicalMaterial
+      assert.ok(flat || matte, `${kind} is not matte`)
+    })
+    d.dispose()
+  }
+})
+
+test('every visible-sign cue lays out the same way each time (seeded)', () => {
+  const box = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1))
+  box.updateMatrixWorld(true)
+  const point = (x, y) => ({ x: (x - 100) / 200, y: (y - 200) / 200 })
+  const sig = g => g.children.map(h => h.children.map(m => m.geometry.attributes.position.array.join(',')).join('|')).join('#')
+  for (const kind of BODY_CUES) {
+    if (!decalLayers(kind).length) continue
+    const plan = decalPlan([kind], 0.5)
+    const a = buildDecals(box, plan, point)
+    const b = buildDecals(box, plan, point)
+    assert.equal(sig(a.group), sig(b.group), `${kind} changes between two builds`)
+    a.dispose()
+    b.dispose()
+  }
 })

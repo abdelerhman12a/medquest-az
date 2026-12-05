@@ -212,13 +212,13 @@ function materials(P, cues, skinTex) {
     emissiveIntensity: 0.12,
   })
   const shade = skinColor.clone().lerp(new THREE.Color('#000000'), 0.35)
-  const sweat = new THREE.MeshPhysicalMaterial({
+  // Sweat beads are matte, like the rest of the skin: no clear coat and no shine.
+  const sweat = new THREE.MeshStandardMaterial({
     color: PALETTE.sweat,
-    roughness: 0.08,
-    clearcoat: 1,
-    clearcoatRoughness: 0.05,
+    roughness: 0.85,
+    metalness: 0,
     transparent: true,
-    opacity: 0.85,
+    opacity: 0.9,
   })
   // Eyes are wet: a clear coat on the white and the iris gives a moving specular highlight.
   const eyeSclera = new THREE.MeshPhysicalMaterial({
@@ -247,6 +247,8 @@ function materials(P, cues, skinTex) {
     blush: new THREE.MeshBasicMaterial({ color: PALETTE.blush, transparent: true, opacity: 0.32, depthWrite: false }),
     rose: std(PALETTE.rose, 0.6),
     purple: std(PALETTE.purple, 0.6),
+    // A larger bruise (ecchymosis) with the pinpoint purple spots around it.
+    bruise: std('#5e2c7a', 0.9),
     shadow: new THREE.ShadowMaterial({ opacity: 0.28 }),
   }
 }
@@ -569,8 +571,9 @@ export function buildFigure(variant = {}, extras = {}) {
       ]), m.skin, `ankle-${tag}`))
       body.add(ellipsoid(0.085, 0.065, 0.17, m.shoe, [side * HIP_X, -0.88, SEATED_KNEE_Z + 0.07], null, `shoe-${tag}`))
       if (cues.includes('purpura')) {
-        for (const [dx, dy] of [[-0.03, -0.7], [0.02, -0.74], [-0.01, -0.78], [0.035, -0.8]]) {
-          body.add(ellipsoid(0.018, 0.018, 0.006, m.purple, [side * HIP_X + dx, dy, SEATED_KNEE_Z], null, 'purpura'))
+        body.add(ellipsoid(0.04, 0.03, 0.006, m.bruise, [side * HIP_X - 0.006, -0.76, SEATED_KNEE_Z], null, 'purpura'))
+        for (const [dx, dy] of [[-0.03, -0.7], [0.02, -0.74], [-0.01, -0.78], [0.035, -0.8], [-0.045, -0.76], [0.05, -0.7]]) {
+          body.add(ellipsoid(0.014, 0.014, 0.006, m.purple, [side * HIP_X + dx, dy, SEATED_KNEE_Z], null, 'purpura'))
         }
       }
       continue
@@ -583,8 +586,9 @@ export function buildFigure(variant = {}, extras = {}) {
     body.add(ellipsoid(0.085, 0.065, 0.17, m.shoe, [side * HIP_X, -1.84, 0.06], null, `shoe-${tag}`))
     if (cues.includes('purpura')) {
       // Purple spots show on the ankles, where skin is visible below the trousers.
-      for (const [dx, dy] of [[-0.03, -1.66], [0.02, -1.7], [-0.01, -1.74], [0.035, -1.76]]) {
-        body.add(ellipsoid(0.018, 0.018, 0.006, m.purple, [side * HIP_X + dx, dy, 0.08], null, 'purpura'))
+      body.add(ellipsoid(0.04, 0.03, 0.006, m.bruise, [side * HIP_X - 0.006, -1.68, 0.08], null, 'purpura'))
+      for (const [dx, dy] of [[-0.03, -1.66], [0.02, -1.7], [-0.01, -1.74], [0.035, -1.76], [-0.045, -1.68], [0.05, -1.62]]) {
+        body.add(ellipsoid(0.014, 0.014, 0.006, m.purple, [side * HIP_X + dx, dy, 0.08], null, 'purpura'))
       }
     }
   }
