@@ -58,8 +58,8 @@ const LAYERS = {
   // Blotchy, marbled skin: patches of blue-grey and mauve, each a different size.
   mottle: [zone(1, 0.35, 0x4d6aa0), zone(0.55, 0.45, 0x5a7cb8, 0.25, -0.1), zone(0.4, 0.4, 0x6b4e9a, -0.3, 0.2)],
   tent: [zone(1, 0.7, 0x7a5246), zone(0.5, 0.85, 0x5e3c32, 0.05, -0.05)],
-  // A fixed grin: a dark, drawn-back mouth with pale teeth on the lower edge.
-  grin: [zone(1, 0.8, 0x5c3434), zone(0.5, 0.9, 0xe9e2d0, 0, 0.18)],
+  // A fixed grin: a thin, dark drawn-back mouth line with a band of pale teeth under it (flat bars, not a disc).
+  grin: [{ w: 2.6, h: 0.3, dy: 0, c: 0x5c3434, o: 0.95 }, { w: 1.9, h: 0.14, dy: 0.1, c: 0xe9e2d0, o: 0.98 }],
   // A grey membrane across the back of the throat, seen with the mouth open: a grey-white patch with a darker edge.
   membrane: [zone(1, 0.85, 0xb9b6aa), zone(0.6, 0.9, 0x8e8a80, 0.1, -0.1)],
 }

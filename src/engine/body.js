@@ -281,7 +281,8 @@ const DECAL_POINTS = Object.freeze({
   sweat: { size: 0.07, points: [[80, 316], [110, 324], [94, 334], [92, 38], [108, 38], [100, 46]] },
   // Vibration lines over the top of the head (the general marker sits above the head, so these keep it in view), then the neck.
   shiver: { size: 0.05, points: [[90, 26], [110, 26], [100, 18], [84, 84], [116, 84], [100, 80]] },
-  sunkenEyes: { size: 0.12, points: [[94, 47], [106, 47]] },
+  // Hollows just under each eye (the eyes sit at about y 47), between the eye and the cheek.
+  sunkenEyes: { size: 0.085, points: [[94, 55], [106, 55]] },
   // The cheeks, just under the eyes.
   flush: { size: 0.085, points: [[88, 52], [112, 52]] },
   neckNodes: { size: 0.08, points: [[88, 90], [112, 90]] },
@@ -299,6 +300,7 @@ const DECAL_POINTS = Object.freeze({
   // The grey membrane across the open mouth (the mouth is at y about 60 on the flat figure).
   membrane: { size: 0.07, points: [[96, 64], [104, 64]] },
   tent: { size: 0.14, points: [[50, 262]] },
+  // A thin, dark mouth line with a band of teeth, not a mask over the chin.
   grin: { size: 0.14, points: [[100, 60]] },
 })
 
